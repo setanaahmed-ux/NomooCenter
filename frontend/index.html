@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOMOO</title>
+  <style>
+    :root {
+      --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70;
+      --line: #e4e2dc; --brand: #4b3df5; --brand-ink: #fff; --danger: #c2272d; --ok: #1f8a4c;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121214; --card: #1c1c20; --text: #f2f2f4; --muted: #a0a0a8; --line: #2e2e34; --brand: #7c71ff; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+    .bar { max-width: 960px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .logo { font-weight: 800; letter-spacing: .08em; font-size: 20px; color: var(--brand); margin-right: auto; }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; width: 100%; order: 3; }
+    nav button { background: none; border: 0; padding: 8px 12px; border-radius: 999px; color: var(--muted); font: inherit; cursor: pointer; }
+    nav button.active { background: var(--brand); color: var(--brand-ink); }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    h2 { margin: 0 0 12px; font-size: 22px; } h3 { margin: 0 0 6px; font-size: 18px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    input, textarea, select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+    textarea { min-height: 90px; resize: vertical; }
+    label { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
+    .btn { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+    .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn.small { padding: 6px 10px; font-size: 14px; }
+    .btn.danger { background: transparent; color: var(--danger); border: 1px solid var(--line); }
+    .btn:disabled { opacity: .55; cursor: wait; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .grid2 { display: grid; gap: 0 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } nav { width: auto; order: 0; } }
+    .comment { border-top: 1px solid var(--line); padding: 8px 0 0; margin-top: 8px; font-size: 15px; }
+    .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; max-width: calc(100% - 32px); display: none; z-index: 20; }
+    .toast.show { display: block; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); display: inline-grid; place-items: center; font-weight: 700; font-size: 14px; overflow: hidden; flex: none; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); width: min(420px, calc(100% - 32px)); padding: 20px; }
+    dialog::backdrop { background: rgba(0,0,0,.45); }
+    video { width: 100%; border-radius: 10px; margin-top: 8px; }
+    .pre { white-space: pre-wrap; }
+    .hidden { display: none !important; }
+    details summary { cursor: pointer; color: var(--brand); font-size: 14px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="logo">NOMOO</div>
+      <div id="authArea" class="row"></div>
+      <nav id="nav">
+        <button data-view="community" class="active">Community</button>
+        <button data-view="courses">Courses</button>
+        <button data-view="live">Live sessions</button>
+        <button data-view="tutor">AI tutor</button>
+        <button data-view="admin" class="hidden" id="adminTab">Manage</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-community"></section>
+    <section id="view-courses" class="hidden"></section>
+    <section id="view-live" class="hidden"></section>
+    <section id="view-tutor" class="hidden"></section>
+    <section id="view-admin" class="hidden"></section>
+  </main>
+
+  <dialog id="authDialog">
+    <form id="authForm" method="dialog">
+      <h2 id="authTitle">Sign in</h2>
+      <div id="nameField" class="hidden">
+        <label for="authName">Your name</label>
+        <input id="authName" autocomplete="name" />
+      </div>
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" autocomplete="email" required />
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required />
+      <div class="row" style="margin-top:16px">
+        <button class="btn" type="submit" id="authSubmit">Sign in</button>
+        <button class="btn secondary" type="button" id="googleBtn">Continue with Google</button>
+      </div>
+      <p class="muted" style="margin-bottom:0">
+        <a href="#" id="authSwitch">New here? Create an account</a> ·
+        <a href="#" id="forgotLink">Forgot password?</a> ·
+        <a href="#" id="authClose">Close</a>
+      </p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module">
+    import { nomoo, api } from "/nomoo.js";
+
+    // ---------- helpers ----------
+    const $ = (sel) => document.querySelector(sel);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmt = (iso) => new Date(iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+    const isStaff = () => ["INSTRUCTOR", "ADMIN"].includes(nomoo.user?.role);
+    const isAdmin = () => nomoo.user?.role === "ADMIN";
+    let toastTimer;
+    function toast(msg) {
+      const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+    }
+    function avatar(person) {
+      const initial = esc((person?.name || "?").trim()[0]?.toUpperCase());
+      return `<span class="avatar">${person?.avatarUrl ? `<img src="${esc(person.avatarUrl)}" alt="">` : initial}</span>`;
+    }
+    // Runs an async action from a button/form, disabling it and showing errors.
+    async function run(el, fn) {
+      if (el) el.disabled = true;
+      try { return await fn(); } catch (err) { toast(err.message); } finally { if (el) el.disabled = false; }
+    }
+    function requireSignIn() {
+      if (nomoo.user) return true;
+      openAuth("signin"); return false;
+    }
+
+    // ---------- navigation ----------
+    let current = "community";
+    const renderers = {};
+    $("#nav").addEventListener("click", (e) => {
+      const v = e.target.closest("button")?.dataset.view;
+      if (v) show(v);
+    });
+    function show(view) {
+      current = view;
+      document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+      document.querySelectorAll("main > section").forEach((s) => s.classList.toggle("hidden", s.id !== `view-${view}`));
+      renderers[view]?.();
+    }
+
+    // ---------- auth ----------
+    let authMode = "signin";
+    function openAuth(mode) {
+      authMode = mode;
+      $("#authTitle").textContent = mode === "signup" ? "Create your account" : "Sign in";
+      $("#authSubmit").textContent = mode === "signup" ? "Create account" : "Sign in";
+      $("#nameField").classList.toggle("hidden", mode !== "signup");
+      $("#authSwitch").textContent = mode === "signup" ? "Already have an account? Sign in" : "New here? Create an account";
+      $("#authDialog").showModal();
+    }
+    $("#authSwitch").onclick = (e) => { e.preventDefault(); openAuth(authMode === "signup" ? "signin" : "signup"); };
+    $("#authClose").onclick = (e) => { e.preventDefault(); $("#authDialog").close(); };
+    $("#forgotLink").onclick = async (e) => {
+      e.preventDefault();
+      const email = $("#authEmail").value.trim();
+      if (!email) return toast("Type your email first, then click “Forgot password?”");
+      await run(null, async () => { await nomoo.resetPassword(email); toast("Password reset email sent."); });
+    };
+    $("#authForm").onsubmit = (e) => {
+      e.preventDefault();
+      const email = $("#authEmail").value.trim(), password = $("#authPassword").value;
+      run($("#authSubmit"), async () => {
+        if (authMode === "signup") {
+          const name = $("#authName").value.trim();
+          if (!name) throw new Error("Please enter your name.");
+          await nomoo.signUp(name, email, password);
+          toast("Welcome to NOMOO! Check your inbox to verify your email.");
+        } else {
+          await nomoo.signIn(email, password);
+        }
+        $("#authDialog").close(); $("#authForm").reset();
+      });
+    };
+    $("#googleBtn").onclick = () => run($("#googleBtn"), async () => { await nomoo.signInWithGoogle(); $("#authDialog").close(); });
+
+    nomoo.onUser(({ user }) => {
+      $("#authArea").innerHTML = user
+        ? `${avatar(user)} <span>${esc(user.name)}</span> ${user.role !== "MEMBER" ? `<span class="pill">${esc(user.role)}</span>` : ""}
+           <button class="btn secondary small" id="signOutBtn">Sign out</button>`
+        : `<button class="btn small" id="signInBtn">Sign in</button>`;
+      $("#signOutBtn")?.addEventListener("click", () => nomoo.signOut());
+      $("#signInBtn")?.addEventListener("click", () => openAuth("signin"));
+      $("#adminTab").classList.toggle("hidden", !isStaff());
+      if (current === "admin" && !isStaff()) show("community"); else renderers[current]?.();
+    });
+
+    // ---------- community ----------
+    renderers.community = async () => {
+      const el = $("#view-community");
+      el.innerHTML = `<h2>Community</h2>
+        <form class="card" id="postForm">
+          <textarea id="postBody" placeholder="Share something with the community…" maxlength="5000" required></textarea>
+          <div class="row" style="margin-top:8px"><button class="btn" id="postBtn">Post</button></div>
+        </form>
+        <div id="feed"><p class="muted">Loading…</p></div>`;
+      $("#postForm").onsubmit = (e) => {
+        e.preventDefault();
+        if (!requireSignIn()) return;
+        run($("#postBtn"), async () => {
+          await api("/community/posts", { method: "POST", body: { body: $("#postBody").value } });
+          renderers.community();
+        });
+      };
+      await run(null, async () => {
+        const { posts } = await api("/community/posts");
+        $("#feed").innerHTML = posts.length ? posts.map(postHtml).join("") : `<p class="muted">No posts yet — be the first!</p>`;
+      });
+    };
+    function postHtml(p) {
+      const canDelete = nomoo.user && (p.author.id === nomoo.user.id || isAdmin());
+      return `<article class="card" data-post="${esc(p.id)}">
+        <div class="row">${avatar(p.author)} <strong>${esc(p.author.name)}</strong> <span class="muted">${fmt(p.createdAt)}</span>
+          ${canDelete ? `<button class="btn danger small" data-action="delete-post" style="margin-left:auto">Delete</button>` : ""}</div>
+        <p class="pre">${esc(p.body)}</p>
+        ${p.comments.map((c) => `<div class="comment"><strong>${esc(c.author.name)}</strong> <span class="muted">${fmt(c.createdAt)}</span><div class="pre">${esc(c.body)}</div></div>`).join("")}
+        <form class="row" data-action="comment" style="margin-top:10px">
+          <input placeholder="Write a comment…" maxlength="2000" required style="flex:1;min-width:0" />
+          <button class="btn small">Reply</button>
+        </form>
+      </article>`;
+    }
+    $("#view-community").addEventListener("submit", (e) => {
+      const form = e.target.closest('form[data-action="comment"]');
+      if (!form) return;
+      e.preventDefault();
+      if (!requireSignIn()) return;
+      const id = form.closest("[data-post]").dataset.post;
+      run(form.querySelector("button"), async () => {
+        await api(`/community/posts/${id}/comments`, { method: "POST", body: { body: form.querySelector("input").value } });
+        renderers.community();
+      });
+    });
+    $("#view-community").addEventListener("click", (e) => {
+      const btn = e.target.closest('[data-action="delete-post"]');
+      if (!btn || !confirm("Delete this post?")) return;
+      const id = btn.closest("[data-post]").dataset.post;
+      run(btn, async () => { await api(`/community/posts/${id}`, { method: "DELETE" }); renderers.community(); });
+    });
+
+    // ---------- courses ----------
+    renderers.courses = async () => {
+      const el = $("#view-courses");
+      el.innerHTML = `<h2>Courses</h2><div id="courseList"><p class="muted">Loading…</p></div>`;
+      await run(null, async () => {
+        const { courses } = await api("/courses");
+        $("#courseList").innerHTML = courses.length ? courses.map((c) => `
+          <article class="card">
+            <h3>${esc(c.title)}</h3>
+            ${c.description ? `<p class="muted">${esc(c.description)}</p>` : ""}
+            ${c.lessons.map((l, i) => `
+              <details>
+                <summary>Lesson ${i + 1}: ${esc(l.title)}</summary>
+                ${l.avatarStatus === "READY" && l.avatarVideoUrl ? `<video controls preload="none" src="${esc(l.avatarVideoUrl)}"></video>` : ""}
+                <p class="pre">${esc(l.script)}</p>
+              </details>`).join("") || `<p class="muted">Lessons coming soon.</p>`}
+          </article>`).join("") : `<p class="muted">No courses yet.</p>`;
+      });
+    };
+
+    // ---------- live sessions ----------
+    renderers.live = async () => {
+      const el = $("#view-live");
+      el.innerHTML = `<h2>Live sessions</h2><div id="sessionList"><p class="muted">Loading…</p></div>`;
+      await run(null, async () => {
+        const [{ sessions }, mine] = await Promise.all([
+          api("/live-sessions?upcoming=true"),
+          nomoo.user ? api("/live-sessions/mine") : Promise.resolve({ sessions: [] }),
+        ]);
+        const joined = Object.fromEntries(mine.sessions.map((s) => [s.id, s.meetLink]));
+        $("#sessionList").innerHTML = sessions.length ? sessions.map((s) => `
+          <article class="card" data-session="${esc(s.id)}">
+            <h3>${esc(s.title)} ${s.status === "CANCELLED" ? `<span class="pill">Cancelled</span>` : ""}</h3>
+            <p class="muted">${fmt(s.scheduledStart)} – ${fmt(s.scheduledEnd)} · Host: ${esc(s.host.name)}${s.course ? ` · ${esc(s.course.title)}` : ""} · ${s.registrationCount} registered</p>
+            ${s.description ? `<p class="pre">${esc(s.description)}</p>` : ""}
+            <div class="row">
+              ${s.status === "CANCELLED" ? "" : s.id in joined
+                ? `<span class="pill">You're registered</span> ${joined[s.id] ? `<a class="btn small" href="${esc(joined[s.id])}" target="_blank" rel="noopener">Join Google Meet</a>` : ""}`
+                : `<button class="btn small" data-action="register">Register</button>`}
+              ${isStaff() && s.status !== "CANCELLED" ? `<button class="btn danger small" data-action="cancel-session">Cancel session</button>` : ""}
+            </div>
+          </article>`).join("") : `<p class="muted">No upcoming sessions.</p>`;
+      });
+    };
+    $("#view-live").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const id = btn.closest("[data-session]").dataset.session;
+      if (btn.dataset.action === "register") {
+        if (!requireSignIn()) return;
+        run(btn, async () => { await api(`/live-sessions/${id}/register`, { method: "POST" }); toast("You're registered!"); renderers.live(); });
+      }
+      if (btn.dataset.action === "cancel-session" && confirm("Cancel this session?")) {
+        run(btn, async () => { await api(`/live-sessions/${id}`, { method: "DELETE" }); renderers.live(); });
+      }
+    });
+
+    // ---------- AI tutor ----------
+    renderers.tutor = () => {
+      const el = $("#view-tutor");
+      if (el.dataset.ready) return;
+      el.dataset.ready = "1";
+      el.innerHTML = `<h2>AI tutor</h2>
+        <form class="card" id="askForm">
+          <label for="askPrompt">Ask anything about your learning</label>
+          <textarea id="askPrompt" maxlength="8000" required placeholder="e.g. Explain prompt engineering in simple terms"></textarea>
+          <div class="row" style="margin-top:8px"><button class="btn" id="askBtn">Ask</button></div>
+        </form>
+        <div id="answer"></div>`;
+      $("#askForm").onsubmit = (e) => {
+        e.preventDefault();
+        if (!requireSignIn()) return;
+        $("#answer").innerHTML = `<p class="muted">Thinking…</p>`;
+        run($("#askBtn"), async () => {
+          const { text } = await api("/ai/ask", { method: "POST", body: {
+            prompt: $("#askPrompt").value,
+            systemInstruction: "You are NOMOO's friendly AI tutor. Answer clearly and concisely for working professionals.",
+          } });
+          $("#answer").innerHTML = `<div class="card pre">${esc(text)}</div>`;
+        }).finally(() => { if ($("#answer").textContent === "Thinking…") $("#answer").innerHTML = ""; });
+      };
+    };
+
+    // ---------- manage (instructors & admins) ----------
+    renderers.admin = async () => {
+      const el = $("#view-admin");
+      if (!isStaff()) { el.innerHTML = ""; return; }
+      el.innerHTML = `<h2>Manage</h2><p class="muted">Loading…</p>`;
+      await run(null, async () => {
+        const [{ courses }, { profiles }, health, users] = await Promise.all([
+          api("/courses"), api("/avatar-profiles"), api("/health"),
+          isAdmin() ? api("/users") : Promise.resolve(null),
+        ]);
+        const i = health.integrations;
+        const courseOptions = courses.map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
+        const profileOptions = `<option value="">Default presenter</option>` + profiles.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+        el.innerHTML = `<h2>Manage</h2>
+          <div class="card"><h3>Integrations</h3>
+            <p class="muted">Gemini AI: <b>${i.gemini ? "on" : "off"}</b> · Avatar videos (D-ID): <b>${i.avatarTutor ? "on" : "off"}</b> · Auto Google Meet links: <b>${i.googleMeet ? "on" : "off (paste a link when scheduling)"}</b></p></div>
+
+          <form class="card" id="newCourse"><h3>New course</h3>
+            <label>Title</label><input name="title" required maxlength="200" />
+            <label>Description</label><textarea name="description" maxlength="2000"></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn">Create course</button></div></form>
+
+          ${courses.length ? `<form class="card" id="newLesson"><h3>New lesson</h3>
+            <div class="grid2">
+              <div><label>Course</label><select name="courseId">${courseOptions}</select></div>
+              <div><label>Order</label><input name="order" type="number" min="0" value="0" /></div>
+              <div><label>Title</label><input name="title" required maxlength="200" /></div>
+              <div><label>Avatar tutor</label><select name="avatarProfileId">${profileOptions}</select></div>
+            </div>
+            <label>Script (what the tutor says)</label><textarea name="script" required maxlength="20000"></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn">Add lesson</button></div></form>` : ""}
+
+          ${courses.flatMap((c) => c.lessons.map((l) => ({ ...l, courseTitle: c.title }))).map((l) => `
+            <div class="card" data-lesson="${esc(l.id)}">
+              <h3>${esc(l.title)}</h3><p class="muted">${esc(l.courseTitle)} · Avatar video: <b>${esc(l.avatarStatus)}</b>${l.avatarError ? ` — ${esc(l.avatarError)}` : ""}</p>
+              <div class="row">
+                <input placeholder="Topic for AI script, e.g. 'What is a large language model?'" data-field="topic" style="flex:1;min-width:200px" />
+                <button class="btn small secondary" data-action="gen-script">Write script with AI</button>
+                <button class="btn small" data-action="gen-video">Make avatar video</button>
+                ${l.avatarStatus === "PENDING" ? `<button class="btn small secondary" data-action="video-status">Check video</button>` : ""}
+                <button class="btn small danger" data-action="delete-lesson">Delete</button>
+              </div>
+            </div>`).join("")}
+
+          <form class="card" id="newSession"><h3>Schedule a live session</h3>
+            <div class="grid2">
+              <div><label>Title</label><input name="title" required maxlength="200" /></div>
+              <div><label>Course (optional)</label><select name="courseId"><option value="">—</option>${courseOptions}</select></div>
+              <div><label>Starts</label><input name="start" type="datetime-local" required /></div>
+              <div><label>Ends</label><input name="end" type="datetime-local" required /></div>
+            </div>
+            <label>Description</label><textarea name="description" maxlength="2000"></textarea>
+            ${i.googleMeet ? "" : `<label>Google Meet link</label><input name="meetLink" type="url" placeholder="https://meet.google.com/…" required />`}
+            <div class="row" style="margin-top:10px"><button class="btn">Schedule</button></div></form>
+
+          <form class="card" id="newProfile"><h3>New avatar tutor</h3>
+            <div class="grid2">
+              <div><label>Name</label><input name="name" required maxlength="120" /></div>
+              <div><label>Presenter photo URL</label><input name="presenterImageUrl" type="url" required /></div>
+              <div><label>Voice provider</label><select name="voiceProvider"><option>microsoft</option><option>amazon</option><option>elevenlabs</option></select></div>
+              <div><label>Voice id</label><input name="voiceId" value="en-US-JennyNeural" required /></div>
+            </div>
+            <div class="row" style="margin-top:10px"><button class="btn">Save tutor</button></div></form>
+
+          ${users ? `<div class="card"><h3>People &amp; roles</h3>
+            ${users.users.map((u) => `<div class="row" style="margin:6px 0" data-user="${esc(u.id)}">${avatar(u)}
+              <span style="flex:1;min-width:140px">${esc(u.name)} <span class="muted">${esc(u.email || "")}</span></span>
+              <select data-action="role" style="width:auto">${["MEMBER", "INSTRUCTOR", "ADMIN"].map((r) => `<option ${r === u.role ? "selected" : ""}>${r}</option>`).join("")}</select>
+            </div>`).join("")}</div>` : ""}`;
+
+        const form = (id, fn) => { const f = $(id); if (f) f.onsubmit = (e) => { e.preventDefault(); run(f.querySelector("button"), () => fn(Object.fromEntries(new FormData(f)))); }; };
+        form("#newCourse", async (d) => { await api("/courses", { method: "POST", body: d }); toast("Course created"); renderers.admin(); });
+        form("#newLesson", async (d) => {
+          await api(`/courses/${d.courseId}/lessons`, { method: "POST", body: { title: d.title, script: d.script, order: Number(d.order) || 0, avatarProfileId: d.avatarProfileId || null } });
+          toast("Lesson added"); renderers.admin();
+        });
+        form("#newSession", async (d) => {
+          await api("/live-sessions", { method: "POST", body: {
+            title: d.title, description: d.description || undefined, courseId: d.courseId || undefined,
+            scheduledStart: new Date(d.start).toISOString(), scheduledEnd: new Date(d.end).toISOString(),
+            meetLink: d.meetLink || undefined,
+          } });
+          toast("Session scheduled"); renderers.admin();
+        });
+        form("#newProfile", async (d) => { await api("/avatar-profiles", { method: "POST", body: d }); toast("Tutor saved"); renderers.admin(); });
+      });
+    };
+    $("#view-admin").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      const card = btn?.closest("[data-lesson]");
+      if (!card) return;
+      const id = card.dataset.lesson;
+      const a = btn.dataset.action;
+      if (a === "gen-script") {
+        const topic = card.querySelector('[data-field="topic"]').value.trim();
+        if (!topic) return toast("Type a topic first.");
+        run(btn, async () => { await api(`/courses/lessons/${id}/script/generate`, { method: "POST", body: { topic } }); toast("Script written — see it on the Courses page."); renderers.admin(); });
+      }
+      if (a === "gen-video") run(btn, async () => { await api(`/courses/lessons/${id}/avatar/generate`, { method: "POST" }); toast("Video started — it takes about a minute."); renderers.admin(); });
+      if (a === "video-status") run(btn, async () => { const { lesson } = await api(`/courses/lessons/${id}/avatar/status`); toast(`Video: ${lesson.avatarStatus}`); renderers.admin(); });
+      if (a === "delete-lesson" && confirm("Delete this lesson?")) run(btn, async () => { await api(`/courses/lessons/${id}`, { method: "DELETE" }); renderers.admin(); });
+    });
+    $("#view-admin").addEventListener("change", (e) => {
+      const sel = e.target.closest('select[data-action="role"]');
+      if (!sel) return;
+      const uid = sel.closest("[data-user]").dataset.user;
+      run(sel, async () => { await api(`/users/${uid}/role`, { method: "PATCH", body: { role: sel.value } }); toast("Role updated"); });
+    });
+
+    renderers.community();
+  </script>
+</body>
+</html>

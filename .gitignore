@@ -1,5 +1,9 @@
 node_modules/
+lib/
 dist/
 .env
-*.db
-*.db-journal
+.env.local
+*.local
+.firebase/
+*-debug.log
+firebase-export-*/

@@ -1,37 +1,67 @@
-import "dotenv/config";
+// Runtime configuration.
+//
+// Secrets (API keys, service-account JSON) are stored in Google Secret
+// Manager via `firebase functions:secrets:set NAME` and bound to the function
+// in src/index.ts, which exposes them as process.env at runtime.
+// Non-secret settings live in backend/.env (see .env.example), which Firebase
+// loads automatically on deploy and in the emulator.
+//
+// Everything is read lazily (getters) so a missing value only disables the
+// feature that needs it instead of crashing the whole API.
 
-function required(name: string, fallback?: string): string {
-  const value = process.env[name] ?? fallback;
-  if (value === undefined) {
-    throw new Error(`Missing required env var: ${name}`);
-  }
+// A secret set to "none" (or left empty) counts as not configured, so you can
+// deploy before you have every key: `firebase functions:secrets:set D_ID_API_KEY`
+// and type `none`.
+function optional(name: string): string | undefined {
+  const value = process.env[name]?.trim();
+  if (!value || value.toLowerCase() === "none") return undefined;
   return value;
 }
 
 export const env = {
-  port: Number(process.env.PORT ?? 4000),
-  jwtSecret: required("JWT_SECRET", "dev-only-insecure-secret"),
-  corsOrigin: process.env.CORS_ORIGIN ?? "*",
+  get corsOrigin() {
+    return optional("CORS_ORIGIN") ?? true; // true = reflect request origin
+  },
 
-  // Google Meet integration — optional, feature checks this at call time.
-  googleServiceAccountJson: process.env.GOOGLE_SERVICE_ACCOUNT_JSON || undefined,
-  googleImpersonateEmail: process.env.GOOGLE_IMPERSONATE_EMAIL || undefined,
+  // Verified emails that are automatically ADMIN on sign-in. This is how the
+  // very first admin is created; more roles can then be granted in the app.
+  get adminEmails(): string[] {
+    return (optional("ADMIN_EMAILS") ?? "")
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+  },
+
+  // Google Meet auto-scheduling (Workspace only).
+  get googleServiceAccountJson() {
+    return optional("GOOGLE_SERVICE_ACCOUNT_JSON");
+  },
+  get googleImpersonateEmail() {
+    return optional("GOOGLE_IMPERSONATE_EMAIL");
+  },
   get googleMeetConfigured() {
     return Boolean(this.googleServiceAccountJson && this.googleImpersonateEmail);
   },
 
-  // Google Cloud / Gemini — backs every AI feature (lesson-script
-  // generation, tutor assistant). Optional; features check this at call time.
-  geminiApiKey: process.env.GEMINI_API_KEY || undefined,
-  geminiModel: process.env.GEMINI_MODEL || "gemini-2.0-flash",
+  // Gemini — every AI feature.
+  get geminiApiKey() {
+    return optional("GEMINI_API_KEY");
+  },
+  get geminiModel() {
+    return optional("GEMINI_MODEL") ?? "gemini-2.0-flash";
+  },
   get geminiConfigured() {
     return Boolean(this.geminiApiKey);
   },
 
-  // Avatar tutor (D-ID) — optional, feature checks this at call time.
-  dIdApiKey: process.env.D_ID_API_KEY || undefined,
-  dIdDefaultPresenterImageUrl: process.env.D_ID_DEFAULT_PRESENTER_IMAGE_URL || undefined,
+  // D-ID avatar tutor.
+  get dIdApiKey() {
+    return optional("D_ID_API_KEY");
+  },
+  get dIdDefaultPresenterImageUrl() {
+    return optional("D_ID_DEFAULT_PRESENTER_IMAGE_URL");
+  },
   get avatarTutorConfigured() {
-    return Boolean(this.dIdApiKey && this.dIdDefaultPresenterImageUrl);
+    return Boolean(this.dIdApiKey);
   },
 };
