@@ -69,20 +69,28 @@ section{scroll-margin-top:72px}
 .niche-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 @media(max-width:1080px){.niche-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.niche-grid{grid-template-columns:1fr;gap:16px}}
-.niche{position:relative;text-align:start;padding:32px 24px 24px;display:flex;flex-direction:column;gap:16px;min-height:300px;overflow:hidden;cursor:pointer}
+.niche{position:relative;text-align:start;padding:0 24px 24px;display:flex;flex-direction:column;gap:12px;overflow:hidden;cursor:pointer}
+.niche-art{margin:0 -24px 4px;aspect-ratio:16/11;background:var(--art);display:grid;place-items:center;overflow:hidden;padding:14px 0 6px}
+.niche-art img{height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .5s var(--ease)}
+.niche:hover .niche-art img{transform:scale(1.06)}
 .niche::after{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:var(--elc);transform:scaleX(0);transform-origin:center;transition:transform .3s var(--ease)}
 .niche:hover::after,.niche:focus-visible::after{transform:scaleX(1)}
-.niche h3{font-size:20px;line-height:28px;font-weight:600;min-height:56px;display:flex;align-items:flex-end;margin-top:8px}
+.niche h3{font-size:20px;line-height:28px;font-weight:600;min-height:56px;display:flex;align-items:flex-start;margin-top:8px}
 @media(max-width:560px){.niche h3{min-height:0}}
 .niche p{font-size:14px;line-height:22px;color:var(--ink-2)}
 .niche-courses{display:flex;gap:6px;margin-top:auto;padding-top:16px;border-top:1px solid var(--outline-soft)}
-.niche-courses span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
-.niche-courses svg{width:16px;height:16px;stroke:var(--charcoal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.niche-courses .art{width:34px;height:34px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--outline-soft)}
 .niche-go{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;color:var(--primary)}
 .niche-go svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;transition:transform .2s var(--ease)}
 .niche:hover .niche-go svg{transform:translateX(-4px)}
 [dir="ltr"] .niche:hover .niche-go svg{transform:translateX(4px)}
 .niche-note{margin-top:40px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;color:var(--ink-2)}
+
+/* ---------- Journey art ---------- */
+.journey{margin:0 auto 72px;max-width:920px;border-radius:var(--r-32);overflow:hidden;background:var(--art);position:relative;box-shadow:var(--e1)}
+.journey img{width:100%;aspect-ratio:1376/768;object-fit:cover}
+.journey figcaption{position:absolute;bottom:16px;inset-inline-start:16px;background:rgba(255,255,255,.92);padding:6px 14px;border-radius:var(--pill);font-size:13px;font-weight:600}
+@media(max-width:760px){.journey{margin-bottom:48px;border-radius:var(--r-24)}}
 
 /* ---------- Steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;counter-reset:s}
@@ -106,8 +114,9 @@ section{scroll-margin-top:72px}
 @media(max-width:760px){.course-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
 @media(max-width:480px){.course-grid{grid-template-columns:1fr}}
 .cc{overflow:hidden;display:flex;flex-direction:column}
-.cc-img{aspect-ratio:16/9;background:var(--surface-dim);overflow:hidden;position:relative}
-.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cc-img{aspect-ratio:4/3;background:var(--art);overflow:hidden;position:relative;display:grid;place-items:center}
+.cc-img img{width:auto;height:100%;max-width:100%;object-fit:contain;transition:transform .6s var(--ease)}
+.cc-el{position:absolute;top:12px;inset-inline-end:12px}
 .cc:hover .cc-img img{transform:scale(1.05)}
 .cc-num{position:absolute;top:12px;inset-inline-start:12px;height:26px;min-width:26px;padding:0 8px;border-radius:8px;background:rgba(255,255,255,.92);font-family:var(--display);font-weight:700;font-size:13px;display:grid;place-items:center}
 .cc-body{padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -138,7 +147,9 @@ section{scroll-margin-top:72px}
 .mv span{font-size:14px;line-height:22px;color:var(--ink-2)}
 .values{display:flex;gap:12px;flex-wrap:wrap}
 .elements{margin-top:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.elem{padding:28px 24px;border-radius:var(--r-24);background:var(--surface);box-shadow:var(--e1);display:flex;flex-direction:column;gap:12px}
+.elem{padding:0 24px 28px;border-radius:var(--r-24);background:var(--surface);box-shadow:var(--e1);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.elem-art{margin:0 -24px 8px;aspect-ratio:16/10;background:var(--art);overflow:hidden}
+.elem-art img{width:100%;height:100%;object-fit:cover}
 .elem-bar{width:32px;height:4px;border-radius:4px}
 .elem h4{font-size:18px;font-weight:600}
 .elem p{font-size:14px;line-height:22px;color:var(--ink-2)}
@@ -202,7 +213,8 @@ section{scroll-margin-top:72px}
 .r-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start;padding:40px 0 120px}
 @media(max-width:1020px){.r-grid{grid-template-columns:1fr}}
 .r-hero{display:flex;gap:24px;align-items:flex-start;margin-bottom:40px}
-.r-hero .ico{width:72px;height:72px;border-radius:20px}.r-hero .ico svg{width:36px;height:36px}
+.r-emblem{width:128px;height:128px;border-radius:28px;box-shadow:var(--e1)}
+@media(max-width:600px){.r-hero{flex-direction:column;gap:16px}.r-emblem{width:96px;height:96px;border-radius:22px}}
 .r-hero h1{margin:8px 0 8px}
 .r-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .r-facts .chip{height:32px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline-soft)}
@@ -212,11 +224,11 @@ section{scroll-margin-top:72px}
 .r-block>p{font-size:14px;color:var(--ink-2);margin-bottom:28px}
 /* phases */
 .phases{display:grid;gap:0;position:relative}
-.phase{display:grid;grid-template-columns:56px 96px 1fr auto;gap:20px;align-items:center;padding:16px 0;position:relative}
+.phase{display:grid;grid-template-columns:56px 72px 1fr auto;gap:20px;align-items:center;padding:16px 0;position:relative}
 .phase+.phase{border-top:1px dashed var(--outline-soft)}
 .ph-dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:18px;position:relative;z-index:1}
-.ph-img{width:96px;height:64px;border-radius:12px;overflow:hidden;background:var(--surface-dim)}
-.ph-img img{width:100%;height:100%;object-fit:cover}
+.ph-img{width:72px;height:72px;border-radius:16px;overflow:hidden;background:var(--art)}
+.ph-img img{width:100%;height:100%;object-fit:contain}
 .ph-txt b{display:block;font-size:16px;line-height:24px}
 .ph-txt span{font-size:13px;color:var(--ink-2)}
 .ph-days{font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;background:var(--surface-dim);padding:6px 12px;border-radius:8px}
@@ -291,6 +303,7 @@ const I = (n, x) => N.icon(n, x);
 const fwd = () => N.lang === 'ar' ? 'arrow' : 'arrowFwd';
 const elColor = { water: 'var(--water)', earth: 'var(--earth)', fire: 'var(--fire)', air: 'var(--air)' };
 const elTint = { water: 'var(--water-t)', earth: 'var(--earth-t)', fire: 'var(--fire-t)', air: 'var(--air-t)' };
+const elName = { water: () => T('ماء', 'Water'), earth: () => T('أرض', 'Earth'), fire: () => T('نار', 'Fire'), air: () => T('هواء', 'Air') };
 
 N.setLang(N.lang);
 N.welcome(2000);
@@ -313,20 +326,20 @@ function renderHeader(){
 function renderHome(){
   const nicheCards = N.NICHES.map(n => `
     <button class="card card-hover niche reveal" style="--elc:${elColor[n.el]}" data-route="${n.id}" type="button">
-      <span class="ico ico-${n.el}">${I(n.id)}</span>
+      <div class="niche-art"><img src="assets/n-${n.id}.jpg" alt="" loading="lazy"></div>
       <h3>${N.L(n).t}</h3>
       <p>${N.L(n).s}</p>
       <div class="niche-courses" aria-label="${T('دورات المسار', 'Route courses')}">
-        ${N.routeCourses(n.id).map(cid => { const c = N.course(cid); return `<span style="background:${elTint[c.el]}" title="${N.L(c).t}">${I(cid)}</span>`; }).join('')}
+        ${N.routeCourses(n.id).map(cid => { const c = N.course(cid); return `<span class="art art-xs" title="${N.L(c).t}"><img src="assets/${c.img}" alt="${N.L(c).t}" loading="lazy"></span>`; }).join('')}
       </div>
       <div class="niche-go">${T('مسارك في ٤٥ يومًا', 'Your 45-day route')} ${I(fwd())}</div>
     </button>`).join('');
 
   const courseCards = N.COURSES.map((c, i) => `
     <article class="card card-hover cc reveal">
-      <div class="cc-img"><img src="assets/${c.img}" alt="" loading="lazy"><span class="cc-num">${N.num(i + 1)}</span></div>
+      <div class="cc-img"><img src="assets/${c.img}" alt="${N.L(c).t}" loading="lazy"><span class="cc-num">${N.num(i + 1)}</span><span class="chip chip-${c.el} cc-el">${elName[c.el]()}</span></div>
       <div class="cc-body">
-        <h3><span class="ico ico-sm ico-${c.el}">${I(c.id)}</span>${N.L(c).t}</h3>
+        <h3>${N.L(c).t}</h3>
         <p>${N.L(c).d}</p>
         <div class="cc-meta"><span>${I('book')}${T('٨ دروس', '8 lessons')}</span><span>${I('clock')}${T('٢٠ دقيقة للدرس', '20 min each')}</span></div>
       </div>
@@ -379,6 +392,8 @@ function renderHome(){
         <span class="eyebrow">${T('كيف يعمل', 'How it works')}</span>
         <h2 class="t-h1">${T('أربع خطوات، ثم تبدأ يومك الأول.', 'Four steps — then day one begins.')}</h2>
       </div>
+      <figure class="journey reveal"><img src="assets/how-journey.jpg" alt="${T('رحلة ٤٥ يومًا عبر الماء والأرض والنار والهواء نحو النجمة الذهبية', 'A 45-day journey through water, earth, fire and air toward the golden star')}" loading="lazy">
+        <figcaption>${T('رحلة ٤٥ يومًا · الأركان الأربعة', '45-day journey · the four pillars')}</figcaption></figure>
       <div class="steps">
         ${[['target', 'water', T('اختر فئتك', 'Pick your niche'), T('صاحب مشروع، أم، موظف، طالب… اختر ما يشبهك.', 'Owner, mother, employee, student… pick what fits you.')],
            ['route', 'earth', T('راجع مسارك', 'Review your route'), T('خمس دورات في ٤٥ يومًا، درس من ٢٠ دقيقة كل يوم.', 'Five courses in 45 days, one 20-minute lesson a day.')],
@@ -410,7 +425,7 @@ function renderHome(){
   <section class="sec-tight">
     <div class="container">
       <div class="band reveal">
-        <div class="band-img"><img src="assets/water-learning.jpg" alt="" loading="lazy"></div>
+        <div class="band-img"><img src="assets/village.jpg" alt="${T('قرية سودانية على ضفاف النيل', 'A Sudanese riverside village')}" loading="lazy"></div>
         <div class="band-txt">
           <span class="eyebrow">${T('نمو منصة سودانية للجميع', 'NOMOO: Sudanese, for everyone')}</span>
           <h2 class="t-h2">${T('صُمّم ليشمل الجميع، دون أن يصعب على أحد.', 'Built to include everyone — without being hard for anyone.')}</h2>
@@ -445,11 +460,11 @@ function renderHome(){
         </div>
       </div>
       <div class="elements">
-        ${[['water', T('الماء · التعلّم', 'Water · Learning'), T('المعرفة تجري كالنهر، والمقرن حيث يلتقي ما تعرفه بما تتعلمه.', 'Knowledge flows like the Nile; the confluence is where what you know meets what you learn.')],
-           ['earth', T('الأرض · النمو', 'Earth · Growth'), T('جذور ثابتة وأدوات في يدك، كالجبنة في كل بيت.', 'Steady roots and tools in hand, like the jebena in every home.')],
-           ['fire', T('النار · العمل', 'Fire · Action'), T('كل درس ينتهي بتطبيق؛ نتعلّم لنُنجز.', 'Every lesson ends in practice; we learn to get things done.')],
-           ['air', T('الهواء · الحوار', 'Air · Dialogue'), T('مجتمع ومجالس وحديث، لأن لا أحد ينمو وحده.', 'Community, gatherings and conversation — no one grows alone.')]]
-          .map(e => `<div class="elem reveal"><span class="elem-bar" style="background:${elColor[e[0]]}"></span><h4>${e[1]}</h4><p>${e[2]}</p></div>`).join('')}
+        ${[['water', 'water-learning.jpg', T('الماء · المقرن', 'Water · Al-Muqran'), T('ملتقى النيلين الأزرق والأبيض. هنا التعلّم والأساسيات والوضوح.', 'Where the Blue and White Nile meet. Learning, foundations and clarity.')],
+           ['earth', 'earth-nursery.jpg', T('الأرض · مروي', 'Earth · Meroe'), T('أهرامات مروي والكثبان والنخلة والجبنة. هنا الأدوات والسوق والنمو.', 'Meroe pyramids, dunes, the date palm and the jebena. Tools, market and growth.')],
+           ['fire', 'fire-workshop.jpg', T('النار · الكانون', 'Fire · The kanon'), T('نار الكانون وقوس سواكن والفانوس. هنا الورشة والقيادة والإبداع.', 'The kanon hearth, the Suakin arch and the lantern. Workshop, leadership and creativity.')],
+           ['air', 'air-diwan.jpg', T('الهواء · التاكا', 'Air · Taka'), T('جبال التاكا في كسلا وقمرية أم درمان. هنا الديوان والحوار والأنظمة والوكلاء.', 'Kassala’s Taka peaks and the Omdurman qamariya. Diwan, dialogue, systems and agents.')]]
+          .map(e => `<div class="elem reveal"><div class="elem-art"><img src="assets/${e[1]}" alt="" loading="lazy"></div><span class="elem-bar" style="background:${elColor[e[0]]}"></span><h4>${e[2]}</h4><p>${e[3]}</p></div>`).join('')}
       </div>
     </div>
   </section>
@@ -523,7 +538,7 @@ function renderRoute(id){
     </div>`).join('') + `
     <div class="phase grad reveal">
       <span class="ph-dot">${I('star')}</span>
-      <div class="ph-img" style="background:var(--earth-t)"><img src="assets/badges.jpg" alt="" loading="lazy"></div>
+      <div class="ph-img"><img src="assets/elements-emblem.jpg" alt="" loading="lazy" style="object-fit:cover"></div>
       <div class="ph-txt"><b>${T('اليوم ٤٥ · التخرّج', 'Day 45 · Graduation')}</b><span>${T('شهادة إتمام قابلة للتحقق، وشارة «النخلة».', 'A verifiable certificate and the Palm badge.')}</span></div>
       <div class="ph-end"><span class="ph-days">${T('اليوم', 'Day')} ${N.num(45)}</span></div>
     </div>`;
@@ -535,14 +550,14 @@ function renderRoute(id){
   }).join('');
   const legend = R.phases.map(p => `<span><i style="background:${elTint[p.course.el]};box-shadow:inset 0 0 0 1px ${elColor[p.course.el]}"></i>${N.L(p.course).t}</span>`).join('') +
     `<span><i style="box-shadow:inset 0 0 0 2px var(--outline)"></i>${T('مراجعة', 'Review')}</span><span><i style="background:var(--charcoal)"></i>${T('تخرّج', 'Graduation')}</span>`;
-  const others = N.NICHES.filter(x => x.id !== n.id).slice(0, 4).map(o => `<button class="card card-hover other" data-route="${o.id}" type="button"><span class="ico ico-sm ico-${o.el}">${I(o.id)}</span><b>${N.L(o).t}</b></button>`).join('');
+  const others = N.NICHES.filter(x => x.id !== n.id).slice(0, 4).map(o => `<button class="card card-hover other" data-route="${o.id}" type="button"><span class="art art-sq"><img src="assets/n-${o.id}.jpg" alt="" loading="lazy"></span><b>${N.L(o).t}</b></button>`).join('');
 
   document.getElementById('vRoute').innerHTML = `
   <div class="container r-top"><button class="back" data-home type="button">${I('arrowFwd')} ${T('كل المسارات', 'All routes')}</button></div>
   <div class="container r-grid">
     <div>
       <div class="r-hero reveal">
-        <span class="ico ico-${n.el}">${I(n.id)}</span>
+        <span class="art r-emblem"><img src="assets/n-${n.id}.jpg" alt=""></span>
         <div>
           <span class="eyebrow">${T('مسار الذكاء الفائق', 'Super Intelligence route')}</span>
           <h1 class="t-h1">${nl.t}</h1>

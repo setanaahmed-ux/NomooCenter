@@ -38,7 +38,7 @@ textarea.input{height:auto;min-height:96px;padding:14px 16px;resize:vertical;lin
 .lang-mini{height:36px;padding:0 12px;border-radius:var(--pill);box-shadow:inset 0 0 0 1px var(--outline);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .niche-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
 .niche-pick button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-12);box-shadow:inset 0 0 0 1px var(--outline);text-align:start;font-size:14px;font-weight:600;transition:box-shadow .2s,background .2s}
-.niche-pick button .ico{width:32px;height:32px;border-radius:9px}.niche-pick button .ico svg{width:18px;height:18px}
+.niche-pick button .art{width:36px;height:36px;border-radius:10px}
 .niche-pick button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-container)}
 @media(max-width:900px){.login{grid-template-columns:1fr}.login-art{min-height:260px;padding:24px}.login-art .bottom{display:none}}
 
@@ -110,9 +110,9 @@ textarea.input{height:auto;min-height:96px;padding:14px 16px;resize:vertical;lin
 .today-txt .lesson{margin-top:20px;display:flex;gap:16px;align-items:center;padding:16px;border-radius:var(--r-16);background:var(--surface-dim)}
 .today-txt .lesson b{display:block;font-size:16px;line-height:24px}
 .today-txt .acts{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
-.today-art{background:var(--water-t);position:relative}
-.today-art img{width:100%;height:100%;object-fit:cover}
-@media(max-width:860px){.today{grid-template-columns:1fr}.today-art{height:180px;order:-1}.today-txt{padding:24px}.today-txt h2{font-size:24px;line-height:32px}}
+.today-art{background:var(--art);position:relative;display:grid;place-items:center}
+.today-art img{width:100%;height:100%;object-fit:contain}
+@media(max-width:860px){.today{grid-template-columns:1fr}.today-art{height:200px;order:-1}.today-txt{padding:24px}.today-txt h2{font-size:24px;line-height:32px}}
 .stat{display:flex;flex-direction:column;gap:4px;padding:24px}
 .stat b{font-family:var(--display);font-size:30px;line-height:38px;font-weight:700}
 .stat span{font-size:13px;color:var(--ink-2)}
@@ -159,8 +159,8 @@ textarea.input{height:auto;min-height:96px;padding:14px 16px;resize:vertical;lin
 
 /* ================= COURSES ================= */
 .cc{overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:start}
-.cc-img{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--surface-dim)}
-.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cc-img{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--art);display:grid;place-items:center}
+.cc-img img{width:auto;max-width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
 .cc:hover .cc-img img{transform:scale(1.05)}
 .cc-state{position:absolute;top:12px;inset-inline-start:12px}
 .cc-state .chip{background:rgba(255,255,255,.94)}
@@ -175,9 +175,9 @@ textarea.input{height:auto;min-height:96px;padding:14px 16px;resize:vertical;lin
 .c-hero{display:grid;grid-template-columns:minmax(0,1fr) 420px;border-radius:var(--r-32);overflow:hidden;background:var(--surface);box-shadow:var(--e1);margin-bottom:32px}
 .c-hero .txt{padding:40px;display:flex;flex-direction:column;gap:12px;justify-content:center}
 .c-hero .txt h2{font-size:32px;line-height:40px}
-.c-hero .img{background:var(--surface-dim)}
-.c-hero .img img{width:100%;height:100%;object-fit:cover}
-@media(max-width:900px){.c-hero{grid-template-columns:1fr}.c-hero .img{height:200px;order:-1}.c-hero .txt{padding:24px}}
+.c-hero .img{background:var(--art);display:grid;place-items:center;min-height:320px}
+.c-hero .img img{width:100%;height:100%;max-height:420px;object-fit:contain}
+@media(max-width:900px){.c-hero{grid-template-columns:1fr}.c-hero .img{height:240px;min-height:0;order:-1}.c-hero .txt{padding:24px}}
 .ls{display:flex;align-items:center;gap:16px;padding:16px;border-radius:var(--r-16);transition:background .2s;width:100%;text-align:start}
 .ls:hover{background:var(--surface-dim)}
 .ls+.ls{border-top:1px solid var(--outline-soft)}
@@ -203,8 +203,8 @@ textarea.input{height:auto;min-height:96px;padding:14px 16px;resize:vertical;lin
 .slide h3{font-size:clamp(24px,2.8vw,34px);line-height:1.25;font-weight:700}
 .slide p{font-size:clamp(15px,1.4vw,18px);line-height:1.7;color:var(--ink-2);max-width:720px}
 .slide .tag{font-size:13px;font-weight:600;color:var(--primary)}
-.slide.cover{background:var(--water-t)}
-.slide.cover img{position:absolute;inset-block:0;inset-inline-end:0;width:46%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.slide.cover{background:var(--art)}
+.slide.cover img{position:absolute;inset-block:0;inset-inline-end:0;width:46%;height:100%;object-fit:contain}
 .slide.cover .c{max-width:52%;position:relative}
 @media(max-width:700px){.slide.cover img{display:none}.slide.cover .c{max-width:none}}
 .slide.rule-s{background:var(--night)}
@@ -435,7 +435,7 @@ function renderLogin(){
         <p>${T('ما الاسم الذي نناديك به؟ وأكّد مسارك.', 'What should we call you? And confirm your route.')}</p>
         <div class="field"><label for="f-name">${T('اسمك', 'Your name')}</label><input class="input" id="f-name" autocomplete="given-name" required></div>
         <div class="field"><label>${T('مسارك', 'Your route')}</label></div>
-        <div class="niche-pick">${N.NICHES.map(n => `<button type="button" data-pick="${n.id}" aria-pressed="${n.id === pickNiche}"><span class="ico ico-${n.el}">${N.icon(n.id)}</span>${N.L(n).t}</button>`).join('')}</div>
+        <div class="niche-pick">${N.NICHES.map(n => `<button type="button" data-pick="${n.id}" aria-pressed="${n.id === pickNiche}"><span class="art art-sm"><img src="assets/n-${n.id}.jpg" alt=""></span>${N.L(n).t}</button>`).join('')}</div>
         <button class="btn btn-primary btn-lg" type="submit">${T('جهّز مكتبي', 'Set up my office')}</button>`}
       </form>
     </div>
@@ -509,7 +509,7 @@ function shell(inner, opts){
   <div class="app">
     <aside class="side" aria-label="${T('القائمة', 'Menu')}">
       <a class="side-logo" href="#home"><img src="assets/logo.png" alt="NOMOO"></a>
-      <button class="me" data-go="profile" type="button">${av(U.name)}<div style="text-align:start"><b>${esc(U.name)}</b><span>${N.L(n).t}</span></div></button>
+      <button class="me" data-go="profile" type="button">${av(U.name)}<div style="text-align:start;flex:1;min-width:0"><b>${esc(U.name)}</b><span>${N.L(n).t}</span></div><span class="art art-sm" title="${N.L(n).t}"><img src="assets/n-${n.id}.jpg" alt=""></span></button>
       ${NAV().map(([id, ic, t, s]) => `<button class="nv ${activeNav === id ? 'on' : ''}" data-go="${id}" type="button">${S(ic)}${t}${s ? `<small>${s}</small>` : ''}</button>`).join('')}
       <div class="nav-t">${T('قريبًا في نمو', 'Coming soon')}</div>
       ${SOON().map(([id, ic, t]) => `<button class="nv soon ${view === 'soon' && arg === id ? 'on' : ''}" data-go="soon/${id}" type="button">${S(ic)}${t}${S('lock', 'style="width:14px;height:14px;margin-inline-start:auto;opacity:.5"')}</button>`).join('')}
@@ -540,8 +540,8 @@ function shell(inner, opts){
 /* ================= HOME (البرندة) ================= */
 function dayCard(d){
   if (!d) return '';
-  if (d.type === 'review') return { t: T('يوم المراجعة مع مرشد نمو', 'Review day with the NOMOO guide'), s: N.L(N.course(d.course)).t, img: 'badges.jpg', el: 'earth' };
-  if (d.type === 'grad') return { t: T('يوم التخرّج', 'Graduation day'), s: T('مشروعك الأخير وشهادتك', 'Your final project and certificate'), img: 'elements-emblem.jpg', el: 'earth' };
+  if (d.type === 'review') return { t: T('يوم المراجعة مع مرشد نمو', 'Review day with the NOMOO guide'), s: N.L(N.course(d.course)).t, img: 'how-journey.jpg', el: 'earth' };
+  if (d.type === 'grad') return { t: T('يوم التخرّج', 'Graduation day'), s: T('مشروعك الأخير وشهادتك', 'Your final project and certificate'), img: 'badges.jpg', el: 'earth' };
   const c = N.course(d.course), L = LESSONS[lessonKey(d)];
   return { t: L ? N.L(L.title) : `${T('الفصل', 'Chapter')} ${N.num(d.ch)} · ${T('الجزء', 'Part')} ${N.num(d.pt)}`, s: N.L(c).t, img: c.img, el: c.el };
 }
@@ -553,7 +553,7 @@ async function pHome(){
   const cur = nd ? nd.ci : 0;
   const track = r.phases.map(p => { const pr = courseProgress(p.course.id);
     return `<button class="tk ${p.ci === cur ? 'cur' : ''}" data-go="course/${p.course.id}" type="button">
-      <span class="ico ico-sm ico-${p.course.el}">${N.icon(p.course.id)}</span><b>${N.L(p.course).t}</b>
+      <span class="art art-sq"><img src="assets/${p.course.img}" alt=""></span><b>${N.L(p.course).t}</b>
       <div class="bar"><i style="width:${pr.done / pr.total * 100}%;background:${elColor[p.course.el]}"></i></div>
       <small>${T('اليوم', 'Day')} ${N.num(p.from)}–${N.num(p.to)} · ${N.num(pr.done)}/${N.num(pr.total)}</small></button>`; }).join('');
   shell(`
@@ -620,7 +620,7 @@ function courseCard(c, mine){
     : started ? `<span class="chip chip-earth">${T('جارية', 'In progress')}</span>` : `<span class="chip">${T('تبدأ اليوم', 'Starts day')} ${N.num(R().phases[idx].from)}</span>`;
   return `<button class="card card-hover cc ${mine ? '' : 'locked'}" data-go="course/${c.id}" type="button">
     <div class="cc-img"><img src="assets/${c.img}" alt="" loading="lazy"><span class="cc-state">${state}</span></div>
-    <div class="cc-body"><h3><span class="ico ico-sm ico-${c.el}">${N.icon(c.id)}</span>${N.L(c).t}</h3><p>${N.L(c).d}</p>
+    <div class="cc-body"><h3>${N.L(c).t}</h3><p>${N.L(c).d}</p>
     ${mine ? `<div class="cc-foot"><div class="bar"><i style="width:${pr.done / pr.total * 100}%"></i></div><small>${N.num(pr.done)}/${N.num(pr.total)}</small></div>` : `<div class="cc-foot"><small style="color:var(--ink-3)">${T('٨ دروس · ٢٠ دقيقة', '8 lessons · 20 min')}</small></div>`}</div></button>`;
 }
 function pCourses(){
@@ -664,7 +664,7 @@ function pCourse(){
 function slideHTML(s, L, i){
   const o = s[N.lang] || s.ar;
   switch (s.k) {
-    case 'cover': return `<div class="slide cover"><img src="assets/water-learning.jpg" alt=""><div class="c"><span class="tag">${N.L(L.pillar)}</span><h3>${o.h}</h3><p>${o.p}</p></div></div>`;
+    case 'cover': return `<div class="slide cover"><img src="assets/${L.coverImg || 'water-learning.jpg'}" alt=""><div class="c"><span class="tag">${N.L(L.pillar)}</span><h3>${o.h}</h3><p>${o.p}</p></div></div>`;
     case 'problem': return `<div class="slide"><h3>${o.h}</h3><div class="mock"><div class="bub me">${o.q}</div><div class="bub ai">${o.a}</div></div><p>${o.p}</p></div>`;
     case 'rule': return `<div class="slide rule-s"><h3>${o.h}</h3><p class="big">${o.p}</p><p>${o.s}</p></div>`;
     case 'tokens': return `<div class="slide"><h3>${o.h}</h3>
@@ -686,7 +686,7 @@ function slideHTML(s, L, i){
 }
 function soonLesson(d){
   const c = N.course(d.course);
-  return { title: { ar: `الفصل ${N.num(d.ch)} · الجزء ${N.num(d.pt)}`, en: `Chapter ${d.ch} · Part ${d.pt}` }, pillar: { ar: N.L(c).t, en: N.L(c).t }, soon: true,
+  return { title: { ar: `الفصل ${N.num(d.ch)} · الجزء ${N.num(d.pt)}`, en: `Chapter ${d.ch} · Part ${d.pt}` }, pillar: { ar: N.L(c).t, en: N.L(c).t }, soon: true, coverImg: c.img,
     slides: [{ k: 'cover', ar: { h: `${c.ar.t}: الفصل ${N.num(d.ch)} · الجزء ${N.num(d.pt)}`, p: 'يُرفع محتوى هذا الدرس قريبًا. عشرون دقيقة من التعلّم والتطبيق في انتظارك.' }, en: { h: `${c.en.t}: Chapter ${d.ch} · Part ${d.pt}`, p: 'This lesson’s content is being uploaded. Twenty minutes of learning and practice are on the way.' } }] };
 }
 let slideI = 0, lessonTab = 'comments';

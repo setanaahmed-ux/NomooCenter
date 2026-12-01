@@ -9,6 +9,7 @@ window.NOMOO_LESSONS = {
     title: { ar: 'داخل عقل الآلة: الرموز والتنبؤ والهلوسة', en: 'Inside the machine’s mind: tokens, prediction and hallucination' },
     pillar: { ar: 'ركيزة الملاحظة', en: 'Observation pillar' },
     video: '', // optional: paste a YouTube/Vimeo embed URL or an mp4 path
+    coverImg: 'c-basics.jpg',
     slides: [
       { k: 'cover', ar: { h: 'داخل عقل الآلة', p: 'اليوم لن نكتب أوامر، بل سنفهم كيف تفكّر الآلة. من يفهم الآلة يعرف كيف يخاطبها.' },
         en: { h: 'Inside the machine’s mind', p: 'Today we won’t write prompts — we’ll understand how the machine thinks. Whoever understands it knows how to talk to it.' } },
