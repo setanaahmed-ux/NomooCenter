@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نمو | NOMOO — نسخة تجريبية</title>
+  <meta name="description" content="نمو — مجلة ودورات ومجتمع وجلسات مباشرة للنمو المهني بروح سودانية." />
+  <meta property="og:title" content="نمو | NOMOO" />
+  <meta property="og:description" content="مجلة ودورات ومجتمع وجلسات مباشرة للنمو المهني بروح سودانية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 14.6 9.4 23 12 14.6 14.6 12 23 9.4 14.6 1 12 9.4 9.4Z' fill='%23EECD32'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --paper: #F5F5F3; --card: #FFFFFF; --container: #EFEFEC; --ink: #3A3A3A; --ink-2: #5F6368; --line: #D9D9D4;
+      --red: #C53131; --sky: #24B1E2; --yellow: #EECD32; --yellow-2: #D4A818; --mist: #C9DDF5;
+      --primary: #0F7AAE; --primary-hover: #0B5E86; --primary-soft: #E4F3FB; --ok: #1F8A4C;
+      --dark: #1F1F1F; --dark-ink: #E3E3E3;
+      --shadow-1: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+      --shadow-2: 0 1px 2px rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+      --shadow-3: 0 4px 8px 3px rgba(60,64,67,.15), 0 1px 3px rgba(60,64,67,.3);
+      --ease: cubic-bezier(.2,.7,.2,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/26px "IBM Plex Sans Arabic", system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+    h1, h2, h3, h4 { font-family: Rubik, "IBM Plex Sans Arabic", sans-serif; margin: 0; }
+    a { color: var(--primary); }
+    img { max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; width: 100%; }
+    .en { font-family: Rubik, sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .muted { color: var(--ink-2); }
+    .small { font-size: 14px; line-height: 22px; }
+    .pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .hidden { display: none !important; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    /* ---------- Header ---------- */
+    header.site { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
+    .headrow { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); flex: none; }
+    .brand b { font: 700 24px/1 Rubik, sans-serif; }
+    .brand span { font: 600 13px/1 Rubik, sans-serif; color: var(--ink-2); letter-spacing: .14em; }
+    nav.main { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+    nav.main::-webkit-scrollbar { display: none; }
+    nav.main a { white-space: nowrap; text-decoration: none; color: var(--ink-2); font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: background .3s, color .3s; }
+    nav.main a:hover { background: var(--container); color: var(--ink); }
+    nav.main a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .acct { flex: none; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 500; }
+    @media (max-width: 760px) {
+      .headrow { flex-wrap: wrap; row-gap: 8px; }
+      nav.main { order: 3; flex-basis: 100%; }
+      .acct { margin-inline-start: auto; }
+    }
+
+    /* ---------- Building blocks ---------- */
+    main { flex: 1; padding: 24px 0 64px; }
+    .card { background: var(--card); border-radius: 24px; box-shadow: var(--shadow-1); padding: 24px; }
+    .card + .card { margin-top: 16px; }
+    .stack > * + * { margin-top: 16px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid.g2, .grid.g3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid.g3 { grid-template-columns: repeat(3, 1fr); } .grid.g4 { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 640px) and (max-width: 959px) { .grid.g4 { grid-template-columns: repeat(2, 1fr); } }
+    .section { margin-top: 56px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .section-head h2 { font-size: 28px; line-height: 36px; }
+    .section-head p { margin: 4px 0 0; color: var(--ink-2); }
+    .page-head { margin-bottom: 24px; }
+    .page-head h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; }
+    .page-head p { margin: 6px 0 0; color: var(--ink-2); font-size: 17px; }
+    .bar { display: flex; gap: 6px; margin-bottom: 16px; }
+    .bar i { height: 6px; width: 28px; border-radius: 999px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; text-decoration: none; font: 600 15px/20px "IBM Plex Sans Arabic", sans-serif; padding: 12px 24px; border-radius: 999px; border: 0; cursor: pointer; transition: background .3s, transform .2s, box-shadow .2s; }
+    .btn:hover { background: var(--primary-hover); }
+    .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+    .btn.ghost:hover { background: var(--container); }
+    .btn.danger { background: transparent; color: var(--red); box-shadow: inset 0 0 0 1px var(--line); }
+    .btn.danger:hover { background: #FBEAEA; }
+    .btn.sm { padding: 8px 14px; font-size: 14px; }
+    .btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; pointer-events: none; }
+    .btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; padding: 3px 10px; border-radius: 8px; background: var(--container); color: var(--ink-2); font-weight: 500; }
+    .chip.blue { background: var(--primary-soft); color: var(--primary); }
+    .chip.red { background: #FBEAEA; color: var(--red); }
+    .chip.green { background: #E6F4EC; color: var(--ok); }
+    .chip.yellow { background: #FBF5DA; color: #8A6D00; }
+
+    label { display: block; font-size: 14px; font-weight: 600; color: var(--ink-2); margin: 14px 0 6px; }
+    input, textarea, select { width: 100%; font: 400 16px/24px "IBM Plex Sans Arabic", sans-serif; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+    textarea { min-height: 110px; resize: vertical; }
+    input[type="url"], input[type="email"], input.ltr { direction: ltr; text-align: right; }
+    .hint { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+    .form-grid { display: grid; gap: 0 16px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } .form-grid .full { grid-column: 1 / -1; } }
+
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; display: inline-grid; place-items: center; font: 700 15px/1 Rubik, sans-serif; overflow: hidden; flex: none; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .empty { text-align: center; padding: 40px 16px; color: var(--ink-2); }
+    .empty svg { margin-bottom: 8px; }
+    .spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--primary); border-radius: 50%; animation: spin .8s linear infinite; margin: 48px auto; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--dark); color: #fff; padding: 12px 20px; border-radius: 12px; box-shadow: var(--shadow-3); max-width: calc(100% - 32px); z-index: 50; transition: opacity .3s, transform .3s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; background: var(--card); border-radius: 32px; box-shadow: var(--shadow-1); padding: 40px 24px; display: grid; gap: 32px; align-items: center; }
+    @media (min-width: 860px) { .hero { grid-template-columns: 1.25fr 1fr; padding: 64px; } }
+    .hero::before { content: ""; position: absolute; width: 440px; height: 440px; border-radius: 50%; background: var(--mist); opacity: .5; inset-inline-start: -160px; bottom: -220px; }
+    .hero > * { position: relative; }
+    .kicker { font-weight: 600; color: var(--red); margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(34px, 6.5vw, 57px); line-height: 1.15; }
+    .hero p.lead { font-size: 18px; line-height: 30px; color: var(--ink-2); margin: 16px 0 28px; max-width: 34em; }
+    .cover { justify-self: center; width: min(300px, 100%); aspect-ratio: 3 / 4; border-radius: 16px; box-shadow: 0 18px 40px rgba(31,31,31,.22); overflow: hidden; background: var(--dark); color: var(--dark-ink); display: grid; place-items: center; transform: rotate(-2deg); }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover .ph { text-align: center; padding: 24px; }
+    .cover .ph b { display: block; font: 700 44px/1 Rubik, sans-serif; color: var(--yellow); margin: 12px 0 6px; }
+
+    /* ---------- Cards ---------- */
+    a.tile { display: block; text-decoration: none; color: var(--ink); background: var(--card); border-radius: 24px; box-shadow: var(--shadow-1); padding: 24px; transition: transform .2s var(--ease), box-shadow .2s; }
+    a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+    a.tile h3 { font-size: 20px; line-height: 28px; margin-top: 14px; }
+    a.tile p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; line-height: 24px; }
+
+    .course-card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: var(--card); border-radius: 24px; box-shadow: var(--shadow-1); overflow: hidden; transition: transform .2s var(--ease), box-shadow .2s; }
+    .course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+    .course-cover { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--mist), var(--primary-soft)); display: grid; place-items: center; overflow: hidden; }
+    .course-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .course-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .course-body h3 { font-size: 20px; line-height: 28px; }
+    .course-body p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 24px; flex: 1; }
+    .progress { height: 8px; border-radius: 999px; background: var(--container); overflow: hidden; }
+    .progress i { display: block; height: 100%; background: var(--ok); border-radius: 999px; }
+
+    .lesson-list { list-style: none; margin: 0; padding: 0; }
+    .lesson-list li a { display: flex; align-items: center; gap: 12px; padding: 14px 12px; border-radius: 16px; text-decoration: none; color: var(--ink); transition: background .2s; }
+    .lesson-list li a:hover { background: var(--container); }
+    .lesson-list li a.current { background: var(--primary-soft); }
+    .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 600 14px/1 Rubik, sans-serif; background: var(--container); color: var(--ink-2); }
+    .num.done { background: var(--ok); color: #fff; }
+
+    .layout-lesson { display: grid; gap: 24px; }
+    @media (min-width: 960px) { .layout-lesson { grid-template-columns: 1fr 320px; align-items: start; } .layout-lesson aside { position: sticky; top: 96px; } }
+    .player { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--dark); }
+    .player iframe, .player video { width: 100%; height: 100%; border: 0; display: block; }
+    .lesson-text { font-size: 17px; line-height: 30px; }
+
+    /* ---------- Community ---------- */
+    .post-head { display: flex; align-items: center; gap: 10px; }
+    .post-head .who { display: flex; flex-direction: column; line-height: 20px; }
+    .post-head .who b { font-weight: 600; }
+    .comment { display: flex; gap: 10px; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--line); }
+    .comment .avatar { width: 28px; height: 28px; font-size: 12px; }
+    .comment-form { display: flex; gap: 8px; margin-top: 14px; }
+    .comment-form input { flex: 1; min-width: 0; }
+
+    /* ---------- Live ---------- */
+    .session { display: flex; gap: 16px; }
+    .date-badge { flex: none; width: 64px; border-radius: 16px; background: var(--primary-soft); color: var(--primary); text-align: center; padding: 10px 4px; align-self: start; }
+    .date-badge b { display: block; font: 700 24px/1 Rubik, sans-serif; }
+    .date-badge span { font-size: 13px; font-weight: 600; }
+    .session h3 { font-size: 20px; line-height: 28px; }
+
+    /* ---------- Tutor ---------- */
+    .chat { display: flex; flex-direction: column; gap: 12px; min-height: 240px; }
+    .bubble { max-width: 85%; padding: 12px 16px; border-radius: 20px; line-height: 26px; }
+    .bubble.me { align-self: flex-start; background: var(--primary); color: #fff; border-end-start-radius: 6px; }
+    .bubble.ai { align-self: flex-end; background: var(--container); border-end-end-radius: 6px; }
+
+    /* ---------- Gallery / communities ---------- */
+    .gallery { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 720px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+    .gallery button { padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--line); aspect-ratio: 4 / 3; box-shadow: var(--shadow-1); transition: transform .2s, box-shadow .2s; }
+    .gallery button:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(1000px, 94vw); }
+    dialog.lightbox::backdrop { background: rgba(19,19,20,.88); }
+    dialog.lightbox img { max-width: 100%; max-height: 86vh; border-radius: 16px; display: block; }
+    dialog.lightbox p { color: var(--dark-ink); text-align: center; margin: 10px 0 0; }
+    a.community { display: flex; gap: 16px; align-items: center; background: var(--card); border-radius: 24px; padding: 20px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow-1); transition: transform .2s, box-shadow .2s; }
+    a.community:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+    a.community h3 { font-size: 18px; line-height: 26px; font-weight: 600; }
+    a.community p { margin: 2px 0 0; font-size: 14px; line-height: 22px; color: var(--ink-2); }
+    a.community .go { margin-inline-start: auto; color: var(--primary); flex: none; }
+
+    /* ---------- Tabs (manage / account) ---------- */
+    .tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .tabs a { white-space: nowrap; padding: 10px 16px; text-decoration: none; color: var(--ink-2); font-weight: 500; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+    .tabs a.active { color: var(--primary); border-color: var(--primary); font-weight: 600; }
+    .list-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .list-row:first-child { border-top: 0; }
+    .list-row .grow { flex: 1; min-width: 160px; }
+    details.edit > summary { cursor: pointer; list-style: none; }
+    details.edit > summary::-webkit-details-marker { display: none; }
+
+    footer.site { background: var(--dark); color: var(--dark-ink); padding: 32px 0; }
+    footer.site .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+    footer.site a { color: var(--dark-ink); text-decoration: none; }
+    footer.site small { color: #C4C7C5; }
+
+    .rise { animation: rise .7s var(--ease) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap headrow">
+      <a class="brand" href="#/" aria-label="نمو — الرئيسية">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 14.6 9.4 23 12 14.6 14.6 12 23 9.4 14.6 1 12 9.4 9.4Z" fill="#EECD32"/></svg>
+        <b>نمو</b><span class="en">NOMOO</span>
+      </a>
+      <nav class="main" id="nav" aria-label="القائمة الرئيسية">
+        <a href="#/" data-nav="">الرئيسية</a>
+        <a href="#/courses" data-nav="courses">الدورات</a>
+        <a href="#/community" data-nav="community">المجتمع</a>
+        <a href="#/live" data-nav="live">الجلسات المباشرة</a>
+        <a href="#/tutor" data-nav="tutor">المعلم الذكي</a>
+        <a href="#/manage" data-nav="manage" id="navManage" class="hidden">الإدارة</a>
+      </nav>
+      <a class="acct" href="#/account" id="acct"><span class="btn sm">تسجيل الدخول</span></a>
+    </div>
+  </header>
+
+  <div style="background:#FBF5DA;color:#5C4A00;font-size:14px;line-height:22px">
+    <div class="wrap row" style="padding:8px 16px;justify-content:space-between">
+      <span>نسخة تجريبية: البيانات محفوظة في هذا المتصفح فقط، والمحتوى المعروض أمثلة. أول حساب تنشئه يصبح مديراً لتجربة صفحة الإدارة.</span>
+      <button class="btn ghost sm" type="button" onclick="resetPreview()">إعادة ضبط التجربة</button>
+    </div>
+  </div>
+  <main><div class="wrap" id="app"><div class="spinner" role="status" aria-label="جارٍ التحميل"></div></div></main>
+
+  <footer class="site">
+    <div class="wrap">
+      <a class="brand" href="#/" style="color:var(--dark-ink)">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 14.6 9.4 23 12 14.6 14.6 12 23 9.4 14.6 1 12 9.4 9.4Z" fill="#EECD32"/></svg>
+        <b style="font-size:20px">نمو</b><span class="en" style="color:#C4C7C5">NOMOO</span>
+      </a>
+      <div class="row small">
+        <a href="#/courses">الدورات</a><span aria-hidden="true">·</span>
+        <a href="#/community">المجتمع</a><span aria-hidden="true">·</span>
+        <a href="#/live">الجلسات</a>
+      </div>
+      <small>© <span id="year"></span> نمو. جميع الحقوق محفوظة.</small>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox"><img id="lightImg" alt="" /><p id="lightCap"></p></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    // =====================================================================
+    //  NOMOO — the whole site in one file.
+    //  Data lives in Firebase (Auth + Firestore); security is enforced by
+    //  firestore.rules. Site content (magazine, photos, community links),
+    //  courses, lessons and live sessions are all edited from the "الإدارة"
+    //  (Manage) page — no code changes needed.
+    // =====================================================================
+    // =====================================================================
+    //  STANDALONE PREVIEW: no servers, nothing connected.
+    //  A tiny stand-in for Firebase that keeps all data in this browser
+    //  (localStorage, or memory if storage is blocked). The first account
+    //  you create becomes ADMIN so you can try the Manage page.
+    // =====================================================================
+    const IS_LOCAL = false;
+    const AI_API = "about:invalid"; // AI tutor shows "coming soon" in the preview
+    const STORE_KEY = "nomoo-preview-v1";
+
+    class Timestamp {
+      constructor(ms) { this.ms = ms; }
+      static now() { return new Timestamp(Date.now()); }
+      static fromDate(d) { return new Timestamp(d.getTime()); }
+      toDate() { return new Date(this.ms); }
+      toMillis() { return this.ms; }
+    }
+    const SERVER_TS = { __server: true };
+    const serverTimestamp = () => SERVER_TS;
+    const increment = (n) => ({ __inc: n });
+
+    const ser = (v) => JSON.stringify(v, (k, x) => (x instanceof Timestamp ? { __ts: x.ms } : x));
+    const de = (s) => JSON.parse(s, (k, x) => (x && typeof x === "object" && "__ts" in x ? new Timestamp(x.__ts) : x));
+    let store;
+    function load() {
+      if (store) return store;
+      try { const raw = localStorage.getItem(STORE_KEY); if (raw) store = de(raw); } catch {}
+      if (!store) store = seedStore();
+      return store;
+    }
+    function persist() { try { localStorage.setItem(STORE_KEY, ser(store)); } catch {} }
+    window.resetPreview = () => { try { localStorage.removeItem(STORE_KEY); } catch {} location.hash = "#/"; location.reload(); };
+
+    const newId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    const isPlain = (v) => v && typeof v === "object" && !(v instanceof Timestamp) && !Array.isArray(v);
+    function resolve(value, prev) {
+      if (value === SERVER_TS) return Timestamp.now();
+      if (value && typeof value === "object" && "__inc" in value) return (typeof prev === "number" ? prev : 0) + value.__inc;
+      if (isPlain(value)) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolve(v, prev?.[k])]));
+      return value;
+    }
+    function deepMerge(a, b) {
+      const out = { ...(a || {}) };
+      for (const [k, v] of Object.entries(b)) out[k] = isPlain(v) && isPlain(out[k]) ? deepMerge(out[k], v) : v;
+      return out;
+    }
+
+    // ---- refs & queries
+    const db = { kind: "db" };
+    const join = (parts) => parts.filter((p) => p && p.kind !== "db").map((p) => (typeof p === "string" ? p : p.path)).join("/");
+    function collection(...parts) { return { kind: "col", path: join(parts) }; }
+    function doc(...parts) {
+      if (parts.length === 1 && parts[0].kind === "col") return { kind: "doc", path: `${parts[0].path}/${newId()}`, get id() { return this.path.split("/").pop(); } };
+      const path = join(parts);
+      return { kind: "doc", path, id: path.split("/").pop() };
+    }
+    const orderBy = (field, dir = "asc") => ({ kind: "orderBy", field, dir });
+    const limit = (n) => ({ kind: "limit", n });
+    const query = (col, ...cons) => ({ kind: "query", path: col.path, cons });
+
+    function snap(path) {
+      const data = load().docs[path];
+      const id = path.split("/").pop();
+      return { id, ref: { kind: "doc", path, id }, exists: () => data !== undefined, data: () => (data === undefined ? undefined : de(ser(data))), get: (k) => data?.[k] };
+    }
+    const sortVal = (v) => (v instanceof Timestamp ? v.ms : v ?? "");
+    async function getDoc(ref) { return snap(ref.path); }
+    async function getDocs(q) {
+      const base = q.path, depth = base.split("/").length + 1;
+      let docs = Object.keys(load().docs).filter((p) => p.startsWith(base + "/") && p.split("/").length === depth).map(snap);
+      for (const c of q.cons || []) {
+        if (c.kind === "orderBy") docs.sort((a, b) => { const x = sortVal(a.data()[c.field]), y = sortVal(b.data()[c.field]); return (x > y ? 1 : x < y ? -1 : 0) * (c.dir === "desc" ? -1 : 1); });
+        if (c.kind === "limit") docs = docs.slice(0, c.n);
+      }
+      return { docs, size: docs.length, empty: !docs.length };
+    }
+    async function getCountFromServer(col) { const r = await getDocs(col); return { data: () => ({ count: r.size }) }; }
+
+    // ---- writes
+    function write(path, data, { merge = false, update = false } = {}) {
+      const s = load(), prev = s.docs[path];
+      if (update && prev === undefined) throw Object.assign(new Error("لم يعد هذا العنصر موجوداً."), { code: "not-found" });
+      let next = resolve(data, prev);
+      // Preview only: the first account becomes ADMIN so the Manage page can be tried.
+      if (/^users\/[^/]+$/.test(path) && prev === undefined && next.role === "MEMBER" &&
+          !Object.entries(s.docs).some(([p, d]) => /^users\/[^/]+$/.test(p) && d.role === "ADMIN")) next.role = "ADMIN";
+      s.docs[path] = merge || update ? deepMerge(prev, next) : next;
+    }
+    async function setDoc(ref, data, opts = {}) { write(ref.path, data, { merge: !!opts.merge }); persist(); }
+    async function addDoc(col, data) { const ref = doc(col); write(ref.path, data); persist(); return { kind: "doc", path: ref.path, id: ref.path.split("/").pop() }; }
+    async function updateDoc(ref, data) { write(ref.path, data, { update: true }); persist(); }
+    async function deleteDoc(ref) { delete load().docs[ref.path]; persist(); }
+    function writeBatch() {
+      const ops = [];
+      return {
+        set: (ref, data, opts = {}) => ops.push(() => write(ref.path, data, { merge: !!opts.merge })),
+        update: (ref, data) => ops.push(() => write(ref.path, data, { update: true })),
+        delete: (ref) => ops.push(() => { delete load().docs[ref.path]; }),
+        commit: async () => { ops.forEach((op) => op()); persist(); },
+      };
+    }
+
+    // ---- accounts
+    const auth = { currentUser: null };
+    const authListeners = new Set();
+    const authErr = (code) => Object.assign(new Error(code), { code });
+    function makeUser(acc) {
+      return { uid: acc.uid, email: acc.email, displayName: acc.name || null, photoURL: null, emailVerified: true,
+        providerData: [{ providerId: "password" }], getIdToken: async () => "preview" };
+    }
+    function setSession(acc) {
+      load().session = acc ? acc.uid : null; persist();
+      auth.currentUser = acc ? makeUser(acc) : null;
+      authListeners.forEach((cb) => cb(auth.currentUser));
+    }
+    function onAuthStateChanged(_a, cb) {
+      authListeners.add(cb);
+      const s = load();
+      const acc = Object.values(s.accounts).find((a) => a.uid === s.session);
+      auth.currentUser = acc ? makeUser(acc) : null;
+      setTimeout(() => cb(auth.currentUser), 0);
+    }
+    async function createUserWithEmailAndPassword(_a, email, pw) {
+      const s = load(), key = email.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(key)) throw authErr("auth/invalid-email");
+      if (s.accounts[key]) throw authErr("auth/email-already-in-use");
+      if ((pw || "").length < 6) throw authErr("auth/weak-password");
+      const acc = { uid: newId(), email: key, pw, name: null };
+      s.accounts[key] = acc;
+      setSession(acc);
+      return { user: auth.currentUser };
+    }
+    async function signInWithEmailAndPassword(_a, email, pw) {
+      const acc = load().accounts[email.trim().toLowerCase()];
+      if (!acc || acc.pw !== pw) throw authErr("auth/invalid-credential");
+      setSession(acc);
+      return { user: auth.currentUser };
+    }
+    class GoogleAuthProvider {}
+    async function signInWithPopup() { throw new Error("تسجيل الدخول بحساب Google يعمل في النسخة المنشورة فقط. استخدم البريد الإلكتروني في هذه التجربة."); }
+    async function signOut() { setSession(null); }
+    async function updateProfile(user, { displayName }) {
+      const acc = Object.values(load().accounts).find((a) => a.uid === user.uid);
+      if (acc) { acc.name = displayName; persist(); }
+      user.displayName = displayName;
+    }
+    async function sendEmailVerification() {}
+    async function sendPasswordResetEmail() { throw new Error("إعادة تعيين كلمة المرور تعمل في النسخة المنشورة فقط."); }
+
+    // ---- sample content for the preview
+    function seedStore() {
+      const now = Date.now(), day = 86400000, ts = (ms) => new Timestamp(ms);
+      const team = { id: "nomoo-team", name: "فريق نمو", avatarUrl: null, role: "ADMIN" };
+      const docs = {
+        "site/config": {
+          magazine: { title: "مجلة نمو", issue: "العدد الأول", pdfUrl: "", coverUrl: "",
+            blurb: "نافذتك على المعرفة والنمو المهني بروح سودانية. حمّل العدد مجاناً واقرأه في أي وقت." },
+          photos: [], communities: {},
+        },
+        "courses/ai-basics": { title: "أساسيات الذكاء الاصطناعي للمهنيين", description: "دورة عملية قصيرة تعرّفك على أدوات الذكاء الاصطناعي وكيف تستخدمها في عملك اليومي.", level: "مبتدئ", coverUrl: "", lessonCount: 3, createdAt: ts(now - 3 * day) },
+        "courses/ai-basics/lessons/l1": { title: "لماذا الذكاء الاصطناعي الآن؟", order: 0, videoUrl: "", resourceUrl: "", createdAt: ts(now - 3 * day),
+          body: "مرحباً بك في أول دروس نمو.\n\nفي هذا الدرس نتعرف على معنى الذكاء الاصطناعي ببساطة، ولماذا أصبح مهماً لكل مهني اليوم، وكيف يمكن أن يوفر عليك ساعات من العمل كل أسبوع." },
+        "courses/ai-basics/lessons/l2": { title: "كيف تكتب طلباً واضحاً للمساعد الذكي", order: 1, videoUrl: "", resourceUrl: "", createdAt: ts(now - 3 * day),
+          body: "الطلب الواضح يعطيك نتيجة أفضل.\n\nاذكر الدور (مثلاً: أنت مستشار تسويق)، ثم المهمة، ثم الشكل الذي تريده للإجابة. جرّب ذلك الآن على مهمة من عملك." },
+        "courses/ai-basics/lessons/l3": { title: "تطبيق عملي: تلخيص تقرير", order: 2, videoUrl: "", resourceUrl: "", createdAt: ts(now - 3 * day),
+          body: "اختر تقريراً أو بريداً طويلاً من عملك، واطلب من المساعد تلخيصه في خمس نقاط مع أهم القرارات المطلوبة." },
+        "liveSessions/welcome": { title: "لقاء التعارف الأول", description: "جلسة مفتوحة للتعارف بين أعضاء نمو وطرح الأسئلة.", start: ts(now + 5 * day), end: ts(now + 5 * day + 3600000), courseId: null, host: { id: team.id, name: team.name }, status: "SCHEDULED", createdAt: ts(now - day) },
+        "liveSessions/welcome/private/link": { meetLink: "https://meet.google.com/" },
+        "posts/welcome": { author: team, body: "أهلاً بكم في مجتمع نمو! عرّفنا بنفسك: ما مجال عملك، وما المهارة التي تريد تطويرها هذا الشهر؟", createdAt: ts(now - day) },
+      };
+      return { docs, accounts: {}, session: null };
+    }
+
+
+    // Defaults shown until an admin saves content from the Manage page.
+    const SITE_DEFAULTS = {
+      magazine: { title: "مجلة نمو", issue: "العدد الأول", pdfUrl: "magazine/nomoo-magazine.pdf", coverUrl: "magazine/cover.jpg",
+        blurb: "نافذتك على المعرفة والنمو المهني بروح سودانية. حمّل العدد مجاناً واقرأه في أي وقت." },
+      photos: [],
+      communities: {},
+    };
+    const PLATFORMS = [
+      { key: "whatsapp", name: "مجموعة واتساب", sub: "النقاش اليومي والإعلانات", color: "#1F8A4C" },
+      { key: "telegram", name: "قناة تيليجرام", sub: "أعداد المجلة والملفات أولاً بأول", color: "#24B1E2" },
+      { key: "facebook", name: "فيسبوك", sub: "مجتمع نمو على فيسبوك", color: "#0F7AAE" },
+      { key: "instagram", name: "إنستغرام", sub: "صور وقصص من مجتمع نمو", color: "#C53131" },
+      { key: "linkedin", name: "لينكدإن", sub: "شبكة نمو المهنية", color: "#0F7AAE" },
+      { key: "youtube", name: "يوتيوب", sub: "اللقاءات والجلسات المسجّلة", color: "#C53131" },
+      { key: "x", name: "إكس (تويتر)", sub: "آخر الأخبار", color: "#3A3A3A" },
+      { key: "mail", name: "البريد الإلكتروني", sub: "تواصل معنا مباشرة", color: "#D4A818" },
+    ];
+    const ROLE_LABEL = { MEMBER: "عضو", INSTRUCTOR: "مدرّب", ADMIN: "مدير" };
+
+    // ---------------------------------------------------------------- helpers
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const appEl = $("#app");
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const LOCALE = "ar-u-nu-latn";
+    const toDate = (t) => (t?.toDate ? t.toDate() : t instanceof Date ? t : t ? new Date(t) : new Date());
+    const fmtDate = (t) => toDate(t).toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" });
+    const fmtTime = (t) => toDate(t).toLocaleTimeString(LOCALE, { hour: "numeric", minute: "2-digit" });
+    const fmtDateTime = (t) => `${fmtDate(t)} · ${fmtTime(t)}`;
+    function ago(t) {
+      const s = (Date.now() - toDate(t).getTime()) / 1000;
+      if (s < 60) return "الآن";
+      if (s < 3600) return `قبل ${Math.floor(s / 60)} دقيقة`;
+      if (s < 86400) return `قبل ${Math.floor(s / 3600)} ساعة`;
+      if (s < 604800) return `قبل ${Math.floor(s / 86400)} يوم`;
+      return fmtDate(t);
+    }
+    // Only allow safe link schemes coming from the database.
+    function safeUrl(u, { mail = false } = {}) {
+      const v = String(u ?? "").trim();
+      if (!v) return "";
+      if (/^https?:\/\//i.test(v)) return v;
+      if (mail && /^mailto:/i.test(v)) return v;
+      if (mail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return `mailto:${v}`;
+      if (/^[\w\-./]+$/.test(v) && !v.includes("..")) return v; // relative file in this site
+      return "";
+    }
+    let toastTimer;
+    function toast(msg) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
+    }
+    function friendlyError(err) {
+      const code = err?.code || "";
+      const map = {
+        "auth/email-already-in-use": "يوجد حساب بهذا البريد الإلكتروني بالفعل.",
+        "auth/invalid-email": "البريد الإلكتروني غير صحيح.",
+        "auth/weak-password": "كلمة المرور قصيرة، استخدم 6 أحرف على الأقل.",
+        "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+        "auth/wrong-password": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+        "auth/user-not-found": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+        "auth/too-many-requests": "محاولات كثيرة، انتظر قليلاً ثم حاول مجدداً.",
+        "auth/popup-closed-by-user": "تم إغلاق نافذة تسجيل الدخول.",
+        "auth/unauthorized-domain": "هذا النطاق غير مُفعّل في إعدادات تسجيل الدخول بعد.",
+        "auth/network-request-failed": "تعذّر الاتصال. تحقق من الإنترنت.",
+        "permission-denied": "ليست لديك صلاحية لهذا الإجراء.",
+        "unavailable": "تعذّر الاتصال بالخادم. حاول مجدداً.",
+      };
+      return map[code] || err?.message || "حدث خطأ غير متوقع.";
+    }
+    // Runs an action from a button: disables it, shows errors as a toast.
+    async function run(btn, fn) {
+      if (btn) btn.disabled = true;
+      try { return await fn(); }
+      catch (err) { console.error(err); toast(friendlyError(err)); }
+      finally { if (btn && btn.isConnected) btn.disabled = false; }
+    }
+    function avatarHtml(person, size) {
+      const style = size ? ` style="width:${size}px;height:${size}px"` : "";
+      const url = safeUrl(person?.avatarUrl);
+      const initial = esc((person?.name || "؟").trim().charAt(0));
+      return `<span class="avatar"${style}>${url && /^https?:/.test(url) ? `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer">` : initial}</span>`;
+    }
+    const svg = (paths, size = 24, sw = 1.8) =>
+      `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+    const ICON = {
+      book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 21V5M9 7h6"/>',
+      people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+      video: '<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
+      spark: '<path d="M12 3 13.8 9.2 20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8Z"/>',
+      download: '<path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/>',
+      check: '<path d="m5 12 4.5 4.5L19 7"/>',
+      play: '<path d="m8 5 11 7-11 7Z"/>',
+      calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+      chevron: '<path d="M15 6 9 12l6 6"/>',
+      next: '<path d="M15 6 9 12l6 6"/>',
+      prev: '<path d="m9 6 6 6-6 6"/>',
+      trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+      send: '<path d="M20 4 3 11l7 2 2 7Z"/><path d="m10 13 4-4"/>',
+      lock: '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+      whatsapp: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2Z"/>',
+      telegram: '<path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 8-6"/>',
+      facebook: '<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2Z"/>',
+      instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
+      linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+      youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/>',
+      x: '<path d="M4 4l16 16M20 4 4 20"/>',
+      mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',
+    };
+    const duo = (name, color, size = 52) =>
+      `<span class="icon" style="width:${size}px;height:${size}px;background:${color}1f;color:${color}">${svg(ICON[name])}</span>`;
+    const bar = `<div class="bar" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--sky)"></i><i style="background:var(--yellow)"></i><i style="background:var(--ink)"></i></div>`;
+    const spinner = `<div class="spinner" role="status" aria-label="جارٍ التحميل"></div>`;
+    const emptyBox = (icon, text) => `<div class="card empty">${svg(ICON[icon], 40, 1.6)}<div>${text}</div></div>`;
+
+    // Turns a lesson video link into an embeddable player.
+    function videoPlayer(url) {
+      const u = safeUrl(url);
+      if (!u) return "";
+      let m;
+      if ((m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/)))
+        return `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="فيديو الدرس" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+      if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)))
+        return `<div class="player"><iframe src="https://drive.google.com/file/d/${m[1]}/preview" title="فيديو الدرس" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+      if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))
+        return `<div class="player"><iframe src="https://player.vimeo.com/video/${m[1]}" title="فيديو الدرس" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+      return `<div class="player"><video controls preload="metadata" src="${esc(u)}"></video></div>`;
+    }
+
+    // ---------------------------------------------------------------- auth & profile
+    let fbUser = null;
+    let profile = null; // users/{uid} doc + id
+    let pendingName = null; // name typed at sign-up, used when creating the profile
+    let authReady = false;
+    const isStaff = () => ["INSTRUCTOR", "ADMIN"].includes(profile?.role);
+    const isAdmin = () => profile?.role === "ADMIN";
+
+    async function ensureProfile(user) {
+      const ref = doc(db, "users", user.uid);
+      let snap = await getDoc(ref);
+      if (!snap.exists()) {
+        const name = (pendingName || user.displayName || user.email?.split("@")[0] || "عضو").slice(0, 120);
+        await setDoc(ref, { name, avatarUrl: user.photoURL || null, role: "MEMBER", createdAt: serverTimestamp() });
+        if (user.email) await setDoc(doc(db, "users", user.uid, "private", "contact"), { email: user.email }).catch(() => {});
+        snap = await getDoc(ref);
+      }
+      return { id: user.uid, ...snap.data() };
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      fbUser = user;
+      try { profile = user ? await ensureProfile(user) : null; }
+      catch (err) { console.error(err); profile = null; if (user) toast("تعذّر تحميل ملفك الشخصي."); }
+      pendingName = null;
+      authReady = true;
+      renderHeader();
+      render();
+    });
+
+    function renderHeader() {
+      $("#navManage").classList.toggle("hidden", !isStaff());
+      $("#acct").innerHTML = profile
+        ? `${avatarHtml(profile, 34)}<span class="small" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(profile.name)}</span>`
+        : `<span class="btn sm">تسجيل الدخول</span>`;
+      $("#acct").setAttribute("aria-label", profile ? "حسابي" : "تسجيل الدخول");
+    }
+
+    function needSignIn() {
+      if (fbUser) return false;
+      location.hash = `#/account?next=${encodeURIComponent(currentPath)}`;
+      toast("سجّل الدخول أولاً للمتابعة.");
+      return true;
+    }
+
+    // ---------------------------------------------------------------- site content
+    let siteCache = null;
+    async function getSite(fresh = false) {
+      if (siteCache && !fresh) return siteCache;
+      let data = {};
+      try { const s = await getDoc(doc(db, "site", "config")); if (s.exists()) data = s.data(); } catch (e) { console.warn(e); }
+      siteCache = {
+        magazine: { ...SITE_DEFAULTS.magazine, ...(data.magazine || {}) },
+        photos: Array.isArray(data.photos) ? data.photos : SITE_DEFAULTS.photos,
+        communities: data.communities || SITE_DEFAULTS.communities,
+      };
+      return siteCache;
+    }
+
+    // ---------------------------------------------------------------- AI server
+    let aiStatus = null;
+    async function getAiStatus() {
+      if (aiStatus) return aiStatus;
+      try {
+        const r = await fetch(`${AI_API}/health`, { signal: AbortSignal.timeout(6000) });
+        aiStatus = r.ok ? (await r.json()).integrations || {} : {};
+      } catch { aiStatus = {}; }
+      return aiStatus;
+    }
+    async function callAi(path, { method = "POST", body } = {}) {
+      const token = await fbUser?.getIdToken();
+      const res = await fetch(`${AI_API}${path}`, {
+        method,
+        headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "تعذّر الوصول إلى خدمة الذكاء الاصطناعي.");
+      return data;
+    }
+
+    // ---------------------------------------------------------------- data helpers
+    const coursesCol = () => collection(db, "courses");
+    const lessonsCol = (cid) => collection(db, "courses", cid, "lessons");
+    async function listCourses() {
+      const snap = await getDocs(query(coursesCol(), orderBy("createdAt", "desc")));
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    }
+    async function listLessons(cid) {
+      const snap = await getDocs(query(lessonsCol(cid), orderBy("order", "asc")));
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    }
+    async function myProgress() {
+      if (!fbUser) return {};
+      try {
+        const snap = await getDocs(collection(db, "users", fbUser.uid, "progress"));
+        return Object.fromEntries(snap.docs.map((d) => [d.id, d.data().done || {}]));
+      } catch { return {}; }
+    }
+    async function listSessions() {
+      const snap = await getDocs(query(collection(db, "liveSessions"), orderBy("start", "asc")));
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    }
+    const isUpcoming = (s) => s.status !== "CANCELLED" && toDate(s.end).getTime() >= Date.now();
+
+    // ---------------------------------------------------------------- router
+    let currentPath = "/";
+    let renderToken = 0;
+    const routes = [
+      [/^\/$/, viewHome],
+      [/^\/courses$/, viewCourses],
+      [/^\/courses\/([\w-]+)$/, viewCourse],
+      [/^\/courses\/([\w-]+)\/([\w-]+)$/, viewLesson],
+      [/^\/community$/, viewCommunity],
+      [/^\/live$/, viewLive],
+      [/^\/tutor$/, viewTutor],
+      [/^\/account$/, viewAccount],
+      [/^\/manage(?:\/(content|courses|live|members))?(?:\/([\w-]+))?$/, viewManage],
+    ];
+    function parseHash() {
+      const raw = location.hash.replace(/^#/, "") || "/";
+      const [path, qs] = raw.split("?");
+      return { path: path || "/", params: new URLSearchParams(qs || "") };
+    }
+    async function render() {
+      if (!authReady) return;
+      const { path, params } = parseHash();
+      currentPath = path;
+      const token = ++renderToken;
+      const section = path.split("/")[1] || "";
+      document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === section));
+      const match = routes.map(([re, fn]) => [path.match(re), fn]).find(([m]) => m);
+      appEl.innerHTML = spinner;
+      window.scrollTo({ top: 0 });
+      // `alive()` lets async views stop if the user navigated away meanwhile.
+      const ctx = { params, alive: () => token === renderToken };
+      try {
+        if (!match) { appEl.innerHTML = emptyBox("book", `هذه الصفحة غير موجودة. <a href="#/">العودة للرئيسية</a>`); return; }
+        await match[1](ctx, ...match[0].slice(1));
+      } catch (err) {
+        console.error(err);
+        if (ctx.alive()) appEl.innerHTML = emptyBox("spark", `تعذّر تحميل الصفحة: ${esc(friendlyError(err))}<br><a href="javascript:location.reload()">إعادة المحاولة</a>`);
+      }
+      const title = { "": "", courses: "الدورات", community: "المجتمع", live: "الجلسات المباشرة", tutor: "المعلم الذكي", account: "حسابي", manage: "الإدارة" }[section];
+      document.title = title ? `${title} | نمو` : "نمو | NOMOO";
+    }
+    window.addEventListener("hashchange", render);
+    const paint = (ctx, html) => { if (ctx.alive()) appEl.innerHTML = html; return ctx.alive(); };
+
+    // ================================================================ HOME
+    async function viewHome(ctx) {
+      const [site, courses, sessions] = await Promise.all([
+        getSite(), listCourses().catch(() => []), listSessions().catch(() => []),
+      ]);
+      const mag = site.magazine;
+      const pdf = safeUrl(mag.pdfUrl);
+      const cover = safeUrl(mag.coverUrl);
+      const upcoming = sessions.filter(isUpcoming).slice(0, 3);
+      const photos = site.photos.filter((p) => safeUrl(p.url));
+      const comms = PLATFORMS.filter((p) => safeUrl(site.communities[p.key], { mail: true }));
+
+      if (!paint(ctx, `
+        <div class="hero rise">
+          <div>
+            ${bar}
+            <div class="kicker">${esc(mag.issue)}</div>
+            <h1>${esc(mag.title)}</h1>
+            <p class="lead">${esc(mag.blurb)}</p>
+            <div class="row">
+              <a class="btn" id="dl" ${pdf ? `href="${esc(pdf)}" download` : 'aria-disabled="true"'}>${svg(ICON.download, 22, 2)}<span id="dlLabel">${pdf ? "تحميل المجلة PDF" : "العدد قريباً"}</span></a>
+              <a class="btn ghost ${pdf ? "" : "hidden"}" id="readBtn" href="${esc(pdf)}" target="_blank" rel="noopener">اقرأ في المتصفح</a>
+            </div>
+            <div class="small muted" id="dlMeta" style="margin-top:12px"></div>
+          </div>
+          <div class="cover" id="cover"><div class="ph">
+            <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 14.6 9.4 23 12 14.6 14.6 12 23 9.4 14.6 1 12 9.4 9.4Z" fill="#EECD32"/></svg>
+            <b>نمو</b><span class="en">NOMOO MAGAZINE</span></div></div>
+        </div>
+
+        <div class="section rise">
+          <div class="section-head"><div><h2>ابدأ رحلتك مع نمو</h2><p>كل ما تحتاجه للتعلّم والتواصل في مكان واحد.</p></div></div>
+          <div class="grid g4">
+            <a class="tile" href="#/courses">${duo("book", "#0F7AAE")}<h3>الدورات</h3><p>دروس عملية بالفيديو تتعلمها بالسرعة التي تناسبك.</p></a>
+            <a class="tile" href="#/community">${duo("people", "#C53131")}<h3>المجتمع</h3><p>شارك أفكارك واسأل وتعرّف على أعضاء نمو.</p></a>
+            <a class="tile" href="#/live">${duo("video", "#D4A818")}<h3>الجلسات المباشرة</h3><p>لقاءات حيّة عبر Google Meet مع المدربين.</p></a>
+            <a class="tile" href="#/tutor">${duo("spark", "#24B1E2")}<h3>المعلم الذكي</h3><p>اسأل أي سؤال واحصل على شرح مبسّط فوراً.</p></a>
+          </div>
+        </div>
+
+        ${upcoming.length ? `<div class="section rise">
+          <div class="section-head"><div><h2>الجلسات القادمة</h2><p>احجز مقعدك قبل أن تبدأ.</p></div><a class="btn ghost sm" href="#/live">كل الجلسات</a></div>
+          <div class="grid g3">${upcoming.map(sessionMini).join("")}</div></div>` : ""}
+
+        ${courses.length ? `<div class="section rise">
+          <div class="section-head"><div><h2>أحدث الدورات</h2><p>ابدأ الآن مجاناً.</p></div><a class="btn ghost sm" href="#/courses">كل الدورات</a></div>
+          <div class="grid g3">${courses.slice(0, 3).map((c) => courseCard(c)).join("")}</div></div>` : ""}
+
+        ${photos.length ? `<div class="section rise">
+          <div class="section-head"><div><h2>من مجتمع نمو</h2><p>لحظات من لقاءاتنا وفعالياتنا.</p></div></div>
+          <div class="gallery" id="gallery">${photos.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc(p.caption || "صورة")}"><img src="${esc(safeUrl(p.url))}" alt="${esc(p.caption || "")}" loading="lazy" onerror="this.parentElement.remove()"></button>`).join("")}</div></div>` : ""}
+
+        ${comms.length ? `<div class="section rise">
+          <div class="section-head"><div><h2>انضم إلى مجتمعاتنا</h2><p>اختر المنصة التي تفضلها وكن جزءاً من نمو.</p></div></div>
+          <div class="grid g3">${comms.map((p) => `
+            <a class="community" href="${esc(safeUrl(site.communities[p.key], { mail: true }))}" target="_blank" rel="noopener">
+              ${duo(p.key, p.color)}<span><h3>${esc(p.name)}</h3><p>${esc(p.sub)}</p></span><span class="go">${svg(ICON.chevron, 20, 2)}</span>
+            </a>`).join("")}</div></div>` : ""}
+      `)) return;
+
+      // Magazine: for a file hosted on this site, confirm it exists and show its size.
+      if (pdf && !/^https?:/i.test(pdf)) {
+        fetch(pdf, { method: "HEAD" }).then((r) => {
+          if (!r.ok) throw 0;
+          const size = Number(r.headers.get("content-length"));
+          if (size && $("#dlMeta")) $("#dlMeta").textContent = `ملف PDF · ${(size / 1048576).toFixed(1)} ميغابايت`;
+        }).catch(() => {
+          if (!$("#dl")) return;
+          $("#dl").removeAttribute("href"); $("#dl").setAttribute("aria-disabled", "true");
+          $("#dlLabel").textContent = "العدد قريباً"; $("#readBtn").classList.add("hidden");
+        });
+      }
+      if (cover) {
+        const img = new Image();
+        img.alt = `غلاف ${mag.title}`;
+        img.onload = () => $("#cover")?.replaceChildren(img);
+        img.src = cover;
+      }
+      $("#gallery")?.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-i]");
+        if (!b) return;
+        const p = photos[b.dataset.i];
+        $("#lightImg").src = safeUrl(p.url); $("#lightImg").alt = p.caption || "";
+        $("#lightCap").textContent = p.caption || "";
+        $("#lightbox").showModal();
+      });
+    }
+    $("#lightbox").addEventListener("click", () => $("#lightbox").close());
+
+    function sessionMini(s) {
+      const d = toDate(s.start);
+      return `<a class="tile" href="#/live"><div class="session">
+        <div class="date-badge"><b>${d.toLocaleDateString(LOCALE, { day: "numeric" })}</b><span>${d.toLocaleDateString(LOCALE, { month: "short" })}</span></div>
+        <div><h3 style="margin:0">${esc(s.title)}</h3><p>${fmtTime(s.start)}${s.host?.name ? ` · ${esc(s.host.name)}` : ""}</p></div></div></a>`;
+    }
+
+    // ================================================================ COURSES
+    function courseCard(c, done) {
+      const total = c.lessonCount || 0;
+      const n = done ? Object.keys(done).length : 0;
+      const pct = total ? Math.min(100, Math.round((n / total) * 100)) : 0;
+      const cover = safeUrl(c.coverUrl);
+      return `<a class="course-card" href="#/courses/${esc(c.id)}">
+        <div class="course-cover">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : `<span style="color:var(--primary)">${svg(ICON.book, 48, 1.4)}</span>`}</div>
+        <div class="course-body">
+          <div class="row">${c.level ? `<span class="chip blue">${esc(c.level)}</span>` : ""}<span class="chip">${total} ${total === 1 ? "درس" : "دروس"}</span></div>
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.description || "")}</p>
+          ${done ? `<div class="progress" title="${pct}%"><i style="width:${pct}%"></i></div><div class="small muted">${pct === 100 ? "أكملت الدورة" : `أكملت ${pct}%`}</div>` : ""}
+        </div></a>`;
+    }
+
+    async function viewCourses(ctx) {
+      const [courses, progress] = await Promise.all([listCourses(), myProgress()]);
+      paint(ctx, `
+        <div class="page-head rise">${bar}<h1>الدورات</h1><p>تعلّم مهارات عملية بخطوات واضحة، مجاناً.</p></div>
+        ${courses.length
+          ? `<div class="grid g3 rise">${courses.map((c) => courseCard(c, fbUser ? progress[c.id] || {} : null)).join("")}</div>`
+          : emptyBox("book", "الدورات قيد الإعداد وستُضاف قريباً.")}`);
+    }
+
+    async function viewCourse(ctx, cid) {
+      const [snap, lessons, progress] = await Promise.all([getDoc(doc(db, "courses", cid)), listLessons(cid), myProgress()]);
+      if (!snap.exists()) return paint(ctx, emptyBox("book", `لم نجد هذه الدورة. <a href="#/courses">كل الدورات</a>`));
+      const c = { id: snap.id, ...snap.data() };
+      const done = progress[cid] || {};
+      const next = lessons.find((l) => !done[l.id]) || lessons[0];
+      const n = lessons.filter((l) => done[l.id]).length;
+      const pct = lessons.length ? Math.round((n / lessons.length) * 100) : 0;
+      const cover = safeUrl(c.coverUrl);
+      paint(ctx, `
+        <div class="row small" style="margin-bottom:12px"><a href="#/courses">الدورات</a><span class="muted">/</span><span class="muted">${esc(c.title)}</span></div>
+        <div class="hero rise" style="padding:32px">
+          <div>
+            ${bar}
+            <div class="row" style="margin-bottom:8px">${c.level ? `<span class="chip blue">${esc(c.level)}</span>` : ""}<span class="chip">${lessons.length} ${lessons.length === 1 ? "درس" : "دروس"}</span></div>
+            <h1 style="font-size:clamp(28px,5vw,44px)">${esc(c.title)}</h1>
+            <p class="lead pre" style="margin-bottom:20px">${esc(c.description || "")}</p>
+            ${next ? `<a class="btn" href="#/courses/${esc(cid)}/${esc(next.id)}">${svg(ICON.play, 20, 2)}${n ? "تابع التعلّم" : "ابدأ الدورة"}</a>` : ""}
+            ${fbUser && lessons.length ? `<div style="margin-top:20px;max-width:320px"><div class="progress"><i style="width:${pct}%"></i></div><div class="small muted" style="margin-top:6px">أكملت ${n} من ${lessons.length}</div></div>` : ""}
+          </div>
+          ${cover ? `<div class="cover" style="transform:none;aspect-ratio:16/10;width:100%"><img src="${esc(cover)}" alt=""></div>` : ""}
+        </div>
+        <div class="section rise">
+          <div class="section-head"><h2>محتوى الدورة</h2></div>
+          ${lessons.length ? `<div class="card" style="padding:8px"><ol class="lesson-list">${lessons.map((l, i) => `
+            <li><a href="#/courses/${esc(cid)}/${esc(l.id)}">
+              <span class="num ${done[l.id] ? "done" : ""}">${done[l.id] ? svg(ICON.check, 16, 2.4) : i + 1}</span>
+              <span style="flex:1">${esc(l.title)}</span>
+              ${l.videoUrl || l.avatarStatus === "READY" ? `<span class="muted">${svg(ICON.video, 20)}</span>` : ""}
+            </a></li>`).join("")}</ol></div>` : emptyBox("book", "الدروس قيد الإعداد.")}
+        </div>`);
+    }
+
+    async function viewLesson(ctx, cid, lid) {
+      const [cSnap, lessons, progress] = await Promise.all([getDoc(doc(db, "courses", cid)), listLessons(cid), myProgress()]);
+      const lesson = lessons.find((l) => l.id === lid);
+      if (!cSnap.exists() || !lesson) return paint(ctx, emptyBox("book", `لم نجد هذا الدرس. <a href="#/courses/${esc(cid)}">العودة للدورة</a>`));
+      const c = cSnap.data();
+      const done = progress[cid] || {};
+      const idx = lessons.indexOf(lesson);
+      const prev = lessons[idx - 1], next = lessons[idx + 1];
+      const video = lesson.avatarStatus === "READY" && lesson.avatarVideoUrl ? videoPlayer(lesson.avatarVideoUrl) : videoPlayer(lesson.videoUrl);
+      if (!paint(ctx, `
+        <div class="row small" style="margin-bottom:12px"><a href="#/courses">الدورات</a><span class="muted">/</span><a href="#/courses/${esc(cid)}">${esc(c.title)}</a></div>
+        <div class="layout-lesson">
+          <div class="stack rise">
+            ${video}
+            <div class="card">
+              <div class="chip" style="margin-bottom:8px">الدرس ${idx + 1} من ${lessons.length}</div>
+              <h1 style="font-size:clamp(24px,4vw,32px);line-height:1.3">${esc(lesson.title)}</h1>
+              ${lesson.body ? `<div class="lesson-text pre" style="margin-top:16px">${esc(lesson.body)}</div>` : ""}
+              ${safeUrl(lesson.resourceUrl) ? `<a class="btn ghost sm" style="margin-top:16px" href="${esc(safeUrl(lesson.resourceUrl))}" target="_blank" rel="noopener">${svg(ICON.download, 18, 2)}مواد الدرس</a>` : ""}
+            </div>
+            <div class="row" style="justify-content:space-between">
+              ${prev ? `<a class="btn ghost" href="#/courses/${esc(cid)}/${esc(prev.id)}">${svg(ICON.prev, 18, 2)}السابق</a>` : "<span></span>"}
+              <button class="btn" id="completeBtn" ${done[lid] ? 'style="background:var(--ok)"' : ""}>${svg(ICON.check, 18, 2.4)}<span>${done[lid] ? "تم إكمال الدرس" : next ? "أكملت الدرس، التالي" : "أكملت الدرس"}</span></button>
+              ${next ? `<a class="btn ghost" href="#/courses/${esc(cid)}/${esc(next.id)}">التالي${svg(ICON.next, 18, 2)}</a>` : "<span></span>"}
+            </div>
+          </div>
+          <aside class="card rise" style="padding:8px">
+            <div style="padding:12px 12px 4px"><b>${esc(c.title)}</b></div>
+            <ol class="lesson-list">${lessons.map((l, i) => `<li><a class="${l.id === lid ? "current" : ""}" href="#/courses/${esc(cid)}/${esc(l.id)}">
+              <span class="num ${done[l.id] ? "done" : ""}">${done[l.id] ? svg(ICON.check, 16, 2.4) : i + 1}</span><span class="small">${esc(l.title)}</span></a></li>`).join("")}</ol>
+          </aside>
+        </div>`)) return;
+
+      $("#completeBtn").onclick = (e) => {
+        if (needSignIn()) return;
+        run(e.currentTarget, async () => {
+          await setDoc(doc(db, "users", fbUser.uid, "progress", cid), { done: { [lid]: true }, updatedAt: serverTimestamp() }, { merge: true });
+          if (next) location.hash = `#/courses/${cid}/${next.id}`;
+          else { toast("أحسنت! أكملت هذه الدورة."); location.hash = `#/courses/${cid}`; }
+        });
+      };
+    }
+
+    // ================================================================ COMMUNITY
+    async function viewCommunity(ctx) {
+      const snap = await getDocs(query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(50)));
+      const posts = await Promise.all(snap.docs.map(async (d) => {
+        const cs = await getDocs(query(collection(db, "posts", d.id, "comments"), orderBy("createdAt", "asc")));
+        return { id: d.id, ...d.data(), comments: cs.docs.map((c) => ({ id: c.id, ...c.data() })) };
+      }));
+      if (!paint(ctx, `
+        <div class="page-head rise">${bar}<h1>مجتمع نمو</h1><p>مساحة لتبادل الأفكار والأسئلة والتجارب بين الأعضاء.</p></div>
+        <div style="max-width:720px" class="stack">
+          ${fbUser ? `<form class="card rise" id="postForm">
+            <div class="post-head" style="margin-bottom:12px">${avatarHtml(profile)}<b>${esc(profile?.name)}</b></div>
+            <label for="postBody" class="sr">منشورك</label>
+            <textarea id="postBody" maxlength="5000" required placeholder="شارك فكرة أو سؤالاً مع المجتمع..."></textarea>
+            <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn">${svg(ICON.send, 18, 2)}نشر</button></div>
+          </form>` : `<div class="card rise row" style="justify-content:space-between"><span>سجّل الدخول لتشارك في النقاش.</span><a class="btn" href="#/account?next=/community">تسجيل الدخول</a></div>`}
+          <div id="feed" class="stack">${posts.length ? posts.map(postHtml).join("") : emptyBox("people", "لا توجد منشورات بعد. كن أول من يشارك.")}</div>
+        </div>`)) return;
+
+      $("#postForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const body = $("#postBody").value.trim();
+        if (!body) return;
+        run(e.submitter, async () => {
+          await addDoc(collection(db, "posts"), { author: authorBlock(), body, createdAt: serverTimestamp() });
+          render();
+        });
+      });
+      $("#feed").addEventListener("submit", (e) => {
+        const form = e.target.closest("form[data-post]");
+        if (!form) return;
+        e.preventDefault();
+        if (needSignIn()) return;
+        const body = form.querySelector("input").value.trim();
+        if (!body) return;
+        run(form.querySelector("button"), async () => {
+          await addDoc(collection(db, "posts", form.dataset.post, "comments"), { author: authorBlock(), body, createdAt: serverTimestamp() });
+          render();
+        });
+      });
+      $("#feed").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-del]");
+        if (!btn || !confirm("حذف هذا؟")) return;
+        const [pid, cidm] = btn.dataset.del.split("/");
+        run(btn, async () => {
+          if (cidm) await deleteDoc(doc(db, "posts", pid, "comments", cidm));
+          else {
+            const cs = await getDocs(collection(db, "posts", pid, "comments"));
+            const batch = writeBatch(db);
+            cs.docs.forEach((c) => batch.delete(c.ref));
+            batch.delete(doc(db, "posts", pid));
+            await batch.commit();
+          }
+          render();
+        });
+      });
+    }
+    const authorBlock = () => ({ id: profile.id, name: profile.name, avatarUrl: profile.avatarUrl || null, role: profile.role });
+    const canDelete = (a) => profile && (a?.id === profile.id || isAdmin());
+    function postHtml(p) {
+      return `<article class="card rise">
+        <div class="post-head">${avatarHtml(p.author)}
+          <div class="who"><b>${esc(p.author?.name)} ${p.author?.role && p.author.role !== "MEMBER" ? `<span class="chip yellow">${ROLE_LABEL[p.author.role]}</span>` : ""}</b><span class="small muted">${ago(p.createdAt)}</span></div>
+          ${canDelete(p.author) ? `<button class="btn danger sm" style="margin-inline-start:auto" data-del="${esc(p.id)}" aria-label="حذف المنشور">${svg(ICON.trash, 16, 2)}</button>` : ""}
+        </div>
+        <p class="pre" style="margin:12px 0 0">${esc(p.body)}</p>
+        ${p.comments.map((c) => `<div class="comment">${avatarHtml(c.author)}<div style="flex:1;min-width:0">
+          <div class="small"><b>${esc(c.author?.name)}</b> <span class="muted">· ${ago(c.createdAt)}</span></div>
+          <div class="pre">${esc(c.body)}</div></div>
+          ${canDelete(c.author) ? `<button class="btn danger sm" data-del="${esc(p.id)}/${esc(c.id)}" aria-label="حذف التعليق">${svg(ICON.trash, 14, 2)}</button>` : ""}</div>`).join("")}
+        ${fbUser ? `<form class="comment-form" data-post="${esc(p.id)}"><label class="sr" for="c-${esc(p.id)}">تعليق</label><input id="c-${esc(p.id)}" maxlength="2000" placeholder="اكتب تعليقاً..." required><button class="btn sm">ردّ</button></form>` : ""}
+      </article>`;
+    }
+
+    // ================================================================ LIVE
+    function calendarLink(s) {
+      const f = (t) => toDate(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const p = new URLSearchParams({ action: "TEMPLATE", text: s.title, dates: `${f(s.start)}/${f(s.end)}`, details: `${s.description || ""}\n\n${location.origin}${location.pathname}#/live` });
+      return `https://calendar.google.com/calendar/render?${p}`;
+    }
+    async function viewLive(ctx) {
+      const sessions = await listSessions();
+      const upcoming = sessions.filter(isUpcoming);
+      const past = sessions.filter((s) => !isUpcoming(s) && s.status !== "CANCELLED").reverse().slice(0, 10);
+      const mine = {};
+      if (fbUser) {
+        await Promise.all(upcoming.map(async (s) => {
+          const reg = await getDoc(doc(db, "liveSessions", s.id, "registrations", fbUser.uid)).catch(() => null);
+          if (reg?.exists()) {
+            const link = await getDoc(doc(db, "liveSessions", s.id, "private", "link")).catch(() => null);
+            mine[s.id] = link?.data()?.meetLink || "";
+          }
+        }));
+      }
+      if (!paint(ctx, `
+        <div class="page-head rise">${bar}<h1>الجلسات المباشرة</h1><p>لقاءات حيّة عبر Google Meet. سجّل لتحصل على رابط الدخول.</p></div>
+        <div class="stack" style="max-width:820px">
+          ${upcoming.length ? upcoming.map((s) => {
+            const d = toDate(s.start);
+            const registered = s.id in mine;
+            const meet = safeUrl(mine[s.id]);
+            return `<div class="card rise session" data-session="${esc(s.id)}">
+              <div class="date-badge"><b>${d.toLocaleDateString(LOCALE, { day: "numeric" })}</b><span>${d.toLocaleDateString(LOCALE, { month: "short" })}</span></div>
+              <div style="flex:1;min-width:0">
+                <h3>${esc(s.title)}</h3>
+                <div class="small muted">${fmtDateTime(s.start)} – ${fmtTime(s.end)}${s.host?.name ? ` · يقدّمها ${esc(s.host.name)}` : ""}</div>
+                ${s.description ? `<p class="pre" style="margin:10px 0 0">${esc(s.description)}</p>` : ""}
+                <div class="row" style="margin-top:14px">
+                  ${registered
+                    ? `<span class="chip green">${svg(ICON.check, 14, 2.4)}أنت مسجّل</span>
+                       ${meet ? `<a class="btn sm" href="${esc(meet)}" target="_blank" rel="noopener">${svg(ICON.video, 18, 2)}دخول الجلسة</a>` : ""}
+                       <a class="btn ghost sm" href="${esc(calendarLink(s))}" target="_blank" rel="noopener">${svg(ICON.calendar, 18, 2)}أضف للتقويم</a>
+                       <button class="btn danger sm" data-act="unregister">إلغاء التسجيل</button>`
+                    : `<button class="btn sm" data-act="register">سجّل الآن</button>`}
+                </div>
+              </div></div>`;
+          }).join("") : emptyBox("video", "لا توجد جلسات قادمة حالياً. تابعنا لمعرفة الموعد القادم.")}
+          ${past.length ? `<details class="card"><summary style="cursor:pointer;font-weight:600">جلسات سابقة (${past.length})</summary>
+            ${past.map((s) => `<div class="list-row"><span class="grow">${esc(s.title)}</span><span class="small muted">${fmtDate(s.start)}</span></div>`).join("")}</details>` : ""}
+        </div>`)) return;
+    }
+    function liveClick(e) {
+      const btn = e.target.closest("button[data-act]");
+      const card = btn?.closest("[data-session]");
+      if (!card || currentPath !== "/live") return;
+      if (needSignIn()) return;
+      const ref = doc(db, "liveSessions", card.dataset.session, "registrations", fbUser.uid);
+      if (btn.dataset.act === "register") {
+        run(btn, async () => { await setDoc(ref, { name: profile.name, createdAt: serverTimestamp() }); toast("تم تسجيلك! رابط الدخول ظاهر الآن."); render(); });
+      } else if (confirm("إلغاء تسجيلك في هذه الجلسة؟")) {
+        run(btn, async () => { await deleteDoc(ref); render(); });
+      }
+    }
+    appEl.addEventListener("click", liveClick);
+
+    // ================================================================ TUTOR
+    const chatHistory = [];
+    async function viewTutor(ctx) {
+      const status = await getAiStatus();
+      if (!status.gemini) {
+        return paint(ctx, `<div class="page-head rise">${bar}<h1>المعلم الذكي</h1><p>مساعدك الشخصي للتعلّم، يجيب على أسئلتك بالعربية.</p></div>
+          ${emptyBox("spark", "المعلم الذكي سيتوفر قريباً. في الأثناء، تصفّح <a href=\"#/courses\">الدورات</a> أو اسأل في <a href=\"#/community\">المجتمع</a>.")}`);
+      }
+      if (!paint(ctx, `
+        <div class="page-head rise">${bar}<h1>المعلم الذكي</h1><p>اسأل عن أي موضوع وسيشرحه لك بأسلوب بسيط.</p></div>
+        <div class="card rise" style="max-width:820px">
+          <div class="chat" id="chat" aria-live="polite">${chatHistory.length ? chatHistory.map(bubble).join("") : `<div class="muted">مثال: اشرح لي الذكاء الاصطناعي التوليدي بمثال من العمل اليومي.</div>`}</div>
+          <form id="askForm" class="comment-form" style="margin-top:20px">
+            <label class="sr" for="ask">سؤالك</label>
+            <input id="ask" maxlength="4000" required placeholder="${fbUser ? "اكتب سؤالك هنا..." : "سجّل الدخول لتسأل المعلم الذكي"}">
+            <button class="btn">${svg(ICON.send, 18, 2)}اسأل</button>
+          </form>
+        </div>`)) return;
+      $("#askForm").onsubmit = (e) => {
+        e.preventDefault();
+        if (needSignIn()) return;
+        const q = $("#ask").value.trim();
+        if (!q) return;
+        chatHistory.push({ me: true, text: q });
+        $("#ask").value = "";
+        $("#chat").innerHTML = chatHistory.map(bubble).join("") + `<div class="bubble ai muted" id="thinking">يفكّر...</div>`;
+        const context = chatHistory.slice(-6, -1).map((m) => `${m.me ? "الطالب" : "المعلم"}: ${m.text}`).join("\n");
+        run(e.submitter, async () => {
+          try {
+            const { text } = await callAi("/ai/ask", { body: {
+              prompt: context ? `${context}\nالطالب: ${q}` : q,
+              systemInstruction: "أنت المعلم الذكي في منصة نمو. أجب بالعربية الفصحى المبسّطة وبإيجاز ووضوح، مع أمثلة عملية من بيئة العمل. لا تستخدم الرموز التعبيرية.",
+            } });
+            chatHistory.push({ me: false, text });
+          } finally {
+            if ($("#chat")) $("#chat").innerHTML = chatHistory.map(bubble).join("");
+          }
+        });
+      };
+    }
+    const bubble = (m) => `<div class="bubble ${m.me ? "me" : "ai"} pre">${esc(m.text)}</div>`;
+
+    // ================================================================ ACCOUNT
+    async function viewAccount(ctx) {
+      const next = ctx.params.get("next");
+      const goNext = () => { location.hash = next && next.startsWith("/") ? `#${next}` : "#/"; };
+      if (!fbUser) {
+        const mode = ctx.params.get("mode") === "signup" ? "signup" : "signin";
+        const q = next ? `&next=${encodeURIComponent(next)}` : "";
+        if (!paint(ctx, `
+          <div style="max-width:440px;margin:0 auto" class="rise">
+            <div class="card">
+              ${bar}
+              <h1 style="font-size:28px;line-height:36px">${mode === "signup" ? "انضم إلى نمو" : "أهلاً بعودتك"}</h1>
+              <p class="muted" style="margin:6px 0 4px">${mode === "signup" ? "أنشئ حسابك المجاني لتبدأ التعلّم." : "سجّل الدخول لمتابعة رحلتك."}</p>
+              <button class="btn ghost" id="google" style="width:100%;margin-top:16px">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4Z"/></svg>
+                المتابعة بحساب Google</button>
+              <div class="row small muted" style="margin:16px 0 0"><span style="flex:1;height:1px;background:var(--line)"></span>أو بالبريد الإلكتروني<span style="flex:1;height:1px;background:var(--line)"></span></div>
+              <form id="authForm">
+                ${mode === "signup" ? `<label for="name">الاسم</label><input id="name" autocomplete="name" required maxlength="120">` : ""}
+                <label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required>
+                <label for="pw">كلمة المرور</label><input id="pw" type="password" minlength="6" autocomplete="${mode === "signup" ? "new-password" : "current-password"}" required class="ltr">
+                <button class="btn" style="width:100%;margin-top:20px">${mode === "signup" ? "إنشاء الحساب" : "تسجيل الدخول"}</button>
+              </form>
+              <div class="small" style="margin-top:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                ${mode === "signup" ? `<a href="#/account?mode=signin${q}">لديك حساب؟ سجّل الدخول</a>` : `<a href="#/account?mode=signup${q}">جديد هنا؟ أنشئ حساباً</a><a href="#" id="forgot">نسيت كلمة المرور؟</a>`}
+              </div>
+            </div>
+          </div>`)) return;
+        $("#google").onclick = (e) => run(e.currentTarget, async () => { await signInWithPopup(auth, new GoogleAuthProvider()); goNext(); });
+        $("#forgot")?.addEventListener("click", (e) => {
+          e.preventDefault();
+          const email = $("#email").value.trim();
+          if (!email) return toast("اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور».");
+          run(null, async () => { await sendPasswordResetEmail(auth, email); toast("أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك."); });
+        });
+        $("#authForm").onsubmit = (e) => {
+          e.preventDefault();
+          const email = $("#email").value.trim(), pw = $("#pw").value;
+          run(e.submitter, async () => {
+            if (mode === "signup") {
+              pendingName = $("#name").value.trim();
+              const { user } = await createUserWithEmailAndPassword(auth, email, pw);
+              await updateProfile(user, { displayName: pendingName }).catch(() => {});
+              sendEmailVerification(user).catch(() => {});
+              toast("مرحباً بك في نمو! أرسلنا رسالة لتأكيد بريدك.");
+            } else {
+              await signInWithEmailAndPassword(auth, email, pw);
+            }
+            goNext();
+          });
+        };
+        return;
+      }
+
+      // Signed in: profile + progress
+      const [courses, progress] = await Promise.all([listCourses().catch(() => []), myProgress()]);
+      const started = courses.filter((c) => progress[c.id] && Object.keys(progress[c.id]).length);
+      if (!paint(ctx, `
+        <div class="page-head rise">${bar}<h1>حسابي</h1></div>
+        <div class="grid g2" style="align-items:start">
+          <div class="card rise">
+            <div class="post-head">${avatarHtml(profile, 56)}<div class="who"><b style="font-size:20px">${esc(profile.name)}</b><span class="small muted">${esc(fbUser.email || "")}</span></div>
+              <span class="chip ${profile.role === "MEMBER" ? "" : "yellow"}" style="margin-inline-start:auto">${ROLE_LABEL[profile.role] || "عضو"}</span></div>
+            ${fbUser.email && !fbUser.emailVerified && fbUser.providerData.some((p) => p.providerId === "password")
+              ? `<div class="row small" style="margin-top:16px;background:#FBF5DA;padding:10px 14px;border-radius:12px"><span style="flex:1">لم يتم تأكيد بريدك الإلكتروني بعد.</span><button class="btn ghost sm" id="verify">إعادة الإرسال</button></div>` : ""}
+            <form id="profileForm">
+              <label for="pname">الاسم الظاهر</label><input id="pname" value="${esc(profile.name)}" maxlength="120" required>
+              <label for="pavatar">رابط صورتك الشخصية (اختياري)</label><input id="pavatar" type="url" value="${esc(profile.avatarUrl || "")}" placeholder="https://...">
+              <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn">حفظ</button><button type="button" class="btn danger" id="signout">تسجيل الخروج</button></div>
+            </form>
+          </div>
+          <div class="card rise">
+            <h2 style="font-size:22px;line-height:28px;margin-bottom:12px">دوراتي</h2>
+            ${started.length ? started.map((c) => {
+              const n = Object.keys(progress[c.id]).length, t = c.lessonCount || n, pct = Math.min(100, Math.round((n / t) * 100));
+              return `<a class="list-row" href="#/courses/${esc(c.id)}" style="text-decoration:none;color:inherit"><span class="grow">${esc(c.title)}<div class="progress" style="margin-top:8px"><i style="width:${pct}%"></i></div></span><span class="small muted">${pct}%</span></a>`;
+            }).join("") : `<p class="muted">لم تبدأ أي دورة بعد. <a href="#/courses">تصفّح الدورات</a></p>`}
+          </div>
+        </div>`)) return;
+      $("#signout").onclick = () => signOut(auth).then(() => { location.hash = "#/"; });
+      $("#verify")?.addEventListener("click", (e) => run(e.currentTarget, async () => { await sendEmailVerification(fbUser); toast("أرسلنا رسالة التأكيد."); }));
+      $("#profileForm").onsubmit = (e) => {
+        e.preventDefault();
+        const name = $("#pname").value.trim(), avatarUrl = $("#pavatar").value.trim() || null;
+        run(e.submitter, async () => {
+          await updateDoc(doc(db, "users", fbUser.uid), { name, avatarUrl });
+          await updateProfile(fbUser, { displayName: name }).catch(() => {});
+          profile = { ...profile, name, avatarUrl };
+          renderHeader(); toast("تم حفظ ملفك الشخصي.");
+        });
+      };
+    }
+
+    // ================================================================ MANAGE
+    async function viewManage(ctx, tab, id) {
+      if (!fbUser) { location.hash = "#/account?next=/manage"; return; }
+      if (!isStaff()) return paint(ctx, emptyBox("lock", "هذه الصفحة للمدربين والمديرين فقط."));
+      tab = tab || (isAdmin() ? "content" : "courses");
+      if (["content", "members"].includes(tab) && !isAdmin()) tab = "courses";
+      const tabs = [
+        ...(isAdmin() ? [["content", "محتوى الموقع"]] : []),
+        ["courses", "الدورات"], ["live", "الجلسات"],
+        ...(isAdmin() ? [["members", "الأعضاء"]] : []),
+      ];
+      const head = `<div class="page-head">${bar}<h1>الإدارة</h1><p>أضف المحتوى وعدّله، وسيظهر للزوار مباشرة.</p></div>
+        <nav class="tabs" aria-label="أقسام الإدارة">${tabs.map(([k, l]) => `<a href="#/manage/${k}" class="${k === tab ? "active" : ""}">${l}</a>`).join("")}</nav>`;
+      const views = { content: manageContent, courses: id ? manageCourse : manageCourses, live: manageLive, members: manageMembers };
+      await views[tab](ctx, head, id);
+    }
+
+    // ---- Site content (admin)
+    async function manageContent(ctx, head) {
+      const site = await getSite(true);
+      const m = site.magazine;
+      if (!paint(ctx, `${head}
+        <form id="siteForm" class="stack" style="max-width:820px">
+          <div class="card"><h2 style="font-size:22px;line-height:28px">المجلة</h2>
+            <div class="form-grid">
+              <div><label for="mTitle">العنوان</label><input id="mTitle" value="${esc(m.title)}" required maxlength="120"></div>
+              <div><label for="mIssue">رقم العدد</label><input id="mIssue" value="${esc(m.issue)}" maxlength="80"></div>
+              <div class="full"><label for="mBlurb">وصف قصير</label><textarea id="mBlurb" maxlength="400" style="min-height:80px">${esc(m.blurb)}</textarea></div>
+              <div class="full"><label for="mPdf">رابط ملف PDF</label><input id="mPdf" class="ltr" value="${esc(m.pdfUrl)}">
+                <div class="hint">ارفع الملف إلى مجلد <span class="en">docs/magazine</span> في GitHub واكتب <span class="en">magazine/اسم-الملف.pdf</span>، أو الصق رابطاً عاماً (مثل Google Drive).</div></div>
+              <div class="full"><label for="mCover">رابط صورة الغلاف</label><input id="mCover" class="ltr" value="${esc(m.coverUrl)}"></div>
+            </div></div>
+          <div class="card"><h2 style="font-size:22px;line-height:28px">الصور</h2>
+            <label for="photos">صورة في كل سطر: الرابط ثم | ثم الوصف</label>
+            <textarea id="photos" class="ltr" style="min-height:140px" placeholder="images/photo1.jpg | لقاء نمو الأول">${esc(site.photos.map((p) => `${p.url} | ${p.caption || ""}`).join("\n"))}</textarea>
+            <div class="hint">ارفع الصور إلى مجلد <span class="en">docs/images</span> في GitHub، أو استخدم روابط عامة.</div></div>
+          <div class="card"><h2 style="font-size:22px;line-height:28px">روابط المجتمعات</h2>
+            <p class="small muted" style="margin:4px 0 0">المنصة التي تتركها فارغة لا تظهر في الموقع.</p>
+            <div class="form-grid">${PLATFORMS.map((p) => `<div><label for="cm-${p.key}">${esc(p.name)}</label><input id="cm-${p.key}" class="ltr" value="${esc(site.communities[p.key] || "")}" placeholder="${p.key === "mail" ? "name@example.com" : "https://..."}"></div>`).join("")}</div></div>
+          <div class="row"><button class="btn">حفظ المحتوى</button><a class="btn ghost" href="#/">عرض الصفحة الرئيسية</a></div>
+        </form>`)) return;
+      $("#siteForm").onsubmit = (e) => {
+        e.preventDefault();
+        const photos = $("#photos").value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+          const [url, ...cap] = l.split("|");
+          return { url: url.trim(), caption: cap.join("|").trim() };
+        }).filter((p) => safeUrl(p.url));
+        const communities = Object.fromEntries(PLATFORMS.map((p) => [p.key, $(`#cm-${p.key}`).value.trim()]).filter(([, v]) => v));
+        const bad = Object.entries(communities).filter(([k, v]) => !safeUrl(v, { mail: k === "mail" }));
+        if (bad.length) return toast("بعض روابط المجتمعات غير صحيحة، يجب أن تبدأ بـ https://");
+        run(e.submitter, async () => {
+          await setDoc(doc(db, "site", "config"), {
+            magazine: { title: $("#mTitle").value.trim(), issue: $("#mIssue").value.trim(), blurb: $("#mBlurb").value.trim(), pdfUrl: $("#mPdf").value.trim(), coverUrl: $("#mCover").value.trim() },
+            photos, communities, updatedAt: serverTimestamp(),
+          });
+          siteCache = null; toast("تم حفظ المحتوى.");
+        });
+      };
+    }
+
+    // ---- Courses list (staff)
+    async function manageCourses(ctx, head) {
+      const courses = await listCourses();
+      if (!paint(ctx, `${head}
+        <div class="grid g2" style="align-items:start">
+          <div class="card"><h2 style="font-size:22px;line-height:28px;margin-bottom:8px">الدورات (${courses.length})</h2>
+            ${courses.length ? courses.map((c) => `<div class="list-row"><span class="grow"><b>${esc(c.title)}</b><div class="small muted">${c.lessonCount || 0} دروس</div></span>
+              <a class="btn ghost sm" href="#/manage/courses/${esc(c.id)}">تعديل والدروس</a><a class="btn ghost sm" href="#/courses/${esc(c.id)}">عرض</a></div>`).join("") : `<p class="muted">لا توجد دورات بعد. أنشئ أول دورة.</p>`}
+          </div>
+          <form class="card" id="newCourse"><h2 style="font-size:22px;line-height:28px">دورة جديدة</h2>${courseFields({})}
+            <button class="btn" style="margin-top:20px">إنشاء الدورة</button></form>
+        </div>`)) return;
+      $("#newCourse").onsubmit = (e) => {
+        e.preventDefault();
+        run(e.submitter, async () => {
+          const ref = await addDoc(coursesCol(), { ...readCourseFields(), lessonCount: 0, createdAt: serverTimestamp() });
+          toast("تم إنشاء الدورة. أضف الدروس الآن.");
+          location.hash = `#/manage/courses/${ref.id}`;
+        });
+      };
+    }
+    const courseFields = (c) => `
+      <label for="cTitle">عنوان الدورة</label><input id="cTitle" value="${esc(c.title || "")}" required maxlength="200">
+      <label for="cDesc">الوصف</label><textarea id="cDesc" maxlength="3000">${esc(c.description || "")}</textarea>
+      <div class="form-grid"><div><label for="cLevel">المستوى</label><input id="cLevel" value="${esc(c.level || "")}" placeholder="مبتدئ" maxlength="40"></div>
+      <div><label for="cCover">رابط صورة الغلاف (اختياري)</label><input id="cCover" class="ltr" value="${esc(c.coverUrl || "")}" placeholder="https://..."></div></div>`;
+    const readCourseFields = () => ({ title: $("#cTitle").value.trim(), description: $("#cDesc").value.trim(), level: $("#cLevel").value.trim(), coverUrl: $("#cCover").value.trim() });
+
+    // ---- One course + its lessons (staff)
+    async function manageCourse(ctx, head, cid) {
+      const [snap, lessons, ai] = await Promise.all([getDoc(doc(db, "courses", cid)), listLessons(cid), getAiStatus()]);
+      if (!snap.exists()) return paint(ctx, `${head}${emptyBox("book", "لم نجد هذه الدورة.")}`);
+      const c = snap.data();
+      const lessonForm = (l, i) => `
+        <form class="lesson-form" data-lesson="${esc(l.id || "")}">
+          <div class="form-grid">
+            <div><label>عنوان الدرس</label><input name="title" value="${esc(l.title || "")}" required maxlength="200"></div>
+            <div><label>الترتيب</label><input name="order" type="number" min="0" value="${esc(l.order ?? i)}"></div>
+            <div class="full"><label>رابط الفيديو (YouTube أو Google Drive أو Vimeo أو ملف MP4)</label><input name="videoUrl" class="ltr" value="${esc(l.videoUrl || "")}" placeholder="https://youtu.be/..."></div>
+            <div class="full"><label>نص الدرس</label><textarea name="body" maxlength="20000">${esc(l.body || "")}</textarea></div>
+            <div class="full"><label>رابط مواد إضافية (اختياري)</label><input name="resourceUrl" class="ltr" value="${esc(l.resourceUrl || "")}" placeholder="https://..."></div>
+          </div>
+          ${ai.gemini ? `<div class="row" style="margin-top:12px;background:var(--primary-soft);padding:12px;border-radius:16px">
+            <input name="topic" placeholder="موضوع ليكتب الذكاء الاصطناعي نص الدرس" style="flex:1;min-width:180px"><button type="button" class="btn ghost sm" data-act="script">${svg(ICON.spark, 16, 2)}اكتب النص بالذكاء الاصطناعي</button></div>` : ""}
+          ${ai.avatarTutor && l.id ? `<div class="row" style="margin-top:12px">
+            <input name="presenter" class="ltr" placeholder="رابط صورة المقدّم للفيديو الافتراضي" style="flex:1;min-width:180px">
+            <button type="button" class="btn ghost sm" data-act="avatar">${svg(ICON.video, 16, 2)}إنشاء فيديو بالمعلم الافتراضي</button>
+            ${l.avatarStatus ? `<span class="chip ${l.avatarStatus === "READY" ? "green" : l.avatarStatus === "FAILED" ? "red" : "yellow"}">${{ PENDING: "جارٍ الإنشاء", READY: "الفيديو جاهز", FAILED: "فشل الإنشاء" }[l.avatarStatus] || ""}</span>` : ""}
+            ${l.avatarStatus === "PENDING" ? `<button type="button" class="btn ghost sm" data-act="avatar-status">تحديث الحالة</button>` : ""}
+          </div>` : ""}
+          <div class="row" style="margin-top:16px"><button class="btn sm">${l.id ? "حفظ الدرس" : "إضافة الدرس"}</button>
+            ${l.id ? `<a class="btn ghost sm" href="#/courses/${esc(cid)}/${esc(l.id)}">عرض</a><button type="button" class="btn danger sm" data-act="delete">حذف الدرس</button>` : ""}</div>
+        </form>`;
+      if (!paint(ctx, `${head}
+        <div class="row small" style="margin-bottom:16px"><a href="#/manage/courses">كل الدورات</a><span class="muted">/</span><span>${esc(c.title)}</span></div>
+        <div class="stack" style="max-width:860px">
+          <form class="card" id="courseForm"><h2 style="font-size:22px;line-height:28px">بيانات الدورة</h2>${courseFields(c)}
+            <div class="row" style="margin-top:20px"><button class="btn">حفظ</button><a class="btn ghost" href="#/courses/${esc(cid)}">عرض الدورة</a>
+            ${isAdmin() ? `<button type="button" class="btn danger" id="delCourse" style="margin-inline-start:auto">حذف الدورة</button>` : ""}</div></form>
+          <div class="card"><h2 style="font-size:22px;line-height:28px">الدروس (${lessons.length})</h2>
+            ${lessons.map((l, i) => `<details class="edit list-row" style="display:block"><summary class="row"><span class="num">${i + 1}</span><b class="grow">${esc(l.title)}</b><span class="small muted">تعديل</span></summary><div style="padding-top:8px">${lessonForm(l, i)}</div></details>`).join("") || `<p class="muted">لا توجد دروس بعد.</p>`}
+          </div>
+          <div class="card"><h2 style="font-size:22px;line-height:28px">درس جديد</h2>${lessonForm({}, lessons.length)}</div>
+        </div>`)) return;
+
+      $("#courseForm").onsubmit = (e) => {
+        e.preventDefault();
+        run(e.submitter, async () => { await updateDoc(doc(db, "courses", cid), readCourseFields()); toast("تم حفظ الدورة."); });
+      };
+      $("#delCourse")?.addEventListener("click", (e) => {
+        if (!confirm("حذف الدورة وكل دروسها نهائياً؟")) return;
+        run(e.currentTarget, async () => {
+          const batch = writeBatch(db);
+          (await getDocs(lessonsCol(cid))).docs.forEach((d) => batch.delete(d.ref));
+          batch.delete(doc(db, "courses", cid));
+          await batch.commit();
+          location.hash = "#/manage/courses";
+        });
+      });
+      appEl.querySelectorAll("form.lesson-form").forEach((form) => {
+        const lid = form.dataset.lesson;
+        const val = (n) => form.elements[n].value.trim();
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const data = { title: val("title"), order: Number(val("order")) || 0, videoUrl: val("videoUrl"), body: form.elements.body.value, resourceUrl: val("resourceUrl") };
+          if (data.videoUrl && !safeUrl(data.videoUrl)) return toast("رابط الفيديو يجب أن يبدأ بـ https://");
+          run(e.submitter, async () => {
+            if (lid) await updateDoc(doc(db, "courses", cid, "lessons", lid), data);
+            else {
+              const batch = writeBatch(db);
+              batch.set(doc(lessonsCol(cid)), { ...data, createdAt: serverTimestamp() });
+              batch.update(doc(db, "courses", cid), { lessonCount: increment(1) });
+              await batch.commit();
+            }
+            toast(lid ? "تم حفظ الدرس." : "تمت إضافة الدرس."); render();
+          });
+        };
+        form.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-act]");
+          if (!btn) return;
+          const act = btn.dataset.act;
+          if (act === "delete" && confirm("حذف هذا الدرس؟")) {
+            run(btn, async () => {
+              const batch = writeBatch(db);
+              batch.delete(doc(db, "courses", cid, "lessons", lid));
+              batch.update(doc(db, "courses", cid), { lessonCount: increment(-1) });
+              await batch.commit(); render();
+            });
+          }
+          if (act === "script") {
+            const topic = val("topic") || val("title");
+            if (!topic) return toast("اكتب موضوع الدرس أولاً.");
+            run(btn, async () => { const { script } = await callAi("/ai/lesson-script", { body: { topic, language: "ar" } }); form.elements.body.value = script; toast("تمت كتابة النص. راجعه ثم احفظ الدرس."); });
+          }
+          if (act === "avatar") {
+            run(btn, async () => { await callAi("/ai/avatar", { body: { courseId: cid, lessonId: lid, ...(val("presenter") ? { presenterImageUrl: val("presenter") } : {}) } }); toast("بدأ إنشاء الفيديو، يستغرق دقيقة تقريباً."); render(); });
+          }
+          if (act === "avatar-status") {
+            run(btn, async () => { await callAi(`/ai/avatar/status?courseId=${encodeURIComponent(cid)}&lessonId=${encodeURIComponent(lid)}`, { method: "GET" }); render(); });
+          }
+        });
+      });
+    }
+
+    // ---- Live sessions (staff)
+    async function manageLive(ctx, head) {
+      const [sessions, courses] = await Promise.all([listSessions(), listCourses().catch(() => [])]);
+      const counts = Object.fromEntries(await Promise.all(sessions.map(async (s) => {
+        try { return [s.id, (await getCountFromServer(collection(db, "liveSessions", s.id, "registrations"))).data().count]; } catch { return [s.id, 0]; }
+      })));
+      const toLocal = (d) => { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+      const tomorrow = new Date(Date.now() + 86400000); tomorrow.setMinutes(0, 0, 0);
+      if (!paint(ctx, `${head}
+        <div class="grid g2" style="align-items:start">
+          <form class="card" id="newSession"><h2 style="font-size:22px;line-height:28px">جلسة جديدة</h2>
+            <label for="sTitle">العنوان</label><input id="sTitle" required maxlength="200">
+            <div class="form-grid"><div><label for="sStart">تبدأ</label><input id="sStart" type="datetime-local" required value="${toLocal(tomorrow)}"></div>
+            <div><label for="sEnd">تنتهي</label><input id="sEnd" type="datetime-local" required value="${toLocal(new Date(tomorrow.getTime() + 3600000))}"></div></div>
+            <label for="sMeet">رابط Google Meet</label><input id="sMeet" type="url" required placeholder="https://meet.google.com/...">
+            <div class="hint">يظهر الرابط للأعضاء المسجّلين فقط.</div>
+            ${courses.length ? `<label for="sCourse">مرتبطة بدورة (اختياري)</label><select id="sCourse"><option value="">—</option>${courses.map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("")}</select>` : ""}
+            <label for="sDesc">الوصف</label><textarea id="sDesc" maxlength="2000"></textarea>
+            <button class="btn" style="margin-top:20px">جدولة الجلسة</button></form>
+          <div class="card" id="sessionList"><h2 style="font-size:22px;line-height:28px;margin-bottom:8px">الجلسات</h2>
+            ${sessions.length ? sessions.slice().reverse().map((s) => `<div class="list-row" data-session="${esc(s.id)}">
+              <span class="grow"><b>${esc(s.title)}</b><div class="small muted">${fmtDateTime(s.start)} · ${counts[s.id]} مسجّل</div></span>
+              ${s.status === "CANCELLED" ? `<span class="chip red">ملغاة</span>` : isUpcoming(s) ? `<span class="chip green">قادمة</span><button class="btn danger sm" data-act="cancel">إلغاء</button>` : `<span class="chip">انتهت</span>`}
+              <button class="btn ghost sm" data-act="delete" aria-label="حذف">${svg(ICON.trash, 16, 2)}</button></div>`).join("") : `<p class="muted">لا توجد جلسات بعد.</p>`}
+          </div>
+        </div>`)) return;
+      $("#newSession").onsubmit = (e) => {
+        e.preventDefault();
+        const start = new Date($("#sStart").value), end = new Date($("#sEnd").value);
+        if (!(end > start)) return toast("وقت النهاية يجب أن يكون بعد وقت البداية.");
+        const meet = $("#sMeet").value.trim();
+        if (!/^https:\/\//.test(meet)) return toast("رابط Meet يجب أن يبدأ بـ https://");
+        run(e.submitter, async () => {
+          const ref = doc(collection(db, "liveSessions"));
+          const batch = writeBatch(db);
+          batch.set(ref, { title: $("#sTitle").value.trim(), description: $("#sDesc").value.trim(), start: Timestamp.fromDate(start), end: Timestamp.fromDate(end),
+            courseId: $("#sCourse")?.value || null, host: { id: profile.id, name: profile.name }, status: "SCHEDULED", createdAt: serverTimestamp() });
+          batch.set(doc(db, "liveSessions", ref.id, "private", "link"), { meetLink: meet });
+          await batch.commit();
+          toast("تمت جدولة الجلسة."); render();
+        });
+      };
+      $("#sessionList").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        const sid = btn.closest("[data-session]").dataset.session;
+        if (btn.dataset.act === "cancel" && confirm("إلغاء هذه الجلسة؟ ستظهر للأعضاء كملغاة.")) {
+          run(btn, async () => { await updateDoc(doc(db, "liveSessions", sid), { status: "CANCELLED" }); render(); });
+        }
+        if (btn.dataset.act === "delete" && confirm("حذف الجلسة نهائياً؟")) {
+          run(btn, async () => {
+            const batch = writeBatch(db);
+            (await getDocs(collection(db, "liveSessions", sid, "registrations"))).docs.forEach((d) => batch.delete(d.ref));
+            batch.delete(doc(db, "liveSessions", sid, "private", "link"));
+            batch.delete(doc(db, "liveSessions", sid));
+            await batch.commit(); render();
+          });
+        }
+      });
+    }
+
+    // ---- Members & roles (admin)
+    async function manageMembers(ctx, head) {
+      const snap = await getDocs(query(collection(db, "users"), orderBy("createdAt", "asc")));
+      const users = await Promise.all(snap.docs.map(async (d) => {
+        const p = await getDoc(doc(db, "users", d.id, "private", "contact")).catch(() => null);
+        return { id: d.id, ...d.data(), email: p?.data()?.email || "" };
+      }));
+      if (!paint(ctx, `${head}
+        <div class="card" style="max-width:860px"><h2 style="font-size:22px;line-height:28px;margin-bottom:4px">الأعضاء (${users.length})</h2>
+          <p class="small muted" style="margin:0 0 8px">المدرّب يستطيع إضافة الدورات والجلسات. المدير يستطيع كل شيء بما فيه محتوى الموقع والصلاحيات.</p>
+          ${users.map((u) => `<div class="list-row" data-user="${esc(u.id)}">${avatarHtml(u)}
+            <span class="grow"><b>${esc(u.name)}</b><div class="small muted en" style="text-align:right">${esc(u.email)}</div></span>
+            <span class="small muted">${fmtDate(u.createdAt)}</span>
+            <label class="sr" for="r-${esc(u.id)}">الصلاحية</label>
+            <select id="r-${esc(u.id)}" style="width:auto" ${u.id === profile.id ? "disabled" : ""}>${["MEMBER", "INSTRUCTOR", "ADMIN"].map((r) => `<option value="${r}" ${r === u.role ? "selected" : ""}>${ROLE_LABEL[r]}</option>`).join("")}</select>
+          </div>`).join("")}
+        </div>`)) return;
+    }
+    appEl.addEventListener("change", (e) => {
+      const sel = e.target.closest("[data-user] select");
+      if (!sel || currentPath !== "/manage/members") return;
+      run(sel, async () => { await updateDoc(doc(db, "users", sel.closest("[data-user]").dataset.user), { role: sel.value }); toast("تم تحديث الصلاحية."); });
+    });
+
+    $("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
