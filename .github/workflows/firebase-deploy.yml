@@ -1,0 +1,38 @@
+# Deploys NOMOO to Firebase (nomoo-center-c3f77) on every push to main:
+# the site goes to Firebase Hosting and firestore.rules to Firestore.
+# Needs one repository secret: FIREBASE_SERVICE_ACCOUNT (see FIREBASE-SETUP.md, "Connect GitHub").
+name: Deploy to Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Write service account key
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Add the FIREBASE_SERVICE_ACCOUNT secret first (see FIREBASE-SETUP.md)"; exit 1; fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Deploy hosting and Firestore rules
+        run: npx --yes firebase-tools@13 deploy --only hosting,firestore:rules --project nomoo-center-c3f77 --non-interactive
+
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"

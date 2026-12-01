@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نمو · مكتبك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nomoo.css">
+<style>
+body{background:var(--paper)}
+svg.s{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ================= LOGIN ================= */
+.login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.login-art{position:relative;background:var(--paper-2);display:flex;flex-direction:column;justify-content:space-between;padding:48px;overflow:hidden}
+.login-art img.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.95}
+.login-art .top,.login-art .bottom{position:relative}
+.login-art .top img{height:30px;width:auto}
+.login-art .bottom{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-radius:var(--r-24);padding:24px 28px;max-width:420px;box-shadow:var(--e2)}
+.login-art .bottom b{font-family:var(--display);font-size:20px;display:block;margin-bottom:4px}
+.login-art .bottom span{font-size:14px;color:var(--ink-2)}
+.login-form{display:flex;align-items:center;justify-content:center;padding:48px 24px;background:var(--surface)}
+.lf{width:100%;max-width:400px}
+.lf h1{font-size:32px;line-height:40px;margin:24px 0 8px}
+.lf>p{color:var(--ink-2);margin-bottom:32px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.field label{font-weight:600;font-size:14px}
+.input{height:52px;border-radius:var(--r-12);border:1px solid var(--outline);background:var(--surface);padding:0 16px;font-size:16px;transition:border-color .2s,box-shadow .2s;width:100%}
+.input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(15,122,174,.12)}
+textarea.input{height:auto;min-height:96px;padding:14px 16px;resize:vertical;line-height:24px}
+.lf .btn{width:100%;margin-top:8px}
+.lf-note{margin-top:24px;padding:16px;border-radius:var(--r-16);background:var(--surface-dim);font-size:14px;line-height:22px;color:var(--ink-2);display:flex;gap:12px}
+.lf-note svg{color:#1F8A4C;margin-top:2px}
+.lf-alt{margin-top:24px;text-align:center;font-size:14px;color:var(--ink-2)}
+.lf-top{display:flex;justify-content:space-between;align-items:center}
+.lang-mini{height:36px;padding:0 12px;border-radius:var(--pill);box-shadow:inset 0 0 0 1px var(--outline);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.niche-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.niche-pick button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-12);box-shadow:inset 0 0 0 1px var(--outline);text-align:start;font-size:14px;font-weight:600;transition:box-shadow .2s,background .2s}
+.niche-pick button .ico{width:32px;height:32px;border-radius:9px}.niche-pick button .ico svg{width:18px;height:18px}
+.niche-pick button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-container)}
+@media(max-width:900px){.login{grid-template-columns:1fr}.login-art{min-height:260px;padding:24px}.login-art .bottom{display:none}}
+
+/* ================= SHELL ================= */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--surface);border-inline-end:1px solid var(--outline-soft);display:flex;flex-direction:column;padding:24px 16px;overflow-y:auto}
+.side-logo{padding:0 12px 24px}.side-logo img{height:26px;width:auto}
+.me{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-16);background:var(--surface-dim);margin-bottom:24px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:#fff;background:var(--primary);flex:none;font-size:16px}
+.av.sm{width:32px;height:32px;font-size:13px}
+.me b{display:block;font-size:15px;line-height:20px}
+.me div span{font-size:12px;color:var(--ink-2)}
+.nav-t{font-size:12px;font-weight:600;color:var(--ink-3);padding:16px 12px 8px;letter-spacing:.02em}
+.nv{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:var(--r-12);color:var(--ink);font-weight:500;font-size:15px;transition:background .2s;width:100%;text-align:start;position:relative}
+.nv:hover{background:var(--surface-dim)}
+.nv.on{background:var(--primary-container);color:#0B5E86;font-weight:600}
+.nv.on::before{content:"";position:absolute;inset-inline-start:-16px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--primary)}
+[dir="rtl"] .nv.on::before{border-radius:4px 0 0 4px}
+.nv small{margin-inline-start:auto;font-size:12px;color:var(--ink-3);font-weight:500}
+.nv .pill{margin-inline-start:auto;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:600}
+.nv.soon{color:var(--ink-2)}
+.nv.soon svg{opacity:.7}
+.side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--outline-soft);display:grid;gap:4px}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{height:72px;display:flex;align-items:center;gap:16px;padding:0 40px;border-bottom:1px solid var(--outline-soft);background:rgba(245,245,243,.88);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+.top h1{font-size:20px;line-height:28px;font-weight:600}
+.top .crumb{font-size:13px;color:var(--ink-3)}
+.daychip{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline-soft);font-weight:600;font-size:13px}
+.daychip i{width:8px;height:8px;border-radius:50%;background:#1F8A4C;box-shadow:0 0 0 3px rgba(31,138,76,.15)}
+.page{padding:40px;max-width:1240px;width:100%;margin-inline:auto}
+.page.wide{max-width:1400px}
+.mob-bar{display:none}
+@media(max-width:1000px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:0 16px;height:64px}
+  .page{padding:24px 16px 104px}
+  .mob-bar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--outline-soft);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .mob-bar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:600;color:var(--ink-2);border-radius:12px}
+  .mob-bar button.on{color:var(--primary)}
+  .mob-bar button.on svg{background:var(--primary-container);border-radius:12px}
+  .mob-bar svg{width:44px;height:28px;padding:4px 12px}
+}
+.top-av{display:none}
+@media(max-width:1000px){.top-av{display:grid}.top .crumb{display:none}}
+
+/* ================= COMMON BLOCKS ================= */
+.grid{display:grid;gap:24px}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1fr) 360px;align-items:start}
+@media(max-width:1180px){.g-main{grid-template-columns:1fr}.g-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.g-2,.g-3{grid-template-columns:1fr}}
+@media(max-width:480px){.g-4{grid-template-columns:1fr 1fr;gap:12px}}
+.box{background:var(--surface);border-radius:var(--r-24);box-shadow:var(--e1);padding:28px}
+.box-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.box-h h2{font-size:18px;line-height:26px;font-weight:600}
+.box-h a,.box-h button{font-size:14px;font-weight:600;color:var(--primary);display:inline-flex;align-items:center;gap:4px}
+.muted{color:var(--ink-2);font-size:14px}
+.sec-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:48px 0 20px}
+.sec-title:first-child{margin-top:0}
+.sec-title h2{font-size:24px;line-height:32px;font-weight:600}
+
+/* ================= HOME ================= */
+.today{display:grid;grid-template-columns:minmax(0,1fr) 300px;border-radius:var(--r-32);overflow:hidden;background:var(--surface);box-shadow:var(--e1)}
+.today-txt{padding:40px;display:flex;flex-direction:column;gap:12px}
+.today-txt h2{font-size:30px;line-height:38px}
+.today-txt .lesson{margin-top:20px;display:flex;gap:16px;align-items:center;padding:16px;border-radius:var(--r-16);background:var(--surface-dim)}
+.today-txt .lesson b{display:block;font-size:16px;line-height:24px}
+.today-txt .acts{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.today-art{background:var(--water-t);position:relative}
+.today-art img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.today{grid-template-columns:1fr}.today-art{height:180px;order:-1}.today-txt{padding:24px}.today-txt h2{font-size:24px;line-height:32px}}
+.stat{display:flex;flex-direction:column;gap:4px;padding:24px}
+.stat b{font-family:var(--display);font-size:30px;line-height:38px;font-weight:700}
+.stat span{font-size:13px;color:var(--ink-2)}
+.stat .ico{margin-bottom:12px}
+.ring{--p:0;width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--primary) calc(var(--p)*1%),var(--surface-container) 0);display:grid;place-items:center;flex:none}
+.ring::after{content:attr(data-v);width:68px;height:68px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:18px}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tk{padding:16px;border-radius:var(--r-16);background:var(--surface-dim);display:flex;flex-direction:column;gap:10px;position:relative;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s;text-align:start}
+.tk:hover{transform:translateY(-2px);box-shadow:var(--e1);background:var(--surface)}
+.tk b{font-size:14px;line-height:20px}
+.tk .bar{height:6px;border-radius:3px;background:var(--surface-container);overflow:hidden}
+.tk .bar i{display:block;height:100%;border-radius:3px}
+.tk small{font-size:12px;color:var(--ink-3)}
+.tk.cur{background:var(--surface);box-shadow:inset 0 0 0 2px var(--primary)}
+@media(max-width:860px){.track{grid-template-columns:1fr 1fr}}
+.feed-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--outline-soft)}
+.feed-item:last-child{border:0;padding-bottom:0}
+.feed-item b{font-size:14px}
+.feed-item p{font-size:14px;line-height:22px;color:var(--ink-2)}
+.feed-item time{font-size:12px;color:var(--ink-3)}
+.rule{background:var(--night);color:#E3E3E3;border-radius:var(--r-24);padding:28px;position:relative;overflow:hidden}
+.rule::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(238,205,50,.25),transparent 70%);top:-60px;inset-inline-end:-40px}
+.rule small{color:var(--yellow);font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center}
+.rule small svg{width:16px;height:16px}
+.rule p{font-family:var(--display);font-size:22px;line-height:32px;color:#fff;margin-top:12px;position:relative}
+
+/* ================= ROUTE ================= */
+.cal{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.dy{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--display);font-weight:600;font-size:15px;position:relative;transition:transform .2s var(--ease),box-shadow .2s}
+.dy small{font-family:var(--body);font-size:10px;font-weight:500;color:var(--ink-2)}
+.dy.open:hover{transform:translateY(-3px);box-shadow:var(--e2)}
+.dy.lock{background:var(--surface)!important;color:var(--ink-3);box-shadow:inset 0 0 0 1px var(--outline-soft)}
+.dy.lock svg{width:14px;height:14px;opacity:.6}
+.dy.done::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:14px;height:14px;border-radius:50%;background:#1F8A4C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/9px no-repeat}
+.dy.today{box-shadow:0 0 0 3px var(--primary);z-index:1}
+.dy.review{background:var(--surface)!important;box-shadow:inset 0 0 0 2px var(--outline)}
+.dy.review.today{box-shadow:inset 0 0 0 2px var(--outline),0 0 0 3px var(--primary)}
+.dy.grad{background:var(--charcoal)!important;color:#fff}
+.dy.grad svg{width:22px;height:22px}
+@media(max-width:640px){.cal{gap:5px}.dy{border-radius:9px;font-size:12px}.dy small{display:none}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:4px}
+
+/* ================= COURSES ================= */
+.cc{overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:start}
+.cc-img{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--surface-dim)}
+.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cc:hover .cc-img img{transform:scale(1.05)}
+.cc-state{position:absolute;top:12px;inset-inline-start:12px}
+.cc-state .chip{background:rgba(255,255,255,.94)}
+.cc-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cc-body h3{font-size:17px;line-height:24px;font-weight:600;display:flex;align-items:center;gap:10px}
+.cc-body p{font-size:14px;line-height:22px;color:var(--ink-2)}
+.cc-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:12px}
+.cc-foot .bar{flex:1;height:6px;border-radius:3px;background:var(--surface-container);overflow:hidden}
+.cc-foot .bar i{display:block;height:100%;background:var(--primary);border-radius:3px}
+.cc-foot small{font-size:12px;color:var(--ink-2);font-weight:600}
+.cc.locked .cc-img img{filter:grayscale(.7);opacity:.6}
+.c-hero{display:grid;grid-template-columns:minmax(0,1fr) 420px;border-radius:var(--r-32);overflow:hidden;background:var(--surface);box-shadow:var(--e1);margin-bottom:32px}
+.c-hero .txt{padding:40px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.c-hero .txt h2{font-size:32px;line-height:40px}
+.c-hero .img{background:var(--surface-dim)}
+.c-hero .img img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.c-hero{grid-template-columns:1fr}.c-hero .img{height:200px;order:-1}.c-hero .txt{padding:24px}}
+.ls{display:flex;align-items:center;gap:16px;padding:16px;border-radius:var(--r-16);transition:background .2s;width:100%;text-align:start}
+.ls:hover{background:var(--surface-dim)}
+.ls+.ls{border-top:1px solid var(--outline-soft)}
+.ls .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:700;flex:none;background:var(--surface-dim)}
+.ls.done .n{background:#E3F3EA;color:#1F8A4C}
+.ls.cur .n{background:var(--primary);color:#fff}
+.ls.lock{opacity:.55;cursor:not-allowed}
+.ls b{display:block;font-size:15px;line-height:22px}
+.ls span{font-size:13px;color:var(--ink-2)}
+.ls .end{margin-inline-start:auto;font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* ================= LESSON PLAYER ================= */
+.player{background:var(--surface);border-radius:var(--r-24);box-shadow:var(--e1);overflow:hidden}
+.pl-prog{display:flex;gap:4px;padding:16px 20px 0}
+.pl-prog i{flex:1;height:4px;border-radius:2px;background:var(--surface-container);transition:background .3s}
+.pl-prog i.on{background:var(--primary)}
+.stage{aspect-ratio:16/9;position:relative;overflow:hidden}
+@media(max-width:700px){.stage{aspect-ratio:auto;min-height:420px}}
+.slide{position:absolute;inset:0;padding:48px 56px;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:0;transform:translateX(-24px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+[dir="ltr"] .slide{transform:translateX(24px)}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:700px){.slide{position:relative;display:none;padding:28px 20px}.slide.on{display:flex}}
+.slide h3{font-size:clamp(24px,2.8vw,34px);line-height:1.25;font-weight:700}
+.slide p{font-size:clamp(15px,1.4vw,18px);line-height:1.7;color:var(--ink-2);max-width:720px}
+.slide .tag{font-size:13px;font-weight:600;color:var(--primary)}
+.slide.cover{background:var(--water-t)}
+.slide.cover img{position:absolute;inset-block:0;inset-inline-end:0;width:46%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.slide.cover .c{max-width:52%;position:relative}
+@media(max-width:700px){.slide.cover img{display:none}.slide.cover .c{max-width:none}}
+.slide.rule-s{background:var(--night)}
+.slide.rule-s h3{color:var(--yellow);font-size:16px;font-family:var(--body)}
+.slide.rule-s p.big{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,48px);line-height:1.3;color:#fff;max-width:none}
+.slide.rule-s p{color:#C4C7C5}
+.mock{display:grid;gap:10px;max-width:560px}
+.bub{padding:12px 16px;border-radius:16px;font-size:15px;line-height:24px;max-width:85%}
+.bub.me{background:var(--primary);color:#fff;justify-self:start;border-start-start-radius:4px}
+.bub.ai{background:var(--surface-dim);justify-self:end;border-start-end-radius:4px;color:var(--ink-2)}
+.toks{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.tok{display:flex;gap:3px}
+.tok span{padding:8px 10px;border-radius:8px;font-weight:600;font-size:18px;font-family:var(--display)}
+.tok small{display:block;font-size:12px;color:var(--ink-3);margin-top:6px;text-align:center}
+.probs{display:grid;gap:10px;max-width:480px;margin:8px 0}
+.prob{display:grid;grid-template-columns:72px 1fr 48px;align-items:center;gap:12px;font-weight:600}
+.prob .b{height:12px;border-radius:6px;background:var(--surface-container);overflow:hidden}
+.prob .b i{display:block;height:100%;border-radius:6px;background:var(--primary);transform-origin:right;animation:grow .9s var(--ease) both}
+[dir="ltr"] .prob .b i{transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.prob small{color:var(--ink-3);font-size:13px}
+.ul{display:grid;gap:12px;max-width:680px}
+.ul div{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:26px}
+.ul b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-family:var(--display);background:var(--primary-container);color:#0B5E86}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.two>div{padding:20px;border-radius:var(--r-16);background:var(--surface-dim)}
+.two>div.good{background:#E3F3EA}
+.two>div.bad{background:var(--fire-t)}
+.two b{display:block;font-family:var(--display);margin-bottom:8px}
+.two p{font-size:14px;line-height:22px}
+.two em{display:block;font-style:normal;font-size:13px;margin-top:10px;font-weight:600}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.note{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;color:var(--ink);padding:12px 16px;border-radius:12px;background:var(--earth-t);max-width:720px}
+.note svg{width:20px;height:20px;fill:var(--yellow-2);flex:none;margin-top:2px}
+.pl-ctl{display:flex;align-items:center;gap:12px;padding:16px 20px;border-top:1px solid var(--outline-soft)}
+.pl-ctl .cnt{font-size:13px;color:var(--ink-2);font-weight:600}
+.pl-ctl .sp{flex:1}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--outline);transition:background .2s}
+.ib:hover{background:var(--surface-dim)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:20px;height:20px}
+.tabs{display:flex;gap:4px;margin:32px 0 20px;border-bottom:1px solid var(--outline-soft)}
+.tab{height:48px;padding:0 16px;font-weight:600;font-size:15px;color:var(--ink-2);position:relative;display:inline-flex;align-items:center;gap:8px}
+.tab.on{color:var(--ink)}
+.tab.on::after{content:"";position:absolute;inset-inline:12px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.tab .c{font-size:12px;background:var(--surface-container);padding:0 8px;border-radius:10px;line-height:20px}
+.cm{display:flex;gap:12px;padding:16px 0}
+.cm+.cm{border-top:1px solid var(--outline-soft)}
+.cm b{font-size:14px}
+.cm time{font-size:12px;color:var(--ink-3);margin-inline-start:8px}
+.cm p{font-size:15px;line-height:24px;margin-top:2px;white-space:pre-wrap;word-wrap:break-word}
+.composer{display:flex;gap:12px;align-items:flex-end;padding:16px;border-radius:var(--r-16);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline)}
+.composer textarea{flex:1;border:0;resize:none;min-height:24px;max-height:160px;line-height:24px;background:transparent;font-size:15px;padding:8px 0}
+.composer textarea:focus{outline:none}
+.composer:focus-within{box-shadow:inset 0 0 0 2px var(--primary)}
+.side-card{position:sticky;top:96px;display:grid;gap:16px}
+.mini-ls{display:grid;gap:2px}
+.mini-ls button{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;font-size:14px;text-align:start}
+.mini-ls button:hover{background:var(--surface-dim)}
+.mini-ls button.on{background:var(--primary-container);font-weight:600}
+.mini-ls button i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:var(--surface-dim);flex:none;font-family:var(--display)}
+.mini-ls button.done i{background:#E3F3EA;color:#1F8A4C}
+.mini-ls button:disabled{opacity:.45;cursor:not-allowed}
+.prov{display:grid;gap:12px}
+.prov-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--surface-dim)}
+.prov-row input{height:40px;border-radius:10px;border:1px solid var(--outline);padding:0 12px;background:var(--surface);width:100%}
+.prov-row .ans{font-weight:600;color:#1F8A4C;font-size:14px}
+.ctx-card{padding:24px;border-radius:var(--r-16);background:var(--surface-dim);border:2px dashed var(--outline);font-size:15px;line-height:26px;white-space:pre-wrap}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary)}
+
+/* ================= CHAT ================= */
+.chat{display:grid;grid-template-columns:280px minmax(0,1fr);background:var(--surface);border-radius:var(--r-24);box-shadow:var(--e1);overflow:hidden;height:calc(100vh - 72px - 80px);min-height:520px}
+.rooms{border-inline-end:1px solid var(--outline-soft);padding:20px 12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.rooms h3{font-size:13px;color:var(--ink-3);font-weight:600;padding:0 8px 8px;font-family:var(--body)}
+.room{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;text-align:start;width:100%}
+.room:hover{background:var(--surface-dim)}
+.room.on{background:var(--primary-container)}
+.room b{display:block;font-size:14px;line-height:20px}
+.room span{font-size:12px;color:var(--ink-2)}
+.rooms .mode{margin-top:auto;padding:12px;border-radius:12px;background:var(--surface-dim);font-size:12px;line-height:18px;color:var(--ink-2)}
+.thread{display:flex;flex-direction:column;min-height:0}
+.th-head{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--outline-soft)}
+.th-head b{font-size:16px}
+.th-head span{font-size:13px;color:var(--ink-2)}
+.th-head .online{margin-inline-start:auto;display:flex;align-items:center}
+.th-head .online .av{width:30px;height:30px;font-size:12px;border:2px solid var(--surface);margin-inline-start:-8px}
+.msgs{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(180deg,var(--surface),var(--paper-2))}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:76%}
+.msg .bb{padding:10px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--e1);font-size:15px;line-height:23px;white-space:pre-wrap;word-wrap:break-word}
+.msg .bb small{display:block;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:2px}
+.msg .bb time{display:block;font-size:11px;color:var(--ink-3);margin-top:4px}
+.msg.mine{align-self:flex-end;flex-direction:row-reverse}
+.msg.mine .bb{background:var(--primary);color:#fff}
+.msg.mine .bb time{color:rgba(255,255,255,.75)}
+.msg.cont .av{visibility:hidden}
+.msg:not(.cont){margin-top:12px}
+.day-sep{align-self:center;font-size:12px;color:var(--ink-3);background:var(--surface);padding:4px 12px;border-radius:10px;margin:16px 0 4px;box-shadow:inset 0 0 0 1px var(--outline-soft)}
+.th-foot{padding:16px 24px;border-top:1px solid var(--outline-soft)}
+.empty{text-align:center;padding:48px 24px;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:12px}
+.empty svg{width:40px;height:40px}
+@media(max-width:860px){.chat{grid-template-columns:1fr;height:calc(100vh - 64px - 140px)}.rooms{flex-direction:row;padding:8px;overflow-x:auto;border:0;border-bottom:1px solid var(--outline-soft)}.rooms h3,.rooms .mode{display:none}.room{flex:none;width:auto}.room span{display:none}.msg{max-width:90%}.msgs{padding:16px}.th-foot{padding:12px}}
+
+/* ================= BADGES ================= */
+.tiers{display:flex;gap:0;align-items:center;margin:8px 0 0}
+.tier{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;font-size:13px;font-weight:600;color:var(--ink-3)}
+.tier::before{content:"";position:absolute;top:22px;inset-inline-start:50%;width:100%;height:3px;background:var(--surface-container);z-index:0}
+.tier:last-child::before{display:none}
+.tier.on{color:var(--ink)}
+.tier.on::before{background:var(--yellow)}
+.tier i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface-container);position:relative;z-index:1}
+.tier.on i{background:var(--yellow)}
+.tier i svg{width:22px;height:22px;stroke:var(--charcoal);fill:none;stroke-width:2}
+.bdg{padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.bdg .medal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;position:relative}
+.bdg .medal::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed currentColor;opacity:.35}
+.bdg .medal svg{width:32px;height:32px;stroke:var(--charcoal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bdg b{font-family:var(--display);font-size:16px}
+.bdg span{font-size:13px;line-height:20px;color:var(--ink-2)}
+.bdg.off .medal{background:var(--surface-container)!important;color:var(--ink-3)!important}
+.bdg.off .medal svg{opacity:.35}
+.bdg.off b{color:var(--ink-3)}
+
+/* ================= SOON ================= */
+.soon-hero{border-radius:var(--r-32);overflow:hidden;background:var(--surface);box-shadow:var(--e1);display:grid;grid-template-columns:1fr 1fr}
+.soon-hero .img{min-height:380px;background:var(--surface-dim)}
+.soon-hero .img img{width:100%;height:100%;object-fit:cover}
+.soon-hero .txt{padding:48px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+@media(max-width:860px){.soon-hero{grid-template-columns:1fr}.soon-hero .img{min-height:220px}.soon-hero .txt{padding:24px}}
+
+/* ================= CERT ================= */
+.cert{border-radius:var(--r-24);padding:48px;background:var(--surface);box-shadow:var(--e2);text-align:center;position:relative;overflow:hidden;border:1px solid var(--outline-soft)}
+.cert::before{content:"";position:absolute;inset:12px;border:2px solid var(--earth-t);border-radius:16px;pointer-events:none}
+.cert img{height:32px;width:auto;margin:0 auto 24px}
+.cert h2{font-size:34px;line-height:44px;margin:12px 0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="assets/nomoo-data.js"></script>
+<script src="assets/nomoo-lessons.js"></script>
+<script src="assets/nomoo-firebase.js"></script>
+<script src="assets/nomoo-chat.js"></script>
+<script>
+(function(){
+const N = NOMOO, C = N.CONFIG, LESSONS = window.NOMOO_LESSONS || {}, Chat = window.NomooChat, FB = window.NomooFB;
+const LIVE = !!(FB && FB.enabled);
+const T = (ar, en) => N.lang === 'ar' ? ar : en;
+const S = (n, x) => N.icon(n, 'class="s" ' + (x || ''));
+const fwd = () => N.lang === 'ar' ? 'arrow' : 'arrowFwd';
+const back = () => N.lang === 'ar' ? 'arrowFwd' : 'arrow';
+const elColor = { water: 'var(--water)', earth: 'var(--earth)', fire: 'var(--fire)', air: 'var(--air)' };
+const elTint = { water: 'var(--water-t)', earth: 'var(--earth-t)', fire: 'var(--fire-t)', air: 'var(--air-t)' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DAY = 864e5;
+const avColors = ['#0F7AAE', '#C53131', '#D4A818', '#3A3A3A', '#1F8A4C', '#7A4FB5'];
+const avColor = name => avColors[[...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % avColors.length];
+const initial = name => esc((String(name).trim()[0] || '?').toUpperCase());
+const av = (name, cls) => `<span class="av ${cls || ''}" style="background:${avColor(name)}">${initial(name)}</span>`;
+function ago(ts){ const m = Math.round((Date.now() - ts) / 6e4);
+  if (m < 1) return T('الآن', 'now'); if (m < 60) return T(`قبل ${N.num(m)} د`, `${m}m ago`);
+  const h = Math.round(m / 60); if (h < 24) return T(`قبل ${N.num(h)} س`, `${h}h ago`);
+  return new Date(ts).toLocaleDateString(N.lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' }); }
+
+N.setLang(N.lang);
+N.welcome(1900);
+
+/* ================= STATE ================= */
+// U = { name, route, courses:[5], start(ms), done:[days], stats:{comments,chats,reviews} }
+// Firebase mode: loaded from users/{uid} after sign-in. Demo mode: kept in this browser.
+let U = LIVE ? null : N.store.get('user', null);
+function adopt(p){ U = p; if (U && U.courses && U.courses.length === 5) N.store.set('swap.' + U.route, U.courses); }
+const save = () => { if (U) U.courses = N.routeCourses(U.route); if (LIVE) FB.saveProfile(U); else N.store.set('user', U); };
+const R = () => N.buildRoute(U.route);
+// Only today's lesson opens each day (earlier days stay open for review). Day 1 = the day the account was set up.
+const today = () => Math.max(1, Math.min(45, Math.floor((Date.now() - (U.start || Date.now())) / DAY) + 1));
+const isDone = d => U.done.includes(d);
+const lessonKey = d => `${d.course}-${d.ch}-${d.pt}`;
+const courseIdx = cid => R().niche.courses.indexOf(cid);
+function courseProgress(cid){ const days = R().days.filter(d => d.type === 'lesson' && d.course === cid); return { total: days.length, done: days.filter(d => isDone(d.day)).length, days }; }
+const doneLessons = () => R().days.filter(d => d.type === 'lesson' && isDone(d.day)).length;
+
+/* ================= ROUTER ================= */
+const root = document.getElementById('root');
+let view = 'home', arg = null, cleanup = [];
+function go(hash, ev, msg){
+  const run = () => { location.hash = hash; };
+  if (ev) N.transition(run, msg, ev); else run();
+}
+window.addEventListener('hashchange', render);
+
+function render(){
+  cleanup.forEach(f => { try { f(); } catch (e) {} }); cleanup = [];
+  document.title = T('نمو · مكتبك', 'NOMOO · Your office');
+  if (!U || !U.route) { renderLogin(); return; }
+  const [v, a] = (location.hash.replace('#', '') || 'home').split('/');
+  view = v; arg = a;
+  const map = { home: pHome, route: pRoute, courses: pCourses, course: pCourse, lesson: pLesson, chat: pChat, badges: pBadges, profile: pProfile, soon: pSoon };
+  (map[v] || pHome)();
+}
+
+/* ================= LOGIN ================= */
+let loginStep = 1, pickNiche = 'owner', loginMsg = '';
+function renderLogin(){
+  root.innerHTML = `
+  <div class="login">
+    <div class="login-art">
+      <img class="hero" src="assets/veranda-about.jpg" alt="">
+      <div class="top"><img src="assets/logo.png" alt="NOMOO"></div>
+      <div class="bottom"><b>${T('أهلًا بك في مكتبك', 'Welcome to your office')}</b><span>${T('نمو منصة سودانية للجميع. عشرون دقيقة في اليوم، ومجموعة تمشي معك حتى اليوم الخامس والأربعين.', 'NOMOO — Sudanese, for everyone. Twenty minutes a day, and a cohort walking with you to day forty-five.')}</span></div>
+    </div>
+    <div class="login-form">
+      <form class="lf" id="lf" novalidate>
+        <div class="lf-top"><span class="chip chip-earth">${T('الذكاء الفائق', 'Super Intelligence')}</span><button type="button" class="lang-mini" id="lgl">${S('globe')}${N.lang === 'ar' ? 'EN' : 'عربي'}</button></div>
+        ${loginStep === 1 ? `
+        <h1>${T('ادخل إلى نمو', 'Sign in to NOMOO')}</h1>
+        <p>${T('استخدم بيانات الدخول التي وصلتك على واتساب.', 'Use the login details we sent you on WhatsApp.')}</p>
+        <div class="field"><label for="f-id">${LIVE ? T('البريد الإلكتروني', 'Email') : T('رقم الهاتف أو البريد الإلكتروني', 'Phone or email')}</label><input class="input" id="f-id" ${LIVE ? 'type="email" dir="ltr"' : ''} autocomplete="username" required></div>
+        <div class="field"><label for="f-pw" style="display:flex;justify-content:space-between">${T('كلمة المرور', 'Password')}${LIVE ? `<button type="button" class="link" id="forgot" style="font-size:13px">${T('نسيتها؟', 'Forgot it?')}</button>` : ''}</label><input class="input" id="f-pw" type="password" autocomplete="current-password" required></div>
+        <p id="lfErr" role="alert" style="color:var(--red);font-size:14px;min-height:22px;margin:-8px 0 8px">${loginMsg}</p>
+        <button class="btn btn-primary btn-lg" type="submit" id="lfBtn">${T('دخول', 'Sign in')}</button>
+        ${LIVE ? '' : `<p class="muted" style="font-size:13px;margin-top:12px;text-align:center">${T('وضع تجريبي: أي بيانات تعمل. يتصل بـ Firebase بعد إضافة الإعدادات.', 'Demo mode: any details work. Connects to Firebase once configured.')}</p>`}
+        <div class="lf-note">${S('whatsapp')}<span>${T('لا تملك حسابًا بعد؟ نرسل رابط الدخول لكل مشترك شخصيًا بعد تأكيد الدفع.', 'No account yet? We send each member a personal login link after payment is confirmed.')}</span></div>
+        <p class="lf-alt"><a class="link" href="${C.landingUrl}#office">${T('اختر مسارك واشترك', 'Choose a route and enrol')} ${S(fwd(), 'style="width:16px;height:16px"')}</a></p>
+        ` : `
+        <h1>${T('خطوة أخيرة', 'One last step')}</h1>
+        <p>${T('ما الاسم الذي نناديك به؟ وأكّد مسارك.', 'What should we call you? And confirm your route.')}</p>
+        <div class="field"><label for="f-name">${T('اسمك', 'Your name')}</label><input class="input" id="f-name" autocomplete="given-name" required></div>
+        <div class="field"><label>${T('مسارك', 'Your route')}</label></div>
+        <div class="niche-pick">${N.NICHES.map(n => `<button type="button" data-pick="${n.id}" aria-pressed="${n.id === pickNiche}"><span class="ico ico-${n.el}">${N.icon(n.id)}</span>${N.L(n).t}</button>`).join('')}</div>
+        <button class="btn btn-primary btn-lg" type="submit">${T('جهّز مكتبي', 'Set up my office')}</button>`}
+      </form>
+    </div>
+  </div>`;
+  document.getElementById('lgl').onclick = () => { N.setLang(N.lang === 'ar' ? 'en' : 'ar'); renderLogin(); };
+  root.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { pickNiche = b.dataset.pick; root.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  const fg = document.getElementById('forgot');
+  if (fg) fg.onclick = async () => {
+    const id = document.getElementById('f-id'), err = document.getElementById('lfErr');
+    if (!id.value.trim()) { id.focus(); err.textContent = T('اكتب بريدك أولًا، ثم اضغط «نسيتها؟».', 'Type your email first, then tap “Forgot it?”.'); return; }
+    try { await FB.resetPassword(id.value); err.textContent = ''; N.toast(T('أرسلنا رابط تغيير كلمة المرور إلى بريدك', 'We sent a reset link to your email')); }
+    catch (x) { err.textContent = FB.authError(x, N.lang); }
+  };
+  const welcomeIn = (name, e) => N.transition(() => { location.hash = 'home'; render(); }, T(`أهلًا يا ${name}… نرتّب مكتبك`, `Welcome, ${name} — arranging your office`), e && e.submitter ? { clientX: e.submitter.getBoundingClientRect().left + 100, clientY: e.submitter.getBoundingClientRect().top } : null);
+  document.getElementById('lf').onsubmit = async e => {
+    e.preventDefault();
+    const btn = e.submitter || document.querySelector('#lf [type=submit]');
+    loginMsg = '';
+    if (loginStep === 1) {
+      const id = document.getElementById('f-id'), pw = document.getElementById('f-pw'), err = document.getElementById('lfErr');
+      if (!id.value.trim() || !pw.value) { (id.value.trim() ? pw : id).focus(); err.textContent = T('اكتب بيانات الدخول أولًا.', 'Enter your login details first.'); return; }
+      if (!LIVE) { loginStep = 2; renderLogin(); document.getElementById('f-name').focus(); return; }
+      btn.disabled = true; btn.innerHTML = `<span class="c-dots"><i></i><i></i><i></i><i></i></span>`; err.textContent = '';
+      try {
+        await FB.signIn(id.value, pw.value);
+        const m = await FB.requireMember();
+        if (m.route && N.NICHES.some(n => n.id === m.route)) pickNiche = m.route;
+        const p = await FB.loadProfile();
+        if (p) { adopt(p); welcomeIn(p.name, e); return; }
+        loginStep = 2; renderLogin(); document.getElementById('f-name').focus();
+      } catch (x) { err.textContent = FB.authError(x, N.lang); btn.disabled = false; btn.textContent = T('دخول', 'Sign in'); }
+      return;
+    }
+    const name = document.getElementById('f-name').value.trim();
+    if (!name) { document.getElementById('f-name').focus(); return; }
+    if (LIVE) {
+      btn.disabled = true;
+      try { N.resetSwaps(pickNiche); adopt(await FB.createProfile({ name, route: pickNiche, courses: N.routeCourses(pickNiche) })); welcomeIn(name, e); }
+      catch (x) { btn.disabled = false; N.toast(T('تعذّر حفظ ملفك. حاول مرة أخرى.', 'Couldn’t save your profile. Try again.')); console.warn(x); }
+      return;
+    }
+    // Demo mode: start two days in so the office feels alive.
+    U = { name, route: pickNiche, start: Date.now() - 2 * DAY, done: [1, 2], stats: { comments: 0, chats: 0, reviews: 0 } };
+    save();
+    welcomeIn(name, e);
+  };
+}
+
+/* ================= SHELL ================= */
+const NAV = () => [
+  ['home', 'home', T('البرندة', 'Veranda'), T('مكتبك', 'Office')],
+  ['route', 'route', T('مساري', 'My route'), `${N.num(today())}/${N.num(45)}`],
+  ['courses', 'book', T('الرواق', 'Courses'), ''],
+  ['chat', 'chat', T('الراكوبة', 'Community'), ''],
+  ['badges', 'badge', T('شاراتي', 'My badges'), ''],
+];
+const SOON = () => [
+  ['workshop', 'creator', T('الورشة', 'Workshop'), T('أدوات تنفّذ عنك', 'Tools that work for you'), 'fire-workshop.jpg'],
+  ['nursery', 'garden', T('المشتل', 'Nursery'), T('أفضل أدوات الذكاء الاصطناعي لعملك', 'The best AI tools for your work'), 'earth-nursery.jpg'],
+  ['diwan', 'users', T('الديوان', 'Diwan'), T('مجالس للصفقات والشراكات والأسرة', 'Gatherings for deals, partnerships and family'), 'air-diwan.jpg'],
+  ['market', 'owner', T('الدكّان', 'Market'), T('سوق نمو: بيع وشراء بثقة', 'NOMOO market: buy and sell with trust'), 'village.jpg'],
+  ['kids', 'sparkle', T('نمو الصغير', 'Little NOMOO'), T('ألعاب تعليمية آمنة بإشراف الأهل', 'Safe learning games, supervised by parents'), 'kids-garden.jpg'],
+];
+const TITLES = () => ({ home: T('البرندة', 'Veranda'), route: T('مساري · ٤٥ يومًا', 'My route · 45 days'), courses: T('الرواق · الدورات', 'Courses'), course: T('الرواق', 'Courses'), lesson: T('الدرس', 'Lesson'), chat: T('الراكوبة · المجتمع', 'Community'), badges: T('شاراتي', 'My badges'), profile: T('حسابي', 'My account'), soon: T('قريبًا في نمو', 'Coming to NOMOO') });
+
+function shell(inner, opts){
+  opts = opts || {};
+  const n = R().niche;
+  const activeNav = { course: 'courses', lesson: 'courses' }[view] || view;
+  root.innerHTML = `
+  <div class="app">
+    <aside class="side" aria-label="${T('القائمة', 'Menu')}">
+      <a class="side-logo" href="#home"><img src="assets/logo.png" alt="NOMOO"></a>
+      <button class="me" data-go="profile" type="button">${av(U.name)}<div style="text-align:start"><b>${esc(U.name)}</b><span>${N.L(n).t}</span></div></button>
+      ${NAV().map(([id, ic, t, s]) => `<button class="nv ${activeNav === id ? 'on' : ''}" data-go="${id}" type="button">${S(ic)}${t}${s ? `<small>${s}</small>` : ''}</button>`).join('')}
+      <div class="nav-t">${T('قريبًا في نمو', 'Coming soon')}</div>
+      ${SOON().map(([id, ic, t]) => `<button class="nv soon ${view === 'soon' && arg === id ? 'on' : ''}" data-go="soon/${id}" type="button">${S(ic)}${t}${S('lock', 'style="width:14px;height:14px;margin-inline-start:auto;opacity:.5"')}</button>`).join('')}
+      <div class="side-foot">
+        <button class="nv" id="lgBtn" type="button">${S('globe')}${N.lang === 'ar' ? 'English' : 'العربية'}</button>
+        <a class="nv" href="${C.landingUrl}">${S('home')}${T('موقع نمو', 'NOMOO website')}</a>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <div><div class="crumb">${T('نمو · الذكاء الفائق', 'NOMOO · Super Intelligence')}</div><h1>${opts.title || TITLES()[view] || ''}</h1></div>
+        <span class="daychip"><i></i>${T('اليوم', 'Day')} ${N.num(today())} ${T('من', 'of')} ${N.num(45)}</span>
+        <button class="top-av" data-go="profile" type="button" aria-label="${T('حسابي', 'My account')}">${av(U.name, 'sm')}</button>
+      </header>
+      <main class="page ${opts.wide ? 'wide' : ''}" id="page">${inner}</main>
+    </div>
+    <nav class="mob-bar">${NAV().map(([id, ic, t]) => `<button class="${activeNav === id ? 'on' : ''}" data-go="${id}" type="button">${S(ic)}${t}</button>`).join('')}</nav>
+  </div>`;
+  root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => {
+    const h = b.dataset.go; if (location.hash === '#' + h) return;
+    const msgs = { chat: T('نفتح لك الراكوبة… المجموعة في الانتظار', 'Opening the community — your cohort is waiting'), route: T('نفرد لك خريطة الطريق…', 'Unrolling your route map…'), badges: T('نلمّع شاراتك…', 'Polishing your badges…'), courses: T('نفتح لك الرواق…', 'Opening the course hall…') };
+    go(h, e, msgs[h.split('/')[0]]);
+  }));
+  document.getElementById('lgBtn').onclick = () => { N.setLang(N.lang === 'ar' ? 'en' : 'ar'); render(); };
+  N.observeReveal();
+}
+
+/* ================= HOME (البرندة) ================= */
+function dayCard(d){
+  if (!d) return '';
+  if (d.type === 'review') return { t: T('يوم المراجعة مع مرشد نمو', 'Review day with the NOMOO guide'), s: N.L(N.course(d.course)).t, img: 'badges.jpg', el: 'earth' };
+  if (d.type === 'grad') return { t: T('يوم التخرّج', 'Graduation day'), s: T('مشروعك الأخير وشهادتك', 'Your final project and certificate'), img: 'elements-emblem.jpg', el: 'earth' };
+  const c = N.course(d.course), L = LESSONS[lessonKey(d)];
+  return { t: L ? N.L(L.title) : `${T('الفصل', 'Chapter')} ${N.num(d.ch)} · ${T('الجزء', 'Part')} ${N.num(d.pt)}`, s: N.L(c).t, img: c.img, el: c.el };
+}
+function nextDay(){ const t = today(); return R().days.find(d => d.day <= t && !isDone(d.day)) || R().days[t - 1]; }
+function greet(){ const h = new Date().getHours(); return h < 12 ? T('صباح الخير', 'Good morning') : h < 17 ? T('نهارك سعيد', 'Good afternoon') : T('مساء الخير', 'Good evening'); }
+
+async function pHome(){
+  const r = R(), nd = nextDay(), dc = dayCard(nd), dl = doneLessons(), pct = Math.round(dl / 40 * 100);
+  const cur = nd ? nd.ci : 0;
+  const track = r.phases.map(p => { const pr = courseProgress(p.course.id);
+    return `<button class="tk ${p.ci === cur ? 'cur' : ''}" data-go="course/${p.course.id}" type="button">
+      <span class="ico ico-sm ico-${p.course.el}">${N.icon(p.course.id)}</span><b>${N.L(p.course).t}</b>
+      <div class="bar"><i style="width:${pr.done / pr.total * 100}%;background:${elColor[p.course.el]}"></i></div>
+      <small>${T('اليوم', 'Day')} ${N.num(p.from)}–${N.num(p.to)} · ${N.num(pr.done)}/${N.num(pr.total)}</small></button>`; }).join('');
+  shell(`
+    <section class="today reveal">
+      <div class="today-txt">
+        <span class="eyebrow">${greet()}</span>
+        <h2>${T(`أهلًا يا ${esc(U.name)}، درس اليوم في انتظارك.`, `Hi ${esc(U.name)}, today’s lesson is waiting.`)}</h2>
+        <p class="muted">${T('عشرون دقيقة فقط. ابدأ الآن، وأكمل مع مجموعتك في الراكوبة.', 'Just twenty minutes. Start now, then join your cohort in the community.')}</p>
+        <div class="lesson"><span class="ico ico-${dc.el}">${S('play')}</span><div><b>${dc.t}</b><span class="muted">${dc.s} · ${T('اليوم', 'Day')} ${N.num(nd.day)} · ${N.num(20)} ${T('دقيقة', 'min')}</span></div></div>
+        <div class="acts">
+          <button class="btn btn-primary btn-lg" data-go="lesson/${nd.day}" type="button">${S('play', 'style="fill:#fff;stroke:none"')}${T('ابدأ درس اليوم', 'Start today’s lesson')}</button>
+          <button class="btn btn-ghost btn-lg" data-go="route" type="button">${T('خريطة مساري', 'My route map')}</button>
+        </div>
+      </div>
+      <div class="today-art"><img src="assets/${dc.img}" alt=""></div>
+    </section>
+
+    <div class="grid g-4 reveal" style="margin-top:24px">
+      <div class="box stat" style="flex-direction:row;align-items:center;gap:20px"><div class="ring" style="--p:${pct}" data-v="${N.num(pct)}٪"></div><div><b style="font-size:22px;line-height:28px">${T('تقدّمك', 'Progress')}</b><span>${N.num(dl)} ${T('من', 'of')} ${N.num(40)} ${T('درسًا', 'lessons')}</span></div></div>
+      <div class="box stat"><span class="ico ico-sm ico-water">${S('calendar')}</span><b>${N.num(45 - today())}</b><span>${T('يومًا متبقيًا', 'days left')}</span></div>
+      <div class="box stat"><span class="ico ico-sm ico-earth">${S('clock')}</span><b>${N.num(dl * 20)}</b><span>${T('دقيقة تعلّم', 'minutes learned')}</span></div>
+      <div class="box stat"><span class="ico ico-sm ico-fire">${S('badge')}</span><b>${N.num(badgeList().filter(b => b.on).length)}</b><span>${T('شارة مكتسبة', 'badges earned')}</span></div>
+    </div>
+
+    <div class="sec-title reveal"><h2>${T('طريقك', 'Your path')}</h2><button class="link" data-go="route" type="button">${T('الأيام الخمسة والأربعون', 'All 45 days')} ${S(fwd(), 'style="width:16px;height:16px"')}</button></div>
+    <div class="track reveal">${track}</div>
+
+    <div class="grid g-main" style="margin-top:48px">
+      <div class="box reveal"><div class="box-h"><h2>${T('من مجموعتك', 'From your cohort')}</h2><button data-go="chat" type="button">${T('افتح الراكوبة', 'Open community')} ${S(fwd(), 'style="width:16px;height:16px"')}</button></div><div id="feed"><div class="skel" style="height:56px;margin-bottom:12px"></div><div class="skel" style="height:56px;margin-bottom:12px"></div><div class="skel" style="height:56px"></div></div></div>
+      <div class="rule reveal"><small>${N.icon('star')}${T('قاعدة اليوم', 'Rule of the day')}</small><p>${T('النموذج يكمل ما تكتبه، لا ما تقصده.', 'The model completes what you write — not what you mean.')}</p></div>
+    </div>`);
+  const msgs = await Chat.load('cohort:' + U.route, seedCohort()).catch(() => []);
+  const f = document.getElementById('feed'); if (!f) return;
+  f.innerHTML = msgs.slice(-3).reverse().map(m => `<div class="feed-item">${av(m.author, 'sm')}<div><b>${esc(m.author)}</b> <time>${ago(m.at)}</time><p>${esc(m.body)}</p></div></div>`).join('') || `<p class="muted">${T('لا رسائل بعد. كن أول من يقول السلام.', 'No messages yet. Be the first to say hello.')}</p>`;
+}
+
+/* ================= ROUTE (مساري) ================= */
+function pRoute(){
+  const r = R(), t = today();
+  const cells = r.days.map(d => {
+    const open = d.day <= t, cls = ['dy', open ? 'open' : 'lock', isDone(d.day) ? 'done' : '', d.day === t ? 'today' : '', d.type === 'review' ? 'review' : '', d.type === 'grad' ? 'grad' : ''].join(' ');
+    const c = d.course ? N.course(d.course) : null;
+    const bg = d.type === 'lesson' ? elTint[c.el] : '';
+    const title = d.type === 'grad' ? T('التخرّج', 'Graduation') : d.type === 'review' ? T('مراجعة', 'Review') + ' · ' + N.L(c).t : N.L(c).t + ` · ${T('ف', 'Ch')}${N.num(d.ch)} ${T('ج', 'Pt')}${N.num(d.pt)}`;
+    const inner = d.type === 'grad' ? N.icon('star') : `${N.num(d.day)}${open ? `<small>${d.type === 'review' ? T('مراجعة', 'review') : T('ف', 'Ch') + N.num(d.ch) + '·' + T('ج', 'P') + N.num(d.pt)}</small>` : S('lock')}`;
+    return `<button class="${cls}" style="${bg ? 'background:' + bg : ''}" ${open ? `data-go="lesson/${d.day}"` : 'disabled'} title="${esc(title)}" type="button">${inner}</button>`;
+  }).join('');
+  shell(`
+    <div class="box reveal">
+      <div class="box-h"><div><h2>${N.L(r.niche).t} · ${T('٤٥ يومًا', '45 days')}</h2><p class="muted">${T('يفتح كل يوم درسه. يمكنك دائمًا الرجوع إلى ما فات.', 'Each day unlocks its lesson. You can always go back to earlier days.')}</p></div>
+      <span class="chip chip-water">${N.num(doneLessons())}/${N.num(40)} ${T('درسًا', 'lessons')}</span></div>
+      <div class="cal">${cells}</div>
+      <div class="legend">${r.phases.map(p => `<span><i style="background:${elTint[p.course.el]};box-shadow:inset 0 0 0 1px ${elColor[p.course.el]}"></i>${N.L(p.course).t}</span>`).join('')}
+        <span><i style="box-shadow:inset 0 0 0 2px var(--outline)"></i>${T('مراجعة', 'Review')}</span><span><i style="background:var(--charcoal)"></i>${T('تخرّج', 'Graduation')}</span><span><i style="background:#1F8A4C;border-radius:50%"></i>${T('مكتمل', 'Done')}</span></div>
+    </div>`);
+}
+
+/* ================= COURSES (الرواق) ================= */
+function courseCard(c, mine){
+  const pr = mine ? courseProgress(c.id) : null, idx = courseIdx(c.id);
+  const started = mine && R().phases[idx].from <= today();
+  const state = !mine ? `<span class="chip">${S('lock', 'style="width:14px;height:14px"')}${T('خارج مسارك', 'Not in your route')}</span>`
+    : pr.done === pr.total ? `<span class="chip chip-water">${S('check', 'style="width:14px;height:14px"')}${T('مكتملة', 'Completed')}</span>`
+    : started ? `<span class="chip chip-earth">${T('جارية', 'In progress')}</span>` : `<span class="chip">${T('تبدأ اليوم', 'Starts day')} ${N.num(R().phases[idx].from)}</span>`;
+  return `<button class="card card-hover cc ${mine ? '' : 'locked'}" data-go="course/${c.id}" type="button">
+    <div class="cc-img"><img src="assets/${c.img}" alt="" loading="lazy"><span class="cc-state">${state}</span></div>
+    <div class="cc-body"><h3><span class="ico ico-sm ico-${c.el}">${N.icon(c.id)}</span>${N.L(c).t}</h3><p>${N.L(c).d}</p>
+    ${mine ? `<div class="cc-foot"><div class="bar"><i style="width:${pr.done / pr.total * 100}%"></i></div><small>${N.num(pr.done)}/${N.num(pr.total)}</small></div>` : `<div class="cc-foot"><small style="color:var(--ink-3)">${T('٨ دروس · ٢٠ دقيقة', '8 lessons · 20 min')}</small></div>`}</div></button>`;
+}
+function pCourses(){
+  const mine = R().niche.courses.map(N.course), others = N.COURSES.filter(c => !R().niche.courses.includes(c.id));
+  shell(`
+    <div class="sec-title reveal"><h2>${T('دورات مسارك', 'Your route courses')}</h2><span class="muted">${N.num(5)} ${T('دورات · ٤٠ درسًا', 'courses · 40 lessons')}</span></div>
+    <div class="grid g-3">${mine.map(c => `<div class="reveal">${courseCard(c, true)}</div>`).join('')}</div>
+    <div class="sec-title reveal"><h2>${T('باقي دورات الذكاء الفائق', 'More Super Intelligence courses')}</h2><a class="link" href="${N.waLink(T('مرحبًا نمو، أرغب في إضافة دورات إلى مساري.', 'Hi NOMOO, I would like to add courses to my route.'))}" target="_blank" rel="noopener">${T('أضفها عبر واتساب', 'Add via WhatsApp')}</a></div>
+    <div class="grid g-4">${others.map(c => `<div class="reveal">${courseCard(c, false)}</div>`).join('')}</div>`, { wide: true });
+}
+function pCourse(){
+  const c = N.course(arg); if (!c) return pCourses();
+  const mine = R().niche.courses.includes(c.id), t = today();
+  let list;
+  if (mine) {
+    const pr = courseProgress(c.id), nd = nextDay();
+    list = pr.days.map(d => { const L = LESSONS[lessonKey(d)], open = d.day <= t, done = isDone(d.day);
+      return `<button class="ls ${done ? 'done' : ''} ${nd && nd.day === d.day ? 'cur' : ''} ${open ? '' : 'lock'}" ${open ? `data-go="lesson/${d.day}"` : 'disabled'} type="button">
+        <span class="n">${done ? S('check') : N.num(d.idx + 1)}</span>
+        <div><b>${L ? N.L(L.title) : `${T('الفصل', 'Chapter')} ${N.num(d.ch)} · ${T('الجزء', 'Part')} ${N.num(d.pt)}`}</b><span>${T('الفصل', 'Ch')} ${N.num(d.ch)} · ${T('الجزء', 'Pt')} ${N.num(d.pt)}${L ? ' · ' + N.L(L.pillar) : ''}</span></div>
+        <span class="end">${open ? `${S('clock', 'style="width:16px;height:16px"')}${N.num(20)} ${T('د', 'min')}` : `${S('lock', 'style="width:16px;height:16px"')}${T('اليوم', 'Day')} ${N.num(d.day)}`}</span></button>`; }).join('');
+  } else {
+    list = Array.from({ length: 8 }, (_, i) => `<div class="ls lock"><span class="n">${N.num(i + 1)}</span><div><b>${T('الفصل', 'Chapter')} ${N.num(Math.floor(i / 2) + 1)} · ${T('الجزء', 'Part')} ${N.num(i % 2 + 1)}</b><span>${T('٢٠ دقيقة', '20 minutes')}</span></div><span class="end">${S('lock', 'style="width:16px;height:16px"')}</span></div>`).join('');
+  }
+  shell(`
+    <button class="link reveal" data-go="courses" type="button" style="margin-bottom:20px">${S(back(), 'style="width:18px;height:18px"')}${T('كل الدورات', 'All courses')}</button>
+    <section class="c-hero reveal">
+      <div class="txt"><span class="eyebrow">${mine ? T('من مسارك', 'In your route') : T('خارج مسارك', 'Not in your route')}</span><h2>${N.L(c).t}</h2><p class="muted" style="font-size:16px">${N.L(c).d}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><span class="chip">${S('book', 'style="width:16px;height:16px"')}${T('٨ دروس', '8 lessons')}</span><span class="chip">${S('clock', 'style="width:16px;height:16px"')}${T('٢٠ دقيقة للدرس', '20 min each')}</span><span class="chip chip-${c.el}">${T('٤ فصول', '4 chapters')}</span></div>
+        ${mine && courseIdx(c.id) > 0 && R().phases[courseIdx(c.id)].from > today() ? `<button class="swap-btn" style="align-self:flex-start;margin-top:12px;height:40px;padding:0 16px" id="swapC" type="button">${N.icon('route')}${T('استبدل هذه الدورة', 'Swap this course')}</button><span class="muted" style="font-size:13px">${T('يمكنك استبدال أي دورة لم تبدأ بعد.', 'You can swap any course that hasn’t started yet.')}</span>` : ''}
+        ${mine ? '' : `<a class="btn btn-wa" style="align-self:flex-start;margin-top:12px" href="${N.waLink(T(`مرحبًا نمو، أرغب في إضافة دورة «${N.L(c).t}».`, `Hi NOMOO, I would like to add the "${N.L(c).t}" course.`))}" target="_blank" rel="noopener">${S('whatsapp')}${T('أضفها عبر واتساب', 'Add via WhatsApp')}</a>`}
+      </div>
+      <div class="img"><img src="assets/${c.img}" alt=""></div>
+    </section>
+    <div class="box reveal"><div class="box-h"><h2>${T('الدروس', 'Lessons')}</h2></div>${list}</div>`, { title: N.L(c).t });
+  const sb = document.getElementById('swapC');
+  if (sb) sb.onclick = () => N.swapSheet(U.route, c.id, nid => { save(); N.toast(T(`أصبحت «${N.L(N.course(nid)).t}» في مسارك`, `"${N.L(N.course(nid)).t}" is now in your route`)); location.hash = 'course/' + nid; });
+}
+
+/* ================= LESSON ================= */
+function slideHTML(s, L, i){
+  const o = s[N.lang] || s.ar;
+  switch (s.k) {
+    case 'cover': return `<div class="slide cover"><img src="assets/water-learning.jpg" alt=""><div class="c"><span class="tag">${N.L(L.pillar)}</span><h3>${o.h}</h3><p>${o.p}</p></div></div>`;
+    case 'problem': return `<div class="slide"><h3>${o.h}</h3><div class="mock"><div class="bub me">${o.q}</div><div class="bub ai">${o.a}</div></div><p>${o.p}</p></div>`;
+    case 'rule': return `<div class="slide rule-s"><h3>${o.h}</h3><p class="big">${o.p}</p><p>${o.s}</p></div>`;
+    case 'tokens': return `<div class="slide"><h3>${o.h}</h3>
+      <div class="toks"><div><div class="tok"><span style="background:var(--water-t)">App</span><span style="background:var(--earth-t)">le</span></div><small>${T('٢ رمز تقريبًا', '~2 tokens')}</small></div>
+      <div><div class="tok"><span style="background:var(--water-t)">تـ</span><span style="background:var(--earth-t)">فا</span><span style="background:var(--fire-t)">حـ</span><span style="background:var(--air-t)">ة</span></div><small>${T('رموز أكثر لنفس المعنى', 'more tokens, same meaning')}</small></div></div>
+      <p>${o.p}</p><div class="note">${N.icon('star')}${o.s}</div></div>`;
+    case 'predict': return `<div class="slide"><h3>${o.h}</h3><p>${o.p}</p>
+      <div class="probs">${(N.lang === 'ar' ? [['الخير', 82], ['النور', 13], ['الورد', 5]] : [['morning', 84], ['evening', 11], ['day', 5]]).map(([w, v]) => `<div class="prob"><span>${w}</span><div class="b"><i style="width:${v}%"></i></div><small>${N.num(v)}٪</small></div>`).join('')}</div>
+      <div class="note">${N.icon('star')}${o.s}</div></div>`;
+    case 'context': return `<div class="slide"><h3>${o.h}</h3><p>${o.p}</p><div class="ul">${o.l.map((x, j) => `<div><b>${N.num(j + 1)}</b>${x}</div>`).join('')}</div></div>`;
+    case 'memory': return `<div class="slide"><h3>${o.h}</h3><div class="two"><div><b>${o.a[0]}</b><p>${o.a[1]}</p></div><div style="background:var(--earth-t)"><b>${o.b[0]}</b><p>${o.b[1]}</p></div></div><div class="note">${N.icon('star')}${o.s}</div></div>`;
+    case 'halluc': return `<div class="slide"><h3>${o.h}</h3><p>${o.p}</p><div class="ul">${o.l.map((x, j) => `<div><b>${N.num(j + 1)}</b>${x}</div>`).join('')}</div></div>`;
+    case 'chef': return `<div class="slide" style="background:var(--earth-t)"><span class="tag">${T('تشبيه', 'Analogy')}</span><h3>${o.h}</h3><p style="color:var(--ink)">${o.p}</p></div>`;
+    case 'beforeafter': return `<div class="slide"><h3>${o.h}</h3><div class="two"><div class="bad"><b>${o.b[0]}</b><p>«${o.b[1]}»</p><em>${o.b[2]}</em></div><div class="good"><b>${o.a[0]}</b><p>«${o.a[1]}»</p><em>${o.a[2]}</em></div></div><div class="note">${N.icon('star')}${o.s}</div></div>`;
+    case 'steps': return `<div class="slide"><h3>${o.h}</h3><div class="ul">${o.l.map((x, j) => `<div><b>${N.num(j + 1)}</b>${x}</div>`).join('')}</div></div>`;
+    case 'challenge': return `<div class="slide" style="background:var(--water-t)"><span class="tag">${T('التحدي', 'Challenge')}</span><h3>${o.h}</h3><p style="color:var(--ink)">${o.p}</p><div class="note">${N.icon('star')}${o.s}</div></div>`;
+  }
+  return '';
+}
+function soonLesson(d){
+  const c = N.course(d.course);
+  return { title: { ar: `الفصل ${N.num(d.ch)} · الجزء ${N.num(d.pt)}`, en: `Chapter ${d.ch} · Part ${d.pt}` }, pillar: { ar: N.L(c).t, en: N.L(c).t }, soon: true,
+    slides: [{ k: 'cover', ar: { h: `${c.ar.t}: الفصل ${N.num(d.ch)} · الجزء ${N.num(d.pt)}`, p: 'يُرفع محتوى هذا الدرس قريبًا. عشرون دقيقة من التعلّم والتطبيق في انتظارك.' }, en: { h: `${c.en.t}: Chapter ${d.ch} · Part ${d.pt}`, p: 'This lesson’s content is being uploaded. Twenty minutes of learning and practice are on the way.' } }] };
+}
+let slideI = 0, lessonTab = 'comments';
+async function pLesson(){
+  const r = R(), dnum = +arg, d = r.days[dnum - 1];
+  if (!d || dnum > today()) { location.hash = 'route'; return; }
+  if (d.type === 'review') return pReview(d);
+  if (d.type === 'grad') return pGrad(d);
+  const key = lessonKey(d), L = LESSONS[key] || soonLesson(d), c = N.course(d.course), pr = courseProgress(d.course);
+  if (pLesson._last !== dnum) { slideI = 0; lessonTab = 'comments'; pLesson._last = dnum; }
+  const n = L.slides.length;
+  shell(`
+    <div class="grid g-main">
+      <div>
+        <div class="player reveal" id="player">
+          <div class="pl-prog">${L.slides.map((_, i) => `<i class="${i <= slideI ? 'on' : ''}"></i>`).join('')}</div>
+          <div class="stage" id="stage">${L.slides.map((s, i) => slideHTML(s, L, i)).join('')}</div>
+          <div class="pl-ctl">
+            <button class="ib" id="prev" type="button" aria-label="${T('السابق', 'Previous')}">${S(back())}</button>
+            <button class="ib" id="next" type="button" aria-label="${T('التالي', 'Next')}">${S(fwd())}</button>
+            <span class="cnt" id="cnt"></span><span class="sp"></span>
+            <span class="muted" style="display:flex;gap:6px;align-items:center">${S('clock', 'style="width:16px;height:16px"')}${N.num(20)} ${T('دقيقة', 'min')}</span>
+          </div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab ${lessonTab === 'comments' ? 'on' : ''}" data-tab="comments" type="button">${T('التعليقات', 'Comments')} <span class="c" id="cmCount">…</span></button>
+          ${LESSONS[key] ? `<button class="tab ${lessonTab === 'exercise' ? 'on' : ''}" data-tab="exercise" type="button">${T('التمرين', 'Exercise')}</button><button class="tab ${lessonTab === 'sheet' ? 'on' : ''}" data-tab="sheet" type="button">${T('النشرة', 'Handout')}</button>` : ''}
+        </div>
+        <div id="tabBody"></div>
+      </div>
+      <aside class="side-card">
+        <div class="box reveal">
+          <span class="eyebrow">${N.L(c).t} · ${T('اليوم', 'Day')} ${N.num(dnum)}</span>
+          <h2 class="t-h3" style="margin:8px 0 4px">${N.L(L.title)}</h2>
+          <p class="muted">${T('الفصل', 'Chapter')} ${N.num(d.ch)} · ${T('الجزء', 'Part')} ${N.num(d.pt)}</p>
+          <button class="btn ${isDone(dnum) ? 'btn-ghost' : 'btn-primary'}" id="doneBtn" style="width:100%;margin-top:20px" type="button">${isDone(dnum) ? S('check') + T('أكملت هذا الدرس', 'Lesson completed') : T('أنهيت الدرس', 'Mark as complete')}</button>
+        </div>
+        <div class="box reveal"><div class="box-h"><h2>${T('دروس الدورة', 'Course lessons')}</h2><span class="muted">${N.num(pr.done)}/${N.num(pr.total)}</span></div>
+          <div class="mini-ls">${pr.days.map(x => `<button class="${x.day === dnum ? 'on' : ''} ${isDone(x.day) ? 'done' : ''}" ${x.day <= today() ? `data-go="lesson/${x.day}"` : 'disabled'} type="button"><i>${isDone(x.day) ? '✓' : N.num(x.idx + 1)}</i>${LESSONS[lessonKey(x)] ? N.L(LESSONS[lessonKey(x)].title) : `${T('الفصل', 'Ch')} ${N.num(x.ch)} · ${T('الجزء', 'Pt')} ${N.num(x.pt)}`}</button>`).join('')}</div>
+        </div>
+      </aside>
+    </div>`, { title: N.L(c).t });
+
+  const slides = [...document.querySelectorAll('#stage .slide')], bars = [...document.querySelectorAll('.pl-prog i')];
+  const show = i => { slideI = Math.max(0, Math.min(n - 1, i)); slides.forEach((s, j) => s.classList.toggle('on', j === slideI)); bars.forEach((b, j) => b.classList.toggle('on', j <= slideI));
+    document.getElementById('cnt').textContent = `${N.num(slideI + 1)} / ${N.num(n)}`; document.getElementById('prev').disabled = slideI === 0; document.getElementById('next').disabled = slideI === n - 1; };
+  show(slideI);
+  document.getElementById('prev').onclick = () => show(slideI - 1);
+  document.getElementById('next').onclick = () => show(slideI + 1);
+  const key2 = e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowLeft') show(slideI + (N.lang === 'ar' ? 1 : -1)); if (e.key === 'ArrowRight') show(slideI + (N.lang === 'ar' ? -1 : 1)); };
+  document.addEventListener('keydown', key2); cleanup.push(() => document.removeEventListener('keydown', key2));
+  document.getElementById('doneBtn').onclick = () => { if (!isDone(dnum)) { U.done.push(dnum); save(); N.toast(T('أحسنت! أُضيف الدرس إلى تقدّمك', 'Well done! Lesson added to your progress')); } pLesson(); };
+  root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { lessonTab = b.dataset.tab; root.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); renderTab(key, L); });
+  renderTab(key, L);
+  Chat.load('lesson:' + key, seedComments(key)).then(a => { const el = document.getElementById('cmCount'); if (el) el.textContent = N.num(a.length); }).catch(() => {});
+}
+async function renderTab(key, L){
+  const tb = document.getElementById('tabBody'); if (!tb) return;
+  if (lessonTab === 'comments') {
+    tb.innerHTML = `<div class="box"><div id="cms"><div class="skel" style="height:64px;margin-bottom:12px"></div><div class="skel" style="height:64px"></div></div>
+      <form class="composer" id="cmf" style="margin-top:16px">${av(U.name, 'sm')}<textarea id="cmt" rows="1" placeholder="${T('اكتب تعليقك أو سؤالك عن الدرس…', 'Write a comment or question about this lesson…')}" maxlength="2000"></textarea><button class="btn btn-primary btn-sm" type="submit">${T('علّق', 'Post')}</button></form></div>`;
+    const room = 'lesson:' + key;
+    const draw = arr => { const el = document.getElementById('cms'); if (!el) return;
+      el.innerHTML = arr.length ? arr.map(m => `<div class="cm">${av(m.author, 'sm')}<div style="flex:1;min-width:0"><b>${esc(m.author)}</b><time>${ago(m.at)}</time><p>${esc(m.body)}</p></div></div>`).join('') : `<div class="empty">${S('chat')}<span>${T('لا تعليقات بعد. اسأل أول سؤال.', 'No comments yet. Ask the first question.')}</span></div>`;
+      const cc = document.getElementById('cmCount'); if (cc) cc.textContent = N.num(arr.length); };
+    let arr = await Chat.load(room, seedComments(key)).catch(() => []); draw(arr);
+    const un = await Chat.subscribe(room, m => { arr = arr.concat(m); draw(arr); }); cleanup.push(un);
+    const ta = document.getElementById('cmt');
+    ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+    document.getElementById('cmf').onsubmit = async e => { e.preventDefault(); const v = ta.value.trim(); if (!v) return; ta.value = ''; ta.style.height = 'auto';
+      try { await Chat.send(room, U.name, v); U.stats.comments++; save(); } catch (err) { N.toast(T('تعذّر الإرسال، حاول مرة أخرى', 'Couldn’t send — try again')); ta.value = v; } };
+  } else if (lessonTab === 'exercise') {
+    const pv = L.proverbs[N.lang] || L.proverbs.ar, card = N.store.get('ctxcard', {});
+    tb.innerHTML = `
+      <div class="box" style="margin-bottom:24px"><div class="box-h"><div><h2>${T('جبنة الأمثال: العب دور الآلة', 'Proverb jebena: play the machine')}</h2><p class="muted">${T('أكمل كل مثل بأسرع ما يمكن، دون تفكير. ثم اكشف الجواب الشائع.', 'Complete each proverb as fast as you can, without thinking. Then reveal the common answer.')}</p></div></div>
+        <div class="prov">${pv.map(([q, a], i) => `<div class="prov-row"><b>${q}</b><input aria-label="${esc(q)}" data-pi="${i}"><button class="btn btn-ghost btn-sm" data-rev="${i}" type="button">${T('اكشف', 'Reveal')}</button></div>`).join('')}</div>
+        <div class="note" style="margin-top:20px">${N.icon('star')}${T('هذا هو التنبؤ الاحتمالي: أكملت النمط الأشيع دون أن تفكر في المعنى. هكذا تعمل الآلة.', 'That is probabilistic prediction: you completed the most common pattern without thinking about meaning. That’s how the machine works.')}</div>
+      </div>
+      <div class="box"><div class="box-h"><div><h2>${T('تحدّي ٢٤ ساعة: بطاقة سياقك', '24-hour challenge: your context card')}</h2><p class="muted">${T('أربعة أسطر تبدأ بها أي طلب مهم.', 'Four lines to start any important request.')}</p></div></div>
+        <div class="grid g-2" style="gap:16px">
+          ${[['who', T('من أنا', 'Who I am'), T('مثال: مديرة مبيعات في شركة توزيع مواد غذائية', 'e.g. Sales manager at a food distribution company')], ['where', T('البلد والسوق', 'Country & market'), T('مثال: السودان، ولاية الخرطوم، الأسعار بالجنيه', 'e.g. Sudan, Khartoum state, prices in SDG')], ['aud', T('الجمهور', 'Audience'), T('مثال: تجّار التجزئة في الأحياء', 'e.g. Neighbourhood retailers')], ['goal', T('الهدف', 'Goal'), T('مثال: قرارات عملية سريعة، لا نظريات', 'e.g. Fast practical decisions, no theory')]]
+            .map(([k, l, ph]) => `<div class="field" style="margin:0"><label for="cx-${k}">${l}</label><input class="input" id="cx-${k}" data-cx="${k}" value="${esc(card[k] || '')}" placeholder="${ph}"></div>`).join('')}
+        </div>
+        <div class="ctx-card" id="ctxOut" style="margin-top:20px"></div>
+        <button class="btn btn-dark" id="ctxCopy" style="margin-top:16px" type="button">${T('انسخ البطاقة', 'Copy card')}</button>
+      </div>`;
+    tb.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { const i = +b.dataset.rev; b.outerHTML = `<span class="ans">${pv[i][1]}</span>`; });
+    const out = () => { const c2 = {}; tb.querySelectorAll('[data-cx]').forEach(i => c2[i.dataset.cx] = i.value.trim()); N.store.set('ctxcard', c2);
+      document.getElementById('ctxOut').textContent = `${T('من أنا', 'Who I am')}: ${c2.who || '……'}\n${T('البلد والسوق', 'Country & market')}: ${c2.where || '……'}\n${T('الجمهور', 'Audience')}: ${c2.aud || '……'}\n${T('الهدف', 'Goal')}: ${c2.goal || '……'}`; };
+    tb.querySelectorAll('[data-cx]').forEach(i => i.oninput = out); out();
+    document.getElementById('ctxCopy').onclick = () => { const t = document.getElementById('ctxOut').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => N.toast(T('نُسخت البطاقة. الصقها في بداية محادثتك.', 'Copied. Paste it at the start of your chat.')), () => N.toast(T('حدّد النص وانسخه يدويًا', 'Select the text and copy it manually'))); };
+  } else {
+    const sh = L.sheet[N.lang] || L.sheet.ar;
+    tb.innerHTML = `<div class="box">
+      <div class="rule" style="margin-bottom:24px"><small>${N.icon('star')}${T('القاعدة الذهبية', 'The golden rule')}</small><p>${sh.rule}</p></div>
+      <h3 class="t-title" style="margin-bottom:8px">${T('قائمة التحقق قبل كل طلب مهم', 'Checklist before every important request')}</h3>
+      ${sh.checklist.map((x, i) => `<label class="check"><input type="checkbox">${x}</label>`).join('')}
+      <h3 class="t-title" style="margin:24px 0 8px">${T('عبارة جاهزة للنسخ', 'Ready-to-copy phrase')}</h3>
+      <div class="ctx-card" id="cp">${sh.copy}</div>
+      <button class="btn btn-dark" id="cpb" style="margin-top:16px" type="button">${T('انسخ العبارة', 'Copy phrase')}</button></div>`;
+    document.getElementById('cpb').onclick = () => navigator.clipboard && navigator.clipboard.writeText(sh.copy).then(() => N.toast(T('نُسخت العبارة', 'Phrase copied')));
+  }
+}
+function pReview(d){
+  const c = N.course(d.course), pr = courseProgress(d.course), notes = N.store.get('review-' + d.day, '');
+  shell(`<div class="grid g-main">
+    <div class="box reveal">
+      <span class="eyebrow">${T('اليوم', 'Day')} ${N.num(d.day)} · ${T('مراجعة', 'Review')}</span>
+      <h2 class="t-h2" style="margin:12px 0 8px">${T('يوم المراجعة مع مرشد نمو', 'Review day with the NOMOO guide')}</h2>
+      <p class="muted" style="font-size:16px">${T(`أنهيت دورة «${N.L(c).t}». خذ عشرين دقيقة لتثبّت ما تعلّمته.`, `You’ve finished "${N.L(c).t}". Take twenty minutes to lock in what you learned.`)}</p>
+      <div class="ul" style="margin:28px 0">${[T('ما أهم فكرة غيّرت طريقة استخدامك للأداة؟', 'Which idea most changed how you use the tool?'), T('طبّق تمرينًا واحدًا من الدورة على مهمة حقيقية من أسبوعك.', 'Apply one exercise from the course to a real task this week.'), T('شارك نتيجتك في الراكوبة، وعلّق على تجربة زميل.', 'Share your result in the community and comment on a peer’s.')].map((x, i) => `<div><b>${N.num(i + 1)}</b>${x}</div>`).join('')}</div>
+      <div class="field"><label for="rv">${T('ملاحظاتك', 'Your notes')}</label><textarea class="input" id="rv" rows="5">${esc(notes)}</textarea></div>
+      <button class="btn btn-primary" id="rvDone" type="button">${isDone(d.day) ? T('حُفظت المراجعة', 'Review saved') : T('أنهيت المراجعة', 'Complete review')}</button>
+    </div>
+    <aside class="side-card"><div class="box"><div class="box-h"><h2>${N.L(c).t}</h2><span class="muted">${N.num(pr.done)}/${N.num(pr.total)}</span></div>
+      <div class="mini-ls">${pr.days.map(x => `<button class="${isDone(x.day) ? 'done' : ''}" ${x.day <= today() ? `data-go="lesson/${x.day}"` : 'disabled'} type="button"><i>${isDone(x.day) ? '✓' : N.num(x.idx + 1)}</i>${LESSONS[lessonKey(x)] ? N.L(LESSONS[lessonKey(x)].title) : `${T('الفصل', 'Ch')} ${N.num(x.ch)} · ${T('الجزء', 'Pt')} ${N.num(x.pt)}`}</button>`).join('')}</div></div></aside>
+  </div>`, { title: T('المراجعة', 'Review') });
+  document.getElementById('rvDone').onclick = () => { N.store.set('review-' + d.day, document.getElementById('rv').value); if (!isDone(d.day)) { U.done.push(d.day); U.stats.reviews++; save(); N.toast(T('ثبّتّ ما تعلّمته. شارة البُرش تقترب!', 'Locked in. The Al-Bursh badge is close!')); } pReview(d); };
+}
+function pGrad(){
+  const all = R().days.filter(x => x.day < 45).every(x => isDone(x.day));
+  shell(`<div class="cert reveal" style="max-width:820px;margin:0 auto">
+    <img src="assets/logo.png" alt="NOMOO">
+    <span class="eyebrow">${T('شهادة إتمام', 'Certificate of completion')}</span>
+    <h2>${esc(U.name)}</h2>
+    <p class="muted" style="font-size:16px">${T(`أتمّ مسار «${N.L(R().niche).t}» في الذكاء الفائق: خمس دورات، أربعون درسًا، خمسة وأربعون يومًا.`, `Completed the "${N.L(R().niche).t}" Super Intelligence route: five courses, forty lessons, forty-five days.`)}</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:24px 0">${R().phases.map(p => `<span class="chip chip-${p.course.el}">${N.L(p.course).t}</span>`).join('')}</div>
+    ${all ? `<button class="btn btn-primary" onclick="window.print()" type="button">${S('download')}${T('احفظ الشهادة', 'Save certificate')}</button>` : `<p class="muted">${S('lock', 'style="width:16px;height:16px;vertical-align:-3px"')} ${T('تُفتح الشهادة بعد إكمال كل الأيام السابقة.', 'The certificate unlocks once every earlier day is complete.')}</p>`}
+  </div>`, { title: T('التخرّج', 'Graduation') });
+}
+
+/* ================= CHAT (الراكوبة) ================= */
+function seedCohort(){
+  const now = Date.now();
+  return N.lang === 'ar' ? [
+    { author: 'مرشد نمو', body: 'أهلًا بكم في مجموعة المسار. عرّفوا بأنفسكم: الاسم، والمدينة، وما الذي تريدون إنجازه بعد ٤٥ يومًا.', at: now - 50 * 36e5 },
+    { author: 'سارة', body: 'سارة من أم درمان، عندي مشروع حلويات من البيت. عايزة أنظّم الطلبات والردود على واتساب.', at: now - 49 * 36e5 },
+    { author: 'محمد', body: 'محمد من جدة، موظف مبيعات. درس اليوم الأول فتح عيوني على موضوع «قل لا أعلم».', at: now - 26 * 36e5 },
+    { author: 'هبة', body: 'كتبت بطاقة السياق وجربتها، الفرق واضح جدًا في الردود.', at: now - 3 * 36e5 },
+  ] : [
+    { author: 'NOMOO guide', body: 'Welcome to your route cohort. Introduce yourselves: name, city, and what you want to achieve in 45 days.', at: now - 50 * 36e5 },
+    { author: 'Sara', body: 'Sara from Omdurman — I run a home dessert business and want to organise WhatsApp orders.', at: now - 49 * 36e5 },
+    { author: 'Mohamed', body: 'Mohamed from Jeddah, in sales. Day one’s "say I don’t know" idea really clicked for me.', at: now - 26 * 36e5 },
+    { author: 'Hiba', body: 'I wrote my context card and tried it — the difference in answers is obvious.', at: now - 3 * 36e5 },
+  ];
+}
+function seedComments(key){
+  if (key !== 'basics-1-1') return [];
+  const now = Date.now();
+  return N.lang === 'ar' ? [
+    { author: 'هبة', body: 'تشبيه الطاهي معصوب العينين ما حأنساه أبدًا.', at: now - 20 * 36e5 },
+    { author: 'مرشد نمو', body: 'جميل يا هبة. جرّبي اليوم تضيفي «قل لا أعلم» لطلب حقيقي وشاركينا النتيجة.', at: now - 19 * 36e5 },
+  ] : [
+    { author: 'Hiba', body: 'I’ll never forget the blindfolded chef analogy.', at: now - 20 * 36e5 },
+    { author: 'NOMOO guide', body: 'Lovely, Hiba. Try adding "say I don’t know" to a real request today and share the result.', at: now - 19 * 36e5 },
+  ];
+}
+let room = null;
+async function pChat(){
+  const n = R().niche;
+  const rooms = [
+    ['cohort:' + U.route, 'users', T('مجموعة مسارك', 'Your cohort'), N.L(n).t, n.el],
+    ['general', 'chat', T('الراكوبة العامة', 'General'), T('كل مشتركي الذكاء الفائق', 'All Super Intelligence members'), 'water'],
+    ['questions', 'sparkle', T('أسئلة ومساعدة', 'Questions & help'), T('يردّ المدرّبون هنا', 'Trainers reply here'), 'earth'],
+  ];
+  if (!room || !rooms.find(r => r[0] === room)) room = rooms[0][0];
+  const cur = rooms.find(r => r[0] === room);
+  shell(`<div class="chat reveal">
+    <div class="rooms"><h3>${T('المحادثات', 'Channels')}</h3>
+      ${rooms.map(r => `<button class="room ${r[0] === room ? 'on' : ''}" data-room="${r[0]}" type="button"><span class="ico ico-sm ico-${r[4]}">${N.icon(r[1])}</span><div><b>${r[2]}</b><span>${r[3]}</span></div></button>`).join('')}
+      <div class="mode">${Chat.mode === 'firebase' ? T('متصل مباشرة بمجموعتك.', 'Live with your cohort.') : T('وضع تجريبي: الرسائل محفوظة على هذا الجهاز. تصبح مباشرة للجميع بعد ربط Firebase.', 'Demo mode: messages stay on this device. They go live for everyone once Firebase is connected.')}</div>
+    </div>
+    <div class="thread">
+      <div class="th-head"><span class="ico ico-sm ico-${cur[4]}">${N.icon(cur[1])}</span><div><b>${cur[2]}</b><br><span>${cur[3]}</span></div>
+        ${LIVE ? '' : `<div class="online">${(N.lang === 'ar' ? ['سارة', 'محمد', 'هبة'] : ['Sara', 'Mohamed', 'Hiba']).map(x => av(x)).join('')}</div>`}</div>
+      <div class="msgs" id="msgs"><div class="empty"><div class="c-dots"><i></i><i></i><i></i><i></i></div><span>${T('نفرش البرش ونجهّز القعدة…', 'Rolling out the mat, gathering everyone…')}</span></div></div>
+      <div class="th-foot"><form class="composer" id="chf"><textarea id="cht" rows="1" maxlength="2000" placeholder="${T('اكتب رسالة لمجموعتك…', 'Message your cohort…')}"></textarea><button class="btn btn-primary btn-sm" type="submit" aria-label="${T('أرسل', 'Send')}">${S('send')}</button></form></div>
+    </div></div>`, { wide: true });
+  root.querySelectorAll('[data-room]').forEach(b => b.onclick = () => { room = b.dataset.room; pChat(); });
+  const box = document.getElementById('msgs');
+  const draw = arr => {
+    if (!arr.length) { box.innerHTML = `<div class="empty">${S('chat')}<span>${T('هدوء… كن أول من يكسر الصمت.', 'Quiet here — be the first to say hello.')}</span></div>`; return; }
+    let last = null, lastDay = null;
+    box.innerHTML = arr.map(m => {
+      const dkey = new Date(m.at).toDateString(); let sep = '';
+      if (dkey !== lastDay) { sep = `<div class="day-sep">${new Date(m.at).toLocaleDateString(N.lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>`; lastDay = dkey; last = null; }
+      const mine = LIVE && m.uid ? m.uid === FB.uid() : m.author === U.name, cont = last === m.author; last = m.author;
+      return sep + `<div class="msg ${mine ? 'mine' : ''} ${cont ? 'cont' : ''}">${av(m.author, 'sm')}<div class="bb">${!mine && !cont ? `<small>${esc(m.author)}</small>` : ''}${esc(m.body)}<time>${new Date(m.at).toLocaleTimeString(N.lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: 'numeric', minute: '2-digit' })}</time></div></div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  };
+  let arr;
+  try { arr = await Chat.load(room, room.startsWith('cohort:') ? seedCohort() : []); }
+  catch (e) { box.innerHTML = `<div class="empty">${S('globe')}<span>${T('تعذّر الاتصال بالمحادثة. تحقّق من الإنترنت.', 'Couldn’t reach the chat. Check your connection.')}</span></div>`; return; }
+  draw(arr);
+  const myRoom = room;
+  const un = await Chat.subscribe(room, m => { if (room !== myRoom) return; arr = arr.concat(m); draw(arr); }); cleanup.push(un);
+  const ta = document.getElementById('cht');
+  ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(160, ta.scrollHeight) + 'px'; });
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('chf').requestSubmit(); } });
+  document.getElementById('chf').onsubmit = async e => { e.preventDefault(); const v = ta.value.trim(); if (!v) return; ta.value = ''; ta.style.height = 'auto';
+    try { await Chat.send(room, U.name, v); U.stats.chats++; save(); } catch (err) { ta.value = v; N.toast(T('تعذّر الإرسال، حاول مرة أخرى', 'Couldn’t send — try again')); } };
+  ta.focus();
+}
+
+/* ================= BADGES ================= */
+function badgeList(){
+  const dl = doneLessons(), st = U.stats || {}, c1 = courseProgress(R().niche.courses[0]), c2 = courseProgress(R().niche.courses[1]);
+  return [
+    ['diyafa', 'home', 'earth', T('الضيافة', 'Al-Diyafa'), T('انضممت إلى نمو', 'You joined NOMOO'), true],
+    ['lawh', 'book', 'water', T('اللوح', 'Al-Lawh'), T('أكملت أول درس', 'Completed your first lesson'), dl >= 1],
+    ['jabana', 'chat', 'earth', T('الجبنة', 'Al-Jabana'), T('أول رسالة في الراكوبة', 'First message in the community'), st.chats >= 1],
+    ['daleel', 'target', 'water', T('الدليل', 'Al-Daleel'), T('خمسة دروس', 'Five lessons'), dl >= 5],
+    ['nafeer', 'users', 'fire', T('النفير', 'Al-Nafeer'), T('ثلاثة تعليقات تساعد غيرك', 'Three comments helping others'), st.comments >= 3],
+    ['hirfa', 'creator', 'fire', T('الحِرفة', 'Al-Hirfa'), T('أكملت دورتك الأولى', 'Finished your first course'), c1.done === c1.total],
+    ['bursh', 'grid', 'air', T('البُرش', 'Al-Bursh'), T('أكملت يوم مراجعة', 'Completed a review day'), st.reviews >= 1],
+    ['amana', 'lock', 'air', T('الأمانة', 'Al-Amana'), T('عشرة دروس بالتزام', 'Ten lessons with commitment'), dl >= 10],
+    ['dara', 'sparkle', 'fire', T('الضرا', 'Al-Dara'), T('خمس رسائل في الراكوبة', 'Five community messages'), st.chats >= 5],
+    ['muqran', 'route', 'water', T('المقرن', 'Al-Muqran'), T('أكملت دورتين', 'Finished two courses'), c1.done === c1.total && c2.done === c2.total],
+    ['judiya', 'reply', 'earth', T('الجودية', 'Al-Judiya'), T('عشرة تعليقات', 'Ten comments'), st.comments >= 10],
+    ['qamariya', 'star', 'earth', T('القُمرية', 'Al-Qamariya'), T('تخرّجت من المسار', 'Graduated from the route'), isDone(45)],
+  ].map(([id, ic, el, t, s, on]) => ({ id, ic, el, t, s, on }));
+}
+function pBadges(){
+  const dl = doneLessons(), tiers = [[T('بذرة', 'Seed'), 0, 'garden'], [T('شتلة', 'Seedling'), 10, 'aspiring'], [T('غصن', 'Branch'), 20, 'leadership'], [T('شجرة', 'Tree'), 30, 'garden'], [T('نخلة', 'Palm'), 40, 'star']];
+  const bl = badgeList();
+  shell(`
+    <div class="box reveal"><div class="box-h"><div><h2>${T('مراحل نموّك', 'Your growth stages')}</h2><p class="muted">${T('تنتقل من بذرة إلى نخلة كلما أكملت عشرة دروس.', 'You grow from seed to palm with every ten lessons.')}</p></div><span class="chip chip-earth">${N.num(dl)} ${T('درسًا', 'lessons')}</span></div>
+      <div class="tiers">${tiers.map(([t, min, ic]) => `<div class="tier ${dl >= min ? 'on' : ''}"><i>${N.icon(ic)}</i>${t}</div>`).join('')}</div></div>
+    <div class="sec-title reveal"><h2>${T('شارات نمو', 'NOMOO badges')}</h2><span class="muted">${N.num(bl.filter(b => b.on).length)}/${N.num(12)} · ${T('تُكتسب بالفعل، ولا تُشترى', 'earned by doing, never bought')}</span></div>
+    <div class="grid g-4">${bl.map(b => `<div class="card bdg reveal ${b.on ? '' : 'off'}"><div class="medal" style="background:${elTint[b.el]};color:${elColor[b.el]}">${b.ic === 'star' ? N.icon('star', 'style="width:34px;height:34px"') : N.icon(b.ic)}</div><b>${b.t}</b><span>${b.s}</span></div>`).join('')}</div>`, { wide: true });
+}
+
+/* ================= PROFILE ================= */
+function pProfile(){
+  shell(`<div class="grid g-2">
+    <div class="box reveal">
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:24px">${av(U.name).replace('class="av ', 'style="width:64px;height:64px;font-size:24px;background:' + avColor(U.name) + '" class="av ')}<div><h2 class="t-h3">${esc(U.name)}</h2><span class="muted">${N.L(R().niche).t} · ${T('اليوم', 'Day')} ${N.num(today())}</span></div></div>
+      <div class="field"><label for="pn">${T('الاسم', 'Name')}</label><input class="input" id="pn" value="${esc(U.name)}"></div>
+      <button class="btn btn-primary" id="ps" type="button">${T('احفظ', 'Save')}</button>
+    </div>
+    <div class="box reveal">
+      <div class="box-h"><h2>${T('الإعدادات', 'Settings')}</h2></div>
+      <button class="nv" id="pl" type="button">${S('globe')}${T('اللغة: العربية', 'Language: English')}<small>${N.lang === 'ar' ? 'English' : 'العربية'}</small></button>
+      <a class="nv" href="${N.waLink(T('مرحبًا نمو، أحتاج مساعدة في حسابي.', 'Hi NOMOO, I need help with my account.'))}" target="_blank" rel="noopener">${S('whatsapp')}${T('الدعم عبر واتساب', 'Support on WhatsApp')}</a>
+      ${LIVE ? '' : `<button class="nv" id="pr" type="button">${S('route')}${T('أعد بدء العرض التجريبي', 'Restart the demo')}</button>`}
+      <button class="nv" id="po" type="button" style="color:var(--red)">${S('logout')}${T('تسجيل الخروج', 'Sign out')}</button>
+    </div></div>`);
+  document.getElementById('ps').onclick = () => { const v = document.getElementById('pn').value.trim(); if (v) { U.name = v; save(); N.toast(T('حُفظ', 'Saved')); pProfile(); } };
+  document.getElementById('pl').onclick = () => { N.setLang(N.lang === 'ar' ? 'en' : 'ar'); render(); };
+  const out = async () => { if (LIVE) { try { await FB.signOut(); } catch (e) {} } U = null; N.store.set('user', null); loginStep = 1; location.hash = ''; render(); };
+  document.getElementById('po').onclick = e => N.transition(out, T('مع السلامة… نراك غدًا', 'Goodbye — see you tomorrow'), e);
+  const pr = document.getElementById('pr'); if (pr) pr.onclick = e => N.transition(out, T('نبدأ من جديد…', 'Starting fresh…'), e);
+}
+
+/* ================= SOON ================= */
+function pSoon(){
+  const s = SOON().find(x => x[0] === arg) || SOON()[0];
+  shell(`<section class="soon-hero reveal"><div class="img"><img src="assets/${s[4]}" alt=""></div>
+    <div class="txt"><span class="eyebrow">${T('قريبًا في نمو', 'Coming to NOMOO')}</span><h2 class="t-h1">${s[2]}</h2><p class="t-body-lg">${s[3]}</p>
+    <p class="muted">${T('نبنيها الآن خطوة بخطوة. ركّز على مسارك، وسنخبرك في الراكوبة فور افتتاحها.', 'We’re building it step by step. Focus on your route — we’ll announce it in the community the moment it opens.')}</p>
+    <button class="btn btn-primary" data-go="home" type="button" style="align-self:flex-start">${T('ارجع إلى درس اليوم', 'Back to today’s lesson')}</button></div></section>`, { title: s[2] });
+}
+
+/* ================= BOOT ================= */
+if (LIVE) {
+  FB.ready().then(async user => {
+    if (user) {
+      try {
+        const m = await FB.requireMember();
+        if (m.route && N.NICHES.some(n => n.id === m.route)) pickNiche = m.route;
+        const p = await FB.loadProfile(); if (p) adopt(p); else loginStep = 2;
+      } catch (e) {
+        if (e && /^nomoo\//.test(e.code || '')) loginMsg = FB.authError(e, N.lang);
+        else console.warn('NOMOO: profile load failed', e);
+      }
+    }
+    render();
+  }).catch(e => { console.error('NOMOO: Firebase failed to start', e); render(); });
+} else {
+  if (U) adopt(U);
+  render();
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>نمو · إدارة الأعضاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nomoo.css">
+<style>
+body{background:var(--paper)}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 64px}
+.top{display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--outline-soft);margin-bottom:28px}
+.top img{height:28px;width:auto}
+.top h1{font-family:var(--display);font-size:20px;font-weight:600;flex:1}
+.top .who{font-size:13px;color:var(--ink-3)}
+.ibtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:var(--pill);font-size:13px;font-weight:600;color:var(--ink-2);background:transparent;border:0;cursor:pointer}
+.ibtn:hover{background:var(--surface-container)}
+.ibtn svg{width:18px;height:18px}
+button{font:inherit;cursor:pointer;border:0}
+.demo{background:var(--earth-t);color:#5F4A00;border-radius:var(--r-12);padding:12px 16px;font-size:14px;margin-bottom:24px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat{background:var(--surface);border-radius:var(--r-16);box-shadow:var(--e1);padding:18px 20px}
+.stat b{display:block;font-family:var(--display);font-size:30px;line-height:38px}
+.stat span{font-size:13px;color:var(--ink-2)}
+.stat.warn b{color:#9E6A00}.stat.bad b{color:var(--red)}.stat.good b{color:#1F8A4C}
+
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.search{flex:1;min-width:220px;height:44px;border-radius:var(--pill);border:1px solid var(--outline);padding:0 18px;font-size:15px;background:var(--surface)}
+.search:focus,.input:focus,select.input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-container)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{height:36px;padding:0 14px;border-radius:var(--pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);font-size:13px;font-weight:600;color:var(--ink-2)}
+.filters button[aria-pressed="true"]{background:var(--charcoal);color:#fff;box-shadow:none}
+
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border-radius:var(--r-16);box-shadow:var(--e1);overflow:hidden}
+th{font-size:12px;font-weight:600;color:var(--ink-3);text-align:start;padding:12px 14px;background:var(--surface-dim);white-space:nowrap}
+td{padding:14px;border-top:1px solid var(--outline-soft);font-size:14px;vertical-align:middle}
+td .sub{display:block;font-size:12px;color:var(--ink-3);direction:ltr;text-align:start}
+[dir="rtl"] td .sub{text-align:right}
+.prog{display:flex;flex-direction:column;gap:6px;min-width:110px}
+.prog i{display:block;height:6px;border-radius:3px;background:var(--surface-container);overflow:hidden}
+.prog i span{display:block;height:100%;background:var(--water)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button,.acts a{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:var(--pill);font-size:12px;font-weight:600;background:var(--surface-dim);color:var(--ink);white-space:nowrap}
+.acts button:hover,.acts a:hover{background:var(--surface-container)}
+.acts .wa{background:#E6F4EC;color:#18703D}
+.acts svg{width:15px;height:15px}
+.empty{padding:48px;text-align:center;color:var(--ink-3)}
+.st-active{background:#E6F4EC;color:#18703D}.st-soon{background:var(--earth-t);color:#7A5F00}
+.st-expired{background:var(--fire-t);color:#9E2424}.st-paused{background:var(--air-t);color:var(--charcoal)}
+
+/* dialog */
+.dlg-bg{position:fixed;inset:0;background:rgba(31,31,31,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:900}
+.dlg{background:var(--surface);border-radius:var(--r-24);box-shadow:var(--e3);width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow:auto;padding:28px}
+.dlg h2{font-family:var(--display);font-size:22px;margin-bottom:4px}
+.dlg>p{color:var(--ink-2);font-size:14px;margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-weight:600;font-size:14px}
+.field small{color:var(--ink-3);font-size:12px}
+.input{height:46px;border-radius:var(--r-12);border:1px solid var(--outline);background:var(--surface);padding:0 14px;font-size:15px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlg-acts{display:flex;gap:10px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-bottom:8px}
+.creds{background:var(--surface-dim);border-radius:var(--r-12);padding:14px 16px;font-size:14px;line-height:26px;margin-bottom:16px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all}
+
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login form{background:var(--surface);border-radius:var(--r-24);box-shadow:var(--e2);padding:36px;width:100%;max-width:400px}
+.login img{height:30px;width:auto;margin-bottom:20px}
+.login h1{font-family:var(--display);font-size:26px;margin-bottom:6px}
+.login p{color:var(--ink-2);font-size:14px;margin-bottom:24px}
+
+@media(max-width:900px){
+  .stats{grid-template-columns:1fr 1fr}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  table{background:transparent;box-shadow:none}
+  tr{background:var(--surface);border-radius:var(--r-16);box-shadow:var(--e1);margin-bottom:12px;padding:6px 0}
+  td{border:0;padding:8px 16px}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;color:var(--ink-3)}
+  .acts{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="assets/nomoo-data.js"></script>
+<script>
+const N = window.NOMOO, C = N.CONFIG;
+const T = (ar, en) => N.lang === 'ar' ? ar : en;
+const S = (n, x) => N.icon(n, x);
+const DAY = 864e5;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const digits = s => String(s || '').replace(/\D/g, '');
+const fmtDate = ms => ms ? new Date(ms).toLocaleDateString(N.lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const routeName = id => { const n = N.niche(id); return n ? N.L(n).t : '—'; };
+const loginUrl = () => (/^https?:$/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname) ? location.origin : C.siteUrl.replace(/\/$/, '')) + '/' + C.platformUrl;
+function addMonths(ms, k) { const d = new Date(ms); const day = d.getDate(); d.setMonth(d.getMonth() + k); if (d.getDate() < day) d.setDate(0); return d.getTime(); }
+function newPassword() {
+  const a = 'abcdefghjkmnpqrstuvwxyz23456789', r = new Uint32Array(8); crypto.getRandomValues(r);
+  return 'nomoo-' + Array.from(r, x => a[x % a.length]).join('');
+}
+
+/* ================= DATA ================= */
+// Live: Firebase (same config as the platform). Demo: kept in this browser until Firebase keys are added.
+const cfg = C.firebase || {};
+const LIVE = !!(cfg.apiKey && cfg.projectId);
+
+const DB = LIVE ? (function () {
+  const V = '10.12.2';
+  let sdk, app, auth, db, creatorAuth;
+  async function boot() {
+    if (sdk) return sdk;
+    const [a, au, fs] = await Promise.all([
+      import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+      import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
+      import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`),
+    ]);
+    app = a.initializeApp(cfg); auth = au.getAuth(app); db = fs.getFirestore(app);
+    // A second, in-memory app creates member accounts so the admin stays signed in.
+    const creator = a.initializeApp(cfg, 'nomoo-creator');
+    creatorAuth = au.initializeAuth(creator, { persistence: au.inMemoryPersistence });
+    return (sdk = { au, fs });
+  }
+  const ms = t => t && t.toMillis ? t.toMillis() : (t || 0);
+  return {
+    async current() {
+      const { au } = await boot();
+      return new Promise(res => { const un = au.onAuthStateChanged(auth, u => { un(); res(u); }); });
+    },
+    async signIn(email, pw) { const { au } = await boot(); await au.setPersistence(auth, au.browserLocalPersistence); return (await au.signInWithEmailAndPassword(auth, email.trim(), pw)).user; },
+    async signOut() { const { au } = await boot(); await au.signOut(auth); },
+    async isAdmin(user) { const { fs } = await boot(); return (await fs.getDoc(fs.doc(db, 'admins', user.uid))).exists(); },
+    async list() {
+      const { fs } = await boot();
+      const [m, u] = await Promise.all([fs.getDocs(fs.collection(db, 'members')), fs.getDocs(fs.collection(db, 'users'))]);
+      const prof = {}; u.forEach(d => { const x = d.data(); prof[d.id] = { name: x.name, route: x.route, start: ms(x.start), done: x.done || [] }; });
+      const out = [];
+      m.forEach(d => { const x = d.data(); out.push({ uid: d.id, name: x.name, email: x.email, phone: x.phone, route: x.route, status: x.status, paidUntil: ms(x.paidUntil), createdAt: ms(x.createdAt), profile: prof[d.id] || null }); });
+      return out;
+    },
+    async add(p) {
+      const { au, fs } = await boot();
+      const c = await au.createUserWithEmailAndPassword(creatorAuth, p.email, p.password);
+      const id = c.user.uid;
+      await au.signOut(creatorAuth);
+      await fs.setDoc(fs.doc(db, 'members', id), {
+        name: p.name, email: p.email, phone: p.phone, route: p.route, status: 'active',
+        paidUntil: fs.Timestamp.fromMillis(p.paidUntil), createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp(),
+      });
+      return id;
+    },
+    async update(id, patch) {
+      const { fs } = await boot();
+      const data = Object.assign({}, patch, { updatedAt: fs.serverTimestamp() });
+      if ('paidUntil' in patch) data.paidUntil = fs.Timestamp.fromMillis(patch.paidUntil);
+      await fs.updateDoc(fs.doc(db, 'members', id), data);
+    },
+    async setRoute(id, route) { // also moves the member's own profile to the new route, if they've signed in
+      const { fs } = await boot();
+      const ref = fs.doc(db, 'users', id);
+      if ((await fs.getDoc(ref)).exists()) await fs.updateDoc(ref, { route, courses: N.niche(route).courses, updatedAt: fs.serverTimestamp() });
+    },
+    async resetPassword(email) { const { au } = await boot(); await au.sendPasswordResetEmail(auth, email); },
+  };
+})() : (function () {
+  const K = 'admin.demo';
+  const seed = () => {
+    const now = Date.now();
+    return [
+      { uid: 'd1', name: 'آمنة عثمان', email: 'amna@example.com', phone: '249912000111', route: 'owner', status: 'active', paidUntil: now + 21 * DAY, createdAt: now - 9 * DAY, profile: { name: 'آمنة', route: 'owner', start: now - 8 * DAY, done: [1, 2, 3, 4, 5, 6, 7] } },
+      { uid: 'd2', name: 'Khalid Ibrahim', email: '249911222333@nomoo.app', phone: '249911222333', route: 'aspiring', status: 'active', paidUntil: now + 4 * DAY, createdAt: now - 26 * DAY, profile: { name: 'Khalid', route: 'aspiring', start: now - 25 * DAY, done: Array.from({ length: 19 }, (_, i) => i + 1) } },
+      { uid: 'd3', name: 'سارة الطيب', email: 'sara@example.com', phone: '201001234567', route: 'mother', status: 'active', paidUntil: now - 3 * DAY, createdAt: now - 33 * DAY, profile: { name: 'سارة', route: 'mother', start: now - 32 * DAY, done: Array.from({ length: 24 }, (_, i) => i + 1) } },
+      { uid: 'd4', name: 'محمد عبدالله', email: 'mohamed@example.com', phone: '971501234567', route: 'employee', status: 'active', paidUntil: now + 29 * DAY, createdAt: now - DAY, profile: null },
+    ];
+  };
+  const all = () => N.store.get(K, null) || (N.store.set(K, seed()), N.store.get(K, []));
+  const put = l => N.store.set(K, l);
+  return {
+    async current() { return N.store.get(K + '.user', null); },
+    async signIn(email) { const u = { uid: 'demo-admin', email: email || 'admin@nomoo.app' }; N.store.set(K + '.user', u); return u; },
+    async signOut() { N.store.set(K + '.user', null); },
+    async isAdmin() { return true; },
+    async list() { return all(); },
+    async add(p) {
+      const l = all();
+      if (l.some(m => m.email === p.email)) { const e = new Error('dup'); e.code = 'auth/email-already-in-use'; throw e; }
+      const id = 'd' + Date.now();
+      l.push({ uid: id, name: p.name, email: p.email, phone: p.phone, route: p.route, status: 'active', paidUntil: p.paidUntil, createdAt: Date.now(), profile: null });
+      put(l); return id;
+    },
+    async update(id, patch) { put(all().map(m => m.uid === id ? Object.assign({}, m, patch) : m)); },
+    async setRoute(id, route) { put(all().map(m => m.uid === id && m.profile ? Object.assign({}, m, { profile: Object.assign({}, m.profile, { route }) }) : m)); },
+    async resetPassword() {},
+  };
+})();
+
+/* ================= STATE ================= */
+let me = null, members = [], q = '', filter = 'all', fresh = {}; // fresh[uid] = password shown once after creating
+const root = document.getElementById('root');
+
+function stateOf(m) {
+  if (m.status !== 'active') return 'paused';
+  if (m.paidUntil <= Date.now()) return 'expired';
+  if (m.paidUntil - Date.now() <= 7 * DAY) return 'soon';
+  return 'active';
+}
+const STATE = () => ({
+  active: [T('فعّال', 'Active'), 'st-active'],
+  soon: [T('ينتهي قريبًا', 'Ends soon'), 'st-soon'],
+  expired: [T('منتهٍ', 'Expired'), 'st-expired'],
+  paused: [T('متوقف', 'Paused'), 'st-paused'],
+});
+function dayOf(p) { return p && p.start ? Math.max(1, Math.min(C.routeDays, Math.floor((Date.now() - p.start) / DAY) + 1)) : 0; }
+
+function friendly(e) {
+  const c = (e && e.code) || '';
+  if (/email-already-in-use/.test(c)) return T('هذا البريد مستخدم لحساب آخر.', 'That email already has an account.');
+  if (/invalid-email/.test(c)) return T('البريد غير صحيح.', 'That email isn’t valid.');
+  if (/weak-password/.test(c)) return T('كلمة المرور قصيرة (٦ أحرف على الأقل).', 'Password is too short (at least 6 characters).');
+  if (/invalid-credential|wrong-password|user-not-found/.test(c)) return T('البريد أو كلمة المرور غير صحيحة.', 'Email or password is incorrect.');
+  if (/permission-denied/.test(c)) return T('لا توجد صلاحية. تأكّد أن حسابك مضاف في admins وأن القواعد منشورة.', 'Permission denied. Check your account is in admins and the rules are published.');
+  if (/operation-not-allowed|configuration-not-found|api-key/.test(c)) return T('إعدادات Firebase غير مكتملة (راجع FIREBASE-SETUP.md).', 'Firebase setup is incomplete (see FIREBASE-SETUP.md).');
+  if (/network/.test(c)) return T('تعذّر الاتصال. تحقّق من الإنترنت.', 'Network problem. Check your connection.');
+  console.warn(e);
+  return T('حدث خطأ. حاول مرة أخرى.', 'Something went wrong. Try again.');
+}
+
+/* WhatsApp message to the member: login details right after creating, a renewal note near the end of the month, otherwise the link. */
+function waMember(m) {
+  const pw = fresh[m.uid], st = stateOf(m), first = (m.name || '').split(' ')[0];
+  let ar, en;
+  if (pw) {
+    ar = `أهلًا ${first}، مرحبًا بك في نمو 🌱\nرابط الدخول: ${loginUrl()}\nالبريد: ${m.email}\nكلمة المرور: ${pw}\nاشتراكك فعّال حتى ${fmtDate(m.paidUntil)}.\nأول دخول هو يومك الأول، وكل يوم يفتح درس جديد.`;
+    en = `Hi ${first}, welcome to NOMOO 🌱\nLogin: ${loginUrl()}\nEmail: ${m.email}\nPassword: ${pw}\nYour membership is active until ${fmtDate(m.paidUntil)}.\nYour first sign-in is Day 1 — a new lesson opens every day.`;
+  } else if (st === 'soon' || st === 'expired') {
+    ar = `أهلًا ${first} 🌱 اشتراكك في نمو ${st === 'expired' ? 'انتهى في' : 'ينتهي في'} ${fmtDate(m.paidUntil)}. جدّد بـ ${N.L(C.price) || ''} لتكمل مسارك، وكل إنجازاتك محفوظة.`;
+    en = `Hi ${first} 🌱 your NOMOO membership ${st === 'expired' ? 'ended on' : 'ends on'} ${fmtDate(m.paidUntil)}. Renew for ${N.L(C.price) || ''} to keep going — your progress is saved.`;
+  } else {
+    ar = `أهلًا ${first} 🌱 رابط الدخول إلى نمو: ${loginUrl()}`;
+    en = `Hi ${first} 🌱 your NOMOO login link: ${loginUrl()}`;
+  }
+  return 'https://wa.me/' + digits(m.phone) + '?text=' + encodeURIComponent(T(ar, en));
+}
+
+/* ================= LOGIN ================= */
+function renderLogin(msg) {
+  root.innerHTML = `
+  <div class="login"><form id="lf" novalidate>
+    <img src="assets/logo.png" alt="NOMOO">
+    <h1>${T('إدارة الأعضاء', 'Member admin')}</h1>
+    <p>${LIVE ? T('ادخلي بحساب الإدارة.', 'Sign in with your admin account.') : T('وضع تجريبي: أي بيانات تعمل، والبيانات تبقى في هذا المتصفح.', 'Demo mode: any details work; data stays in this browser.')}</p>
+    <div class="field"><label for="em">${T('البريد', 'Email')}</label><input class="input" id="em" type="email" dir="ltr" autocomplete="username"></div>
+    <div class="field"><label for="pw">${T('كلمة المرور', 'Password')}</label><input class="input" id="pw" type="password" autocomplete="current-password"></div>
+    <div class="err" id="err" role="alert">${esc(msg || '')}</div>
+    <button class="btn btn-primary" style="width:100%" type="submit">${T('دخول', 'Sign in')}</button>
+    <p style="text-align:center;margin:16px 0 0"><button type="button" class="ibtn" id="lg" style="margin:auto">${S('globe')}${N.lang === 'ar' ? 'English' : 'عربي'}</button></p>
+  </form></div>`;
+  document.getElementById('lg').onclick = () => { N.setLang(N.lang === 'ar' ? 'en' : 'ar'); renderLogin(); };
+  document.getElementById('lf').onsubmit = async e => {
+    e.preventDefault();
+    const em = document.getElementById('em').value, pw = document.getElementById('pw').value, err = document.getElementById('err');
+    if (LIVE && (!em.trim() || !pw)) { err.textContent = T('اكتبي البريد وكلمة المرور.', 'Enter your email and password.'); return; }
+    const b = e.submitter; b.disabled = true; err.textContent = '';
+    try { await start(await DB.signIn(em, pw)); }
+    catch (x) { err.textContent = friendly(x); b.disabled = false; }
+  };
+}
+
+async function start(user) {
+  if (!user) { renderLogin(); return; }
+  if (!(await DB.isAdmin(user))) { await DB.signOut(); renderLogin(T('هذا الحساب ليس حساب إدارة.', 'This account isn’t an admin.')); return; }
+  me = user;
+  await reload();
+}
+async function reload() {
+  try { members = await DB.list(); } catch (e) { N.toast(friendly(e)); members = []; }
+  render();
+}
+
+/* ================= DASHBOARD ================= */
+function render() {
+  const st = STATE(), counts = { active: 0, soon: 0, expired: 0, paused: 0 };
+  members.forEach(m => counts[stateOf(m)]++);
+  const paying = counts.active + counts.soon;
+  const needle = q.trim().toLowerCase();
+  const rows = members
+    .filter(m => filter === 'all' || stateOf(m) === filter)
+    .filter(m => !needle || [m.name, m.email, m.phone, m.profile && m.profile.name].some(v => String(v || '').toLowerCase().includes(needle)))
+    .sort((a, b) => a.paidUntil - b.paidUntil);
+
+  root.innerHTML = `
+  <div class="wrap">
+    <div class="top">
+      <img src="assets/logo.png" alt="NOMOO">
+      <h1>${T('إدارة الأعضاء', 'Members')}</h1>
+      <span class="who" dir="ltr">${esc(me.email || '')}</span>
+      <button class="ibtn" id="lg">${S('globe')}${N.lang === 'ar' ? 'EN' : 'عربي'}</button>
+      <button class="ibtn" id="out">${S('logout')}${T('خروج', 'Sign out')}</button>
+    </div>
+    ${LIVE ? '' : `<div class="demo">${T('وضع تجريبي — البيانات هنا أمثلة محفوظة في هذا المتصفح فقط. بعد إضافة إعدادات Firebase في assets/nomoo-data.js تعمل الصفحة على الأعضاء الحقيقيين.', 'Demo mode — these are sample members kept in this browser only. Once the Firebase keys are in assets/nomoo-data.js, this page works on real members.')}</div>`}
+    <div class="stats">
+      <div class="stat good"><b>${N.num(paying)}</b><span>${T('عضو فعّال', 'Active members')}</span></div>
+      <div class="stat warn"><b>${N.num(counts.soon)}</b><span>${T('ينتهي خلال ٧ أيام', 'Ending within 7 days')}</span></div>
+      <div class="stat bad"><b>${N.num(counts.expired + counts.paused)}</b><span>${T('منتهٍ أو متوقف', 'Expired or paused')}</span></div>
+      <div class="stat"><b>$${N.num(paying * (C.priceUSD || 0))}</b><span>${T('دخل شهري تقديري', 'Est. monthly income')}</span></div>
+    </div>
+    <div class="bar">
+      <input class="search" id="q" type="search" placeholder="${T('ابحثي بالاسم أو الرقم أو البريد', 'Search name, phone or email')}" value="${esc(q)}">
+      <div class="filters">${[['all', T('الكل', 'All')], ['active', st.active[0]], ['soon', st.soon[0]], ['expired', st.expired[0]], ['paused', st.paused[0]]].map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('')}</div>
+      <button class="btn btn-primary btn-sm" id="add">${S('user')}${T('إضافة عضو', 'Add member')}</button>
+    </div>
+    ${rows.length ? `<table>
+      <thead><tr><th>${T('العضو', 'Member')}</th><th>${T('المسار', 'Route')}</th><th>${T('التقدّم', 'Progress')}</th><th>${T('الحالة', 'Status')}</th><th>${T('مدفوع حتى', 'Paid until')}</th><th></th></tr></thead>
+      <tbody>${rows.map(rowHtml).join('')}</tbody>
+    </table>` : `<div class="empty">${members.length ? T('لا نتائج.', 'No matches.') : T('لا يوجد أعضاء بعد. ابدئي بـ «إضافة عضو».', 'No members yet. Start with “Add member”.')}</div>`}
+  </div>`;
+
+  document.getElementById('lg').onclick = () => { N.setLang(N.lang === 'ar' ? 'en' : 'ar'); render(); };
+  document.getElementById('out').onclick = async () => { await DB.signOut(); me = null; renderLogin(); };
+  const qi = document.getElementById('q');
+  qi.oninput = () => { q = qi.value; const pos = qi.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); };
+  root.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
+  document.getElementById('add').onclick = () => openAdd();
+  root.querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act, b.dataset.id, b));
+}
+
+function rowHtml(m) {
+  const s = stateOf(m), [label, cls] = STATE()[s], p = m.profile, day = dayOf(p);
+  const pct = p ? Math.round(100 * day / C.routeDays) : 0;
+  const realEmail = m.email && !/@nomoo\.app$/i.test(m.email);
+  return `<tr>
+    <td data-l="${T('العضو', 'Member')}"><b>${esc(m.name)}</b><span class="sub">${esc(m.phone ? '+' + digits(m.phone) : '')}${m.phone && m.email ? ' · ' : ''}${esc(m.email || '')}</span></td>
+    <td data-l="${T('المسار', 'Route')}">${esc(routeName((p && p.route) || m.route))}</td>
+    <td data-l="${T('التقدّم', 'Progress')}">${p ? `<div class="prog"><span>${T(`اليوم ${N.num(day)} من ${N.num(C.routeDays)} · أنجز ${N.num(p.done.length)}`, `Day ${day}/${C.routeDays} · ${p.done.length} done`)}</span><i><span style="width:${pct}%"></span></i></div>` : `<span class="t-small">${T('لم يدخل بعد', 'Hasn’t signed in yet')}</span>`}</td>
+    <td data-l="${T('الحالة', 'Status')}"><span class="chip ${cls}">${label}</span></td>
+    <td data-l="${T('مدفوع حتى', 'Paid until')}">${fmtDate(m.paidUntil)}</td>
+    <td><div class="acts">
+      ${m.phone ? `<a class="wa" href="${waMember(m)}" target="_blank" rel="noopener">${S('whatsapp')}${fresh[m.uid] ? T('أرسل بيانات الدخول', 'Send login') : T('واتساب', 'WhatsApp')}</a>` : ''}
+      <button data-act="renew" data-id="${m.uid}">${S('calendar')}${T('تجديد شهر', '+1 month')}</button>
+      <button data-act="${m.status === 'active' ? 'pause' : 'resume'}" data-id="${m.uid}">${S(m.status === 'active' ? 'lock' : 'check')}${m.status === 'active' ? T('إيقاف', 'Pause') : T('تفعيل', 'Resume')}</button>
+      <button data-act="edit" data-id="${m.uid}">${S('user')}${T('تعديل', 'Edit')}</button>
+      ${realEmail ? `<button data-act="reset" data-id="${m.uid}">${S('mail')}${T('كلمة مرور جديدة', 'Reset password')}</button>` : ''}
+    </div></td>
+  </tr>`;
+}
+
+async function act(kind, id, btn) {
+  const m = members.find(x => x.uid === id); if (!m) return;
+  btn.disabled = true;
+  try {
+    if (kind === 'renew') {
+      const paidUntil = addMonths(Math.max(Date.now(), m.paidUntil), 1);
+      await DB.update(id, { paidUntil, status: 'active' });
+      N.toast(T(`تم التجديد حتى ${fmtDate(paidUntil)}`, `Renewed until ${fmtDate(paidUntil)}`));
+    } else if (kind === 'pause') {
+      await DB.update(id, { status: 'paused' }); N.toast(T('تم إيقاف الحساب. التقدّم محفوظ.', 'Paused. Progress is kept.'));
+    } else if (kind === 'resume') {
+      await DB.update(id, { status: 'active' }); N.toast(T('تم تفعيل الحساب', 'Resumed'));
+    } else if (kind === 'reset') {
+      await DB.resetPassword(m.email); N.toast(T('أُرسل رابط تغيير كلمة المرور إلى بريده', 'Reset link sent to their email'));
+    } else if (kind === 'edit') { btn.disabled = false; openEdit(m); return; }
+    await reload();
+  } catch (e) { N.toast(friendly(e)); btn.disabled = false; }
+}
+
+/* ================= DIALOGS ================= */
+function dialog(html, bind) {
+  const bg = document.createElement('div'); bg.className = 'dlg-bg';
+  bg.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(bg);
+  const close = () => bg.remove();
+  bg.addEventListener('click', e => { if (e.target === bg) close(); });
+  document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  bind(bg, close);
+  const f = bg.querySelector('input'); if (f) f.focus();
+}
+const routeOptions = sel => N.NICHES.map(n => `<option value="${n.id}" ${n.id === sel ? 'selected' : ''}>${esc(N.L(n).t)}</option>`).join('');
+
+function openAdd() {
+  dialog(`
+    <h2>${T('إضافة عضو', 'Add member')}</h2>
+    <p>${T('بعد تأكيد الدفع على واتساب. يُنشأ الحساب فورًا، ثم ترسلين له بيانات الدخول.', 'After payment is confirmed on WhatsApp. The account is created now, then you send them their login.')}</p>
+    <form id="af" novalidate>
+      <div class="field"><label for="a-name">${T('الاسم', 'Name')}</label><input class="input" id="a-name" maxlength="60" required></div>
+      <div class="field"><label for="a-phone">${T('رقم واتساب', 'WhatsApp number')}</label><input class="input" id="a-phone" dir="ltr" inputmode="tel" placeholder="249912345678"><small>${T('بالصيغة الدولية بدون + (مثل 249912345678).', 'International format, no + (e.g. 249912345678).')}</small></div>
+      <div class="field"><label for="a-email">${T('البريد (اختياري)', 'Email (optional)')}</label><input class="input" id="a-email" type="email" dir="ltr"><small>${T('بدون بريد نستخدم رقم الهاتف: 2499…@nomoo.app (لا يمكن استعادة كلمة المرور بالبريد).', 'Without one we use the phone: 2499…@nomoo.app (no email password reset).')}</small></div>
+      <div class="row2">
+        <div class="field"><label for="a-route">${T('المسار', 'Route')}</label><select class="input" id="a-route">${routeOptions('owner')}</select></div>
+        <div class="field"><label for="a-months">${T('مدة الدفع', 'Paid for')}</label><select class="input" id="a-months">${[1, 2, 3, 6, 12].map(k => `<option value="${k}">${T(k === 1 ? 'شهر واحد' : k === 2 ? 'شهران' : `${N.num(k)} أشهر`, k === 1 ? '1 month' : `${k} months`)}</option>`).join('')}</select></div>
+      </div>
+      <div class="field"><label for="a-pw">${T('كلمة المرور', 'Password')}</label><input class="input" id="a-pw" dir="ltr" value="${newPassword()}"></div>
+      <div class="err" id="a-err" role="alert"></div>
+      <div class="dlg-acts"><button type="button" class="btn btn-ghost btn-sm" id="a-x">${T('إلغاء', 'Cancel')}</button><button class="btn btn-primary btn-sm" type="submit">${T('إنشاء الحساب', 'Create account')}</button></div>
+    </form>`, (bg, close) => {
+    bg.querySelector('#a-x').onclick = close;
+    bg.querySelector('#af').onsubmit = async e => {
+      e.preventDefault();
+      const v = id => bg.querySelector(id).value.trim(), err = bg.querySelector('#a-err');
+      const name = v('#a-name'), phone = digits(v('#a-phone')), pw = v('#a-pw'), route = v('#a-route'), months = +v('#a-months');
+      let email = v('#a-email').toLowerCase();
+      if (!name) { err.textContent = T('اكتبي الاسم.', 'Enter a name.'); return; }
+      if (!phone && !email) { err.textContent = T('أضيفي رقم واتساب أو بريدًا.', 'Add a WhatsApp number or an email.'); return; }
+      if (phone && phone.length < 8) { err.textContent = T('رقم الهاتف قصير. اكتبيه بالصيغة الدولية.', 'Phone number looks short — use international format.'); return; }
+      if (!email) email = phone + '@nomoo.app';
+      if (pw.length < 6) { err.textContent = T('كلمة المرور ٦ أحرف على الأقل.', 'Password needs at least 6 characters.'); return; }
+      const b = e.submitter; b.disabled = true; err.textContent = '';
+      try {
+        const id = await DB.add({ name, phone, email, route, password: pw, paidUntil: addMonths(Date.now(), months) });
+        fresh[id] = pw;
+        await reload();
+        close();
+        const m = members.find(x => x.uid === id);
+        if (m) showCreds(m);
+      } catch (x) { err.textContent = friendly(x); b.disabled = false; }
+    };
+  });
+}
+
+function showCreds(m) {
+  const txt = `${T('رابط الدخول', 'Login')}: ${loginUrl()}\n${T('البريد', 'Email')}: ${m.email}\n${T('كلمة المرور', 'Password')}: ${fresh[m.uid]}`;
+  dialog(`
+    <h2>${T('الحساب جاهز', 'Account ready')} ✓</h2>
+    <p>${T(`أرسلي هذه البيانات إلى ${esc(m.name)}. كلمة المرور تظهر هنا مرة واحدة فقط.`, `Send these to ${esc(m.name)}. The password is only shown here once.`)}</p>
+    <div class="creds">${esc(txt)}</div>
+    <div class="dlg-acts">
+      <button type="button" class="btn btn-ghost btn-sm" id="c-copy">${T('نسخ', 'Copy')}</button>
+      ${m.phone ? `<a class="btn btn-wa btn-sm" href="${waMember(m)}" target="_blank" rel="noopener">${S('whatsapp')}${T('إرسال على واتساب', 'Send on WhatsApp')}</a>` : ''}
+      <button type="button" class="btn btn-primary btn-sm" id="c-x">${T('تم', 'Done')}</button>
+    </div>`, (bg, close) => {
+    bg.querySelector('#c-x').onclick = close;
+    bg.querySelector('#c-copy').onclick = async () => { try { await navigator.clipboard.writeText(txt); N.toast(T('تم النسخ', 'Copied')); } catch (e) {} };
+  });
+}
+
+function openEdit(m) {
+  const d = new Date(m.paidUntil || Date.now()), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  dialog(`
+    <h2>${T('تعديل العضو', 'Edit member')}</h2>
+    <p dir="ltr" style="text-align:start">${esc(m.email)}</p>
+    <form id="ef" novalidate>
+      <div class="field"><label for="e-name">${T('الاسم', 'Name')}</label><input class="input" id="e-name" maxlength="60" value="${esc(m.name)}"></div>
+      <div class="field"><label for="e-phone">${T('رقم واتساب', 'WhatsApp number')}</label><input class="input" id="e-phone" dir="ltr" value="${esc(m.phone || '')}"></div>
+      <div class="row2">
+        <div class="field"><label for="e-route">${T('المسار', 'Route')}</label><select class="input" id="e-route">${routeOptions((m.profile && m.profile.route) || m.route)}</select></div>
+        <div class="field"><label for="e-paid">${T('مدفوع حتى', 'Paid until')}</label><input class="input" id="e-paid" type="date" value="${iso}"></div>
+      </div>
+      <small class="t-small" style="display:block;margin:-6px 0 14px">${T('تغيير المسار ينقل العضو إلى دورات المسار الجديد، ويبقى يومه كما هو.', 'Changing the route moves the member to the new route’s courses; their day count stays the same.')}</small>
+      <div class="err" id="e-err" role="alert"></div>
+      <div class="dlg-acts"><button type="button" class="btn btn-ghost btn-sm" id="e-x">${T('إلغاء', 'Cancel')}</button><button class="btn btn-primary btn-sm" type="submit">${T('حفظ', 'Save')}</button></div>
+    </form>`, (bg, close) => {
+    bg.querySelector('#e-x').onclick = close;
+    bg.querySelector('#ef').onsubmit = async e => {
+      e.preventDefault();
+      const v = id => bg.querySelector(id).value.trim(), err = bg.querySelector('#e-err');
+      const name = v('#e-name'), phone = digits(v('#e-phone')), route = v('#e-route'), paid = v('#e-paid');
+      if (!name) { err.textContent = T('اكتبي الاسم.', 'Enter a name.'); return; }
+      if (!paid) { err.textContent = T('اختاري تاريخ نهاية الاشتراك.', 'Pick the paid-until date.'); return; }
+      const [y, mo, da] = paid.split('-').map(Number), paidUntil = new Date(y, mo - 1, da, 23, 59).getTime();
+      const b = e.submitter; b.disabled = true;
+      try {
+        await DB.update(m.uid, { name, phone, route, paidUntil });
+        if (route !== ((m.profile && m.profile.route) || m.route)) await DB.setRoute(m.uid, route);
+        close(); N.toast(T('تم الحفظ', 'Saved')); await reload();
+      } catch (x) { err.textContent = friendly(x); b.disabled = false; }
+    };
+  });
+}
+
+/* ================= BOOT ================= */
+N.setLang(N.lang);
+DB.current().then(start).catch(e => { console.error(e); renderLogin(friendly(e)); });
+</script>
+</body>
+</html>

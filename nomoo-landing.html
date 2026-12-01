@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نمو · الذكاء الفائق</title>
+<meta name="description" content="نمو — الذكاء الفائق: ١٢ دورة في الذكاء الاصطناعي تُركَّب لك في مسار من ٤٥ يومًا، ٢٠ دقيقة في اليوم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nomoo.css">
+<style>
+/* ---------- Header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.scrolled{border-bottom-color:var(--outline-soft)}
+.hdr-in{height:72px;display:flex;align-items:center;gap:32px}
+.hdr-logo img{height:28px;width:auto}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:var(--pill);color:var(--ink);font-weight:500;font-size:15px;transition:background .2s}
+.nav a:hover{background:var(--surface-container)}
+.hdr-act{display:flex;align-items:center;gap:8px}
+.lang-btn{height:40px;min-width:48px;padding:0 12px;border-radius:var(--pill);font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1px var(--outline);display:inline-flex;align-items:center;gap:6px}
+.lang-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9}
+.lang-btn:hover{background:var(--surface)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;place-items:center}
+.menu-btn svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+@media(max-width:960px){.nav{display:none}.menu-btn{display:grid}.hdr-act .btn-login{display:none}.hdr-in{gap:12px}.hdr-act{margin-inline-start:auto}}
+.drawer{position:fixed;inset:72px 0 auto 0;z-index:49;background:var(--paper-2);border-bottom:1px solid var(--outline-soft);padding:8px var(--gutter) 24px;display:none;flex-direction:column;gap:4px;box-shadow:var(--e2)}
+.drawer.open{display:flex}
+.drawer a{padding:14px 8px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--outline-soft)}
+.drawer .btn{margin-top:16px}
+
+/* ---------- Sections ---------- */
+section{scroll-margin-top:72px}
+.sec{padding:128px 0}
+.sec-tight{padding:96px 0}
+@media(max-width:760px){.sec{padding:80px 0}.sec-tight{padding:64px 0}}
+.sec-head{max-width:720px;margin-bottom:64px}
+.sec-head .t-h1,.final .t-h1{text-wrap:balance}
+.hero h1{text-wrap:balance;font-size:clamp(40px,5vw,60px)}
+.sec-head.center{text-align:center;margin-inline:auto}
+.sec-head .t-h1{margin:16px 0}
+@media(max-width:760px){.sec-head{margin-bottom:40px}}
+
+/* ---------- Hero ---------- */
+.hero{padding:88px 0 112px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.hero h1{margin:20px 0 24px}
+.hero h1 em{font-style:normal;color:var(--primary);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height:.18em;background:var(--yellow);opacity:.55;border-radius:4px;z-index:-1}
+.hero .t-body-lg{max-width:520px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:40px;margin-top:64px;padding-top:32px;border-top:1px solid var(--outline-soft)}
+.hero-stats b{display:block;font-family:var(--display);font-weight:700;font-size:32px;line-height:40px;color:var(--ink)}
+.hero-stats span{font-size:14px;color:var(--ink-2)}
+.hero-art{position:relative;aspect-ratio:1/1}
+.hero-art::before{content:"";position:absolute;inset:6% 4% 4% 6%;border-radius:50%;background:var(--mist);opacity:.45}
+.hero-art img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center;mix-blend-mode:multiply;transform:scale(1.25)}
+.hero-pill{position:absolute;background:var(--surface);border-radius:var(--r-16);box-shadow:var(--e2);padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.hero-pill .ico{width:36px;height:36px;border-radius:10px}.hero-pill .ico svg{width:20px;height:20px}
+.hero-pill small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;line-height:16px}
+.hp-1{top:10%;inset-inline-end:-4%}
+.hp-2{bottom:8%;inset-inline-start:-2%}
+@media(max-width:960px){.hp-1{inset-inline-end:0}.hp-2{inset-inline-start:0}.hero h1 em{white-space:normal}.hero-art img{transform:scale(1.1)}.hero-art{overflow:visible}}
+@media(max-width:480px){.hero-pill{padding:8px 12px;font-size:13px}.hero-pill small{display:none}.hero h1{font-size:36px}}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero-art{max-width:440px;margin-inline:auto;width:100%;order:-1}.hero{padding:40px 0 80px}.hero-stats{grid-template-columns:repeat(2,1fr);gap:24px}}
+
+/* ---------- Niches ---------- */
+.niche-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:1080px){.niche-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.niche-grid{grid-template-columns:1fr;gap:16px}}
+.niche{position:relative;text-align:start;padding:32px 24px 24px;display:flex;flex-direction:column;gap:16px;min-height:300px;overflow:hidden;cursor:pointer}
+.niche::after{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:var(--elc);transform:scaleX(0);transform-origin:center;transition:transform .3s var(--ease)}
+.niche:hover::after,.niche:focus-visible::after{transform:scaleX(1)}
+.niche h3{font-size:20px;line-height:28px;font-weight:600;min-height:56px;display:flex;align-items:flex-end;margin-top:8px}
+@media(max-width:560px){.niche h3{min-height:0}}
+.niche p{font-size:14px;line-height:22px;color:var(--ink-2)}
+.niche-courses{display:flex;gap:6px;margin-top:auto;padding-top:16px;border-top:1px solid var(--outline-soft)}
+.niche-courses span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
+.niche-courses svg{width:16px;height:16px;stroke:var(--charcoal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.niche-go{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;color:var(--primary)}
+.niche-go svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;transition:transform .2s var(--ease)}
+.niche:hover .niche-go svg{transform:translateX(-4px)}
+[dir="ltr"] .niche:hover .niche-go svg{transform:translateX(4px)}
+.niche-note{margin-top:40px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;color:var(--ink-2)}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;top:28px;inset-inline:12.5%;height:2px;background:repeating-linear-gradient(90deg,var(--outline) 0 8px,transparent 8px 14px)}
+.step{position:relative;text-align:center;padding:0 8px}
+.step .ico{margin:0 auto 24px;box-shadow:0 0 0 8px var(--paper-2)}
+.step h3{font-size:18px;line-height:26px;font-weight:600;margin-bottom:8px}
+.step p{font-size:14px;line-height:22px;color:var(--ink-2);max-width:240px;margin-inline:auto}
+.step-n{position:absolute;top:-6px;inset-inline-start:calc(50% + 18px);width:22px;height:22px;border-radius:50%;background:var(--charcoal);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;font-family:var(--display)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:48px}.steps::before{display:none}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.access{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.access div{display:flex;gap:12px;align-items:flex-start;padding:20px;border-radius:var(--r-16);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline-soft)}
+.access b{display:block;font-size:15px}
+.access span{font-size:13px;line-height:20px;color:var(--ink-2)}
+@media(max-width:760px){.access{grid-template-columns:1fr}}
+
+/* ---------- Courses ---------- */
+.course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:1080px){.course-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.course-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media(max-width:480px){.course-grid{grid-template-columns:1fr}}
+.cc{overflow:hidden;display:flex;flex-direction:column}
+.cc-img{aspect-ratio:16/9;background:var(--surface-dim);overflow:hidden;position:relative}
+.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cc:hover .cc-img img{transform:scale(1.05)}
+.cc-num{position:absolute;top:12px;inset-inline-start:12px;height:26px;min-width:26px;padding:0 8px;border-radius:8px;background:rgba(255,255,255,.92);font-family:var(--display);font-weight:700;font-size:13px;display:grid;place-items:center}
+.cc-body{padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cc-body h3{font-size:18px;line-height:26px;font-weight:600;display:flex;align-items:center;gap:10px}
+.cc-body p{font-size:14px;line-height:22px;color:var(--ink-2)}
+.cc-meta{margin-top:auto;padding-top:12px;display:flex;gap:16px;font-size:13px;color:var(--ink-3)}
+.cc-meta span{display:inline-flex;align-items:center;gap:4px}
+.cc-meta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+
+/* ---------- Inclusive band ---------- */
+.band{border-radius:var(--r-32);background:var(--surface);box-shadow:var(--e1);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.band-img{background:#F6F4EF;min-height:360px}
+.band-img img{width:100%;height:100%;object-fit:cover}
+.band-txt{padding:64px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.band-list{display:grid;gap:16px;margin-top:16px}
+.band-list div{display:flex;gap:12px;align-items:flex-start}
+.band-list b{display:block;font-size:15px}
+.band-list span{font-size:14px;color:var(--ink-2)}
+@media(max-width:860px){.band{grid-template-columns:1fr}.band-txt{padding:32px 24px}.band-img{min-height:220px}}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-art{border-radius:var(--r-32);overflow:hidden;background:#F4F2EE;aspect-ratio:4/3.4}
+.about-art img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.mv div{padding:20px;border-radius:var(--r-16);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline-soft)}
+.mv b{font-family:var(--display);font-size:16px;display:block;margin-bottom:4px}
+.mv span{font-size:14px;line-height:22px;color:var(--ink-2)}
+.values{display:flex;gap:12px;flex-wrap:wrap}
+.elements{margin-top:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.elem{padding:28px 24px;border-radius:var(--r-24);background:var(--surface);box-shadow:var(--e1);display:flex;flex-direction:column;gap:12px}
+.elem-bar{width:32px;height:4px;border-radius:4px}
+.elem h4{font-size:18px;font-weight:600}
+.elem p{font-size:14px;line-height:22px;color:var(--ink-2)}
+@media(max-width:960px){.about-grid{grid-template-columns:1fr;gap:40px}.elements{grid-template-columns:1fr 1fr;margin-top:64px}}
+@media(max-width:480px){.mv,.elements{grid-template-columns:1fr}}
+
+/* ---------- Setana ---------- */
+.mag{background:var(--night);color:#E3E3E3;border-radius:var(--r-32);padding:40px 48px;display:flex;align-items:center;gap:32px;position:relative;overflow:hidden;margin-bottom:96px}
+.mag::before{content:"";position:absolute;inset-block:-40%;inset-inline-end:-6%;width:340px;border-radius:50%;background:radial-gradient(circle,rgba(238,205,50,.22),transparent 65%)}
+.mag-cover{width:96px;height:128px;flex:none;border-radius:10px;background:var(--yellow);position:relative;box-shadow:0 12px 32px rgba(0,0,0,.4);transform:rotate(-4deg);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px}
+[dir="ltr"] .mag-cover{transform:rotate(4deg)}
+.mag-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.mag-cover b{position:relative;font-family:var(--display);font-size:13px;color:var(--charcoal);background:rgba(255,255,255,.85);border-radius:4px;padding:2px 6px;align-self:flex-start}
+.mag-txt{flex:1;position:relative}
+.mag-txt .eyebrow{color:var(--yellow)}
+.mag-txt h3{color:#fff;font-size:26px;line-height:34px;margin:8px 0 4px}
+.mag-txt p{color:#C4C7C5;font-size:15px}
+.mag .btn{position:relative;background:var(--yellow);color:var(--charcoal)}
+.mag .btn:hover{background:#F4DA5C}
+@media(max-width:760px){.mag{flex-direction:column;align-items:flex-start;padding:32px 24px;margin-bottom:64px}.mag .btn{width:100%}}
+.setana-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:center}
+.setana-photo{position:relative;border-radius:var(--r-32);overflow:hidden;background:var(--yellow);aspect-ratio:4/5;max-width:440px}
+.setana-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.setana-tag{position:absolute;bottom:20px;inset-inline-start:20px;inset-inline-end:20px;background:rgba(255,255,255,.95);border-radius:var(--r-16);padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--e2)}
+.setana-tag img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.setana-tag b{display:block;font-size:15px}
+.setana-tag span{font-size:13px;color:var(--ink-2)}
+.quote{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.35;margin:16px 0 24px}
+.quote::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--red);margin-bottom:24px}
+.s-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0;padding:24px 0;border-block:1px solid var(--outline-soft)}
+.s-stats b{display:block;font-family:var(--display);font-weight:700;font-size:28px;line-height:36px}
+.s-stats span{font-size:13px;line-height:18px;color:var(--ink-2)}
+.certs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+@media(max-width:960px){.setana-grid{grid-template-columns:1fr;gap:40px}.setana-photo{margin-inline:auto;width:100%}}
+@media(max-width:560px){.s-stats{grid-template-columns:1fr 1fr}}
+
+/* ---------- Final CTA / footer ---------- */
+.final{text-align:center;padding:112px 24px;border-radius:var(--r-32);background:var(--surface);box-shadow:var(--e1);position:relative;overflow:hidden}
+.final::before,.final::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;opacity:.5}
+.final::before{background:var(--mist);top:-120px;inset-inline-start:-80px}
+.final::after{background:var(--earth-t);bottom:-140px;inset-inline-end:-60px}
+.final>*{position:relative}
+.final .t-h1{margin:16px auto;max-width:640px}
+.final .hero-cta{justify-content:center}
+.ftr{padding:64px 0 40px;margin-top:96px;border-top:1px solid var(--outline-soft)}
+.ftr-in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.ftr img{height:26px;width:auto;margin-bottom:12px}
+.ftr nav{display:flex;gap:24px;flex-wrap:wrap}
+.ftr nav a{color:var(--ink-2);font-size:14px}
+.ftr small{display:block;margin-top:40px;color:var(--ink-3);font-size:13px}
+
+/* ==========================================================
+   ROUTE VIEW
+   ========================================================== */
+.view{display:none}.view.on{display:block}
+.r-top{padding:48px 0 0}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink-2);height:40px;padding:0 14px 0 10px;border-radius:var(--pill);box-shadow:inset 0 0 0 1px var(--outline)}
+.back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;transform:scaleX(-1)}
+[dir="ltr"] .back svg{transform:scaleX(-1) rotate(180deg)}
+.back:hover{background:var(--surface)}
+.r-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start;padding:40px 0 120px}
+@media(max-width:1020px){.r-grid{grid-template-columns:1fr}}
+.r-hero{display:flex;gap:24px;align-items:flex-start;margin-bottom:40px}
+.r-hero .ico{width:72px;height:72px;border-radius:20px}.r-hero .ico svg{width:36px;height:36px}
+.r-hero h1{margin:8px 0 8px}
+.r-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.r-facts .chip{height:32px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline-soft)}
+.r-facts svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.r-block{background:var(--surface);border-radius:var(--r-24);box-shadow:var(--e1);padding:32px;margin-bottom:24px}
+.r-block h2{font-size:22px;line-height:28px;font-weight:600;margin-bottom:6px}
+.r-block>p{font-size:14px;color:var(--ink-2);margin-bottom:28px}
+/* phases */
+.phases{display:grid;gap:0;position:relative}
+.phase{display:grid;grid-template-columns:56px 96px 1fr auto;gap:20px;align-items:center;padding:16px 0;position:relative}
+.phase+.phase{border-top:1px dashed var(--outline-soft)}
+.ph-dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:18px;position:relative;z-index:1}
+.ph-img{width:96px;height:64px;border-radius:12px;overflow:hidden;background:var(--surface-dim)}
+.ph-img img{width:100%;height:100%;object-fit:cover}
+.ph-txt b{display:block;font-size:16px;line-height:24px}
+.ph-txt span{font-size:13px;color:var(--ink-2)}
+.ph-days{font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;background:var(--surface-dim);padding:6px 12px;border-radius:8px}
+.ph-end{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.custom-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:var(--r-12);background:var(--earth-t);font-size:14px;font-weight:500;margin:-12px 0 20px}
+.custom-note svg{width:18px;height:18px;stroke:var(--charcoal);fill:none;stroke-width:1.9}
+.custom-note .link{margin-inline-start:auto;font-size:14px}
+.phase.grad .ph-dot{background:var(--charcoal)}
+.phase.grad .ph-dot svg{width:26px;height:26px}
+@media(max-width:600px){.phase{grid-template-columns:44px 1fr;gap:12px}.ph-dot{width:44px;height:44px;font-size:16px}.ph-img{display:none}.ph-end{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between}}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.cal i{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;font-family:var(--display);position:relative;transition:transform .2s var(--ease)}
+.cal i:hover{transform:scale(1.08)}
+.cal i.rv{background:var(--surface)!important;box-shadow:inset 0 0 0 2px var(--outline);color:var(--ink-2)}
+.cal i.gr{background:var(--charcoal)!important}
+.cal i.gr svg{width:18px;height:18px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:13px;color:var(--ink-2)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.cal-legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+@media(max-width:480px){.cal{gap:4px}.cal i{border-radius:6px;font-size:10px}}
+.outcomes{display:grid;gap:12px}
+.outcomes div{display:flex;gap:12px;align-items:center;font-weight:500}
+.outcomes svg{width:22px;height:22px;flex:none;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:var(--primary);border-radius:50%;padding:4px}
+/* pay card */
+.pay{position:sticky;top:96px;background:var(--surface);border-radius:var(--r-24);box-shadow:var(--e2);overflow:hidden}
+.pay-head{padding:28px 28px 20px;background:linear-gradient(180deg,var(--earth-t),var(--surface))}
+.pay-head small{font-size:13px;color:var(--ink-2);font-weight:600}
+.pay-price{font-family:var(--display);font-weight:700;font-size:32px;line-height:40px;margin-top:4px}
+.pay-price.ask{font-size:22px;line-height:30px}
+.pay-body{padding:8px 28px 28px}
+.pay-list{display:grid;gap:12px;margin:8px 0 24px}
+.pay-list div{display:flex;gap:10px;font-size:14px;line-height:22px}
+.pay-list svg{width:20px;height:20px;flex:none;stroke:var(--primary);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.pay .btn{width:100%}
+.pay-flow{margin-top:20px;padding-top:20px;border-top:1px solid var(--outline-soft);display:grid;gap:10px}
+.pay-flow div{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.pay-flow b{width:22px;height:22px;border-radius:50%;background:var(--surface-container);color:var(--ink);display:grid;place-items:center;font-size:12px;flex:none;font-family:var(--display)}
+.others{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.other{padding:20px;display:flex;gap:12px;align-items:center;text-align:start;cursor:pointer}
+.other b{font-size:14px;line-height:20px}
+@media(max-width:860px){.others{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.others{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="container hdr-in">
+    <a class="hdr-logo" href="#top" data-home aria-label="NOMOO"><img src="assets/logo.png" alt="NOMOO"></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="hdr-act">
+      <button class="lang-btn" id="langBtn" type="button"></button>
+      <a class="btn btn-dark btn-sm btn-login" id="loginBtn" href="nomoo-platform.html"></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer"></div>
+
+<main id="top">
+  <div class="view on" id="vHome"></div>
+  <div class="view" id="vRoute"></div>
+</main>
+
+<script src="assets/nomoo-data.js"></script>
+<script>
+(function(){
+const N = NOMOO, C = N.CONFIG;
+const T = (ar, en) => N.lang === 'ar' ? ar : en;
+const I = (n, x) => N.icon(n, x);
+const fwd = () => N.lang === 'ar' ? 'arrow' : 'arrowFwd';
+const elColor = { water: 'var(--water)', earth: 'var(--earth)', fire: 'var(--fire)', air: 'var(--air)' };
+const elTint = { water: 'var(--water-t)', earth: 'var(--earth-t)', fire: 'var(--fire-t)', air: 'var(--air-t)' };
+
+N.setLang(N.lang);
+N.welcome(2000);
+
+/* ---------------- Header ---------------- */
+function navLinks(){
+  return [['#office', T('الذكاء الفائق', 'Super Intelligence')], ['#how', T('كيف يعمل', 'How it works')], ['#courses', T('الدورات', 'Courses')], ['#about', T('عن نمو', 'About NOMOO')], ['#setana', T('ستنا', 'SETANA')]];
+}
+function renderHeader(){
+  document.getElementById('nav').innerHTML = navLinks().map(([h, t]) => `<a href="${h}" data-scroll>${t}</a>`).join('');
+  document.getElementById('drawer').innerHTML = navLinks().map(([h, t]) => `<a href="${h}" data-scroll>${t}</a>`).join('') +
+    `<a class="btn btn-dark" href="${C.platformUrl}">${T('دخول الأعضاء', 'Member login')}</a>`;
+  document.getElementById('langBtn').innerHTML = I('globe') + (N.lang === 'ar' ? 'EN' : 'عربي');
+  document.getElementById('loginBtn').textContent = T('دخول الأعضاء', 'Member login');
+  document.getElementById('menuBtn').innerHTML = I('menu');
+  document.title = T('نمو · الذكاء الفائق', 'NOMOO · Super Intelligence');
+}
+
+/* ---------------- Home view ---------------- */
+function renderHome(){
+  const nicheCards = N.NICHES.map(n => `
+    <button class="card card-hover niche reveal" style="--elc:${elColor[n.el]}" data-route="${n.id}" type="button">
+      <span class="ico ico-${n.el}">${I(n.id)}</span>
+      <h3>${N.L(n).t}</h3>
+      <p>${N.L(n).s}</p>
+      <div class="niche-courses" aria-label="${T('دورات المسار', 'Route courses')}">
+        ${N.routeCourses(n.id).map(cid => { const c = N.course(cid); return `<span style="background:${elTint[c.el]}" title="${N.L(c).t}">${I(cid)}</span>`; }).join('')}
+      </div>
+      <div class="niche-go">${T('مسارك في ٤٥ يومًا', 'Your 45-day route')} ${I(fwd())}</div>
+    </button>`).join('');
+
+  const courseCards = N.COURSES.map((c, i) => `
+    <article class="card card-hover cc reveal">
+      <div class="cc-img"><img src="assets/${c.img}" alt="" loading="lazy"><span class="cc-num">${N.num(i + 1)}</span></div>
+      <div class="cc-body">
+        <h3><span class="ico ico-sm ico-${c.el}">${I(c.id)}</span>${N.L(c).t}</h3>
+        <p>${N.L(c).d}</p>
+        <div class="cc-meta"><span>${I('book')}${T('٨ دروس', '8 lessons')}</span><span>${I('clock')}${T('٢٠ دقيقة للدرس', '20 min each')}</span></div>
+      </div>
+    </article>`).join('');
+
+  document.getElementById('vHome').innerHTML = `
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">${T('الذكاء الفائق · Super Intelligence', 'Super Intelligence · الذكاء الفائق')}</span>
+        <h1 class="t-display">${T('تعلّم الذكاء الاصطناعي <em>بلغتك</em>،<br>عشرين دقيقة في اليوم.', 'Learn AI <em>in your language</em>,<br>twenty minutes a day.')}</h1>
+        <p class="t-body-lg">${T('اثنتا عشرة دورة نركّبها لك في مسار واحد يناسب حياتك وعملك. خمسة وأربعون يومًا، وتخرج بنتيجة تستخدمها من اليوم التالي.', 'Twelve courses, assembled into one route that fits your life and work. Forty-five days — and you leave with results you use the very next day.')}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#office" data-scroll>${T('اختر مسارك', 'Choose your route')} ${I(fwd())}</a>
+          <a class="btn btn-ghost btn-lg" href="#courses" data-scroll>${T('شاهد الدورات', 'See the courses')}</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>${N.num(12)}</b><span>${T('دورة', 'courses')}</span></div>
+          <div><b>${N.num(8)}</b><span>${T('مسارات حسب حياتك', 'life-based routes')}</span></div>
+          <div><b>${N.num(45)}</b><span>${T('يومًا للمسار', 'days per route')}</span></div>
+          <div><b>${N.num(20)}</b><span>${T('دقيقة للدرس', 'minutes a lesson')}</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <img src="assets/elements-emblem.jpg" alt="${T('عناصر نمو الأربعة: الماء والأرض والنار والهواء', 'NOMOO four elements: water, earth, fire and air')}">
+        <div class="hero-pill hp-1"><span class="ico ico-water">${I('calendar')}</span><div>${T('اليوم ١٢ من ٤٥', 'Day 12 of 45')}<small>${T('الدرس التالي جاهز', 'Next lesson ready')}</small></div></div>
+        <div class="hero-pill hp-2"><span class="ico ico-earth">${I('users')}</span><div>${T('مجموعتك معك', 'Your cohort is with you')}<small>${T('محادثة جماعية يومية', 'Daily group chat')}</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICE / NICHES -->
+  <section class="sec" id="office" style="padding-top:64px">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">${T('المكتب', 'The Office')}</span>
+        <h2 class="t-h1">${T('من أنت؟ اختر مكانك، ونرسم لك الطريق.', 'Who are you? Pick your place — we’ll draw the path.')}</h2>
+        <p class="t-body-lg">${T('كل مسار يجمع خمس دورات من الاثنتي عشرة، مرتّبة لتناسب يومك أنت.', 'Each route combines five of the twelve courses, ordered to fit your day.')}</p>
+      </div>
+      <div class="niche-grid">${nicheCards}</div>
+      <p class="niche-note reveal">${T('لم تجد نفسك هنا؟', 'Don’t see yourself here?')} <a class="link" href="${N.waLink(T('مرحبًا نمو، أريد مسارًا مخصّصًا في الذكاء الفائق.', 'Hi NOMOO, I would like a custom Super Intelligence route.'))}" target="_blank" rel="noopener">${T('كلّمنا لمسار مخصّص', 'Ask us for a custom route')} ${I(fwd(), 'style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"')}</a></p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec" id="how" style="background:var(--surface-dim)">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">${T('كيف يعمل', 'How it works')}</span>
+        <h2 class="t-h1">${T('أربع خطوات، ثم تبدأ يومك الأول.', 'Four steps — then day one begins.')}</h2>
+      </div>
+      <div class="steps">
+        ${[['target', 'water', T('اختر فئتك', 'Pick your niche'), T('صاحب مشروع، أم، موظف، طالب… اختر ما يشبهك.', 'Owner, mother, employee, student… pick what fits you.')],
+           ['route', 'earth', T('راجع مسارك', 'Review your route'), T('خمس دورات في ٤٥ يومًا، درس من ٢٠ دقيقة كل يوم.', 'Five courses in 45 days, one 20-minute lesson a day.')],
+           ['whatsapp', 'fire', T('ادفع عبر واتساب', 'Pay on WhatsApp'), T('زر واحد يفتح محادثة معنا، نؤكد الدفع بطريقة تناسبك.', 'One button opens a chat; we confirm payment your way.')],
+           ['lock', 'air', T('استلم رابط الدخول', 'Get your login link'), T('نرسل لك رابط الدخول إلى نمو ورابط مجموعتك، لك وحدك.', 'We send your personal NOMOO login and your cohort link.')]]
+          .map((s, i) => `<div class="step reveal"><span class="ico ico-${s[1]}">${I(s[0])}</span><span class="step-n">${N.num(i + 1)}</span><h3>${s[2]}</h3><p>${s[3]}</p></div>`).join('')}
+      </div>
+      <div class="access">
+        <div class="reveal"><span class="ico ico-sm ico-water">${I('play')}</span><div><b>${T('شاهد الدروس', 'Watch lessons')}</b><span>${T('كل الدروس في مسارك، تفتح يومًا بيوم.', 'Every lesson in your route, unlocking day by day.')}</span></div></div>
+        <div class="reveal"><span class="ico ico-sm ico-earth">${I('chat')}</span><div><b>${T('علّق واسأل', 'Comment & ask')}</b><span>${T('تحت كل درس، ويردّ عليك المدرّب والمجموعة.', 'Under every lesson — the trainer and cohort reply.')}</span></div></div>
+        <div class="reveal"><span class="ico ico-sm ico-fire">${I('users')}</span><div><b>${T('تحدّث مع مجموعتك', 'Chat with your cohort')}</b><span>${T('محادثة جماعية مباشرة داخل نمو.', 'Live group chat inside NOMOO.')}</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="sec" id="courses">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">${T('الدورات الاثنتا عشرة', 'The twelve courses')}</span>
+        <h2 class="t-h1">${T('مكتبة واحدة، تُركَّب على مقاسك.', 'One library, assembled to fit you.')}</h2>
+        <p class="t-body-lg">${T('كل دورة ثمانية دروس قصيرة، كل درس عشرون دقيقة، وفي آخره تمرين تطبّقه على حياتك.', 'Each course is eight short lessons of twenty minutes, each ending with an exercise for your own life.')}</p>
+      </div>
+      <div class="course-grid">${courseCards}</div>
+    </div>
+  </section>
+
+  <!-- INCLUSIVE -->
+  <section class="sec-tight">
+    <div class="container">
+      <div class="band reveal">
+        <div class="band-img"><img src="assets/water-learning.jpg" alt="" loading="lazy"></div>
+        <div class="band-txt">
+          <span class="eyebrow">${T('نمو منصة سودانية للجميع', 'NOMOO: Sudanese, for everyone')}</span>
+          <h2 class="t-h2">${T('صُمّم ليشمل الجميع، دون أن يصعب على أحد.', 'Built to include everyone — without being hard for anyone.')}</h2>
+          <div class="band-list">
+            <div><span class="ico ico-sm ico-water">${I('chat')}</span><div><b>${T('عربية بسيطة وأمثلة من حياتنا', 'Plain Arabic, examples from our lives')}</b><span>${T('من سوق أم درمان إلى مكتبك في الخليج.', 'From Omdurman market to your office abroad.')}</span></div></div>
+            <div><span class="ico ico-sm ico-earth">${I('clock')}</span><div><b>${T('عشرون دقيقة فقط', 'Only twenty minutes')}</b><span>${T('تناسب الأم والموظف والطالب.', 'Fits a mother, an employee and a student alike.')}</span></div></div>
+            <div><span class="ico ico-sm ico-fire">${I('globe')}</span><div><b>${T('يعمل على الإنترنت الضعيف', 'Works on weak internet')}</b><span>${T('صور أخف، ونص لكل درس.', 'Lighter media and a text version of every lesson.')}</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-art reveal"><img src="assets/veranda-about.jpg" alt="${T('بوابة سودانية تطل على النهر', 'A Sudanese archway opening onto the river')}" loading="lazy"></div>
+        <div class="reveal">
+          <span class="eyebrow">${T('عن نمو', 'About NOMOO')}</span>
+          <h2 class="t-h1" style="margin:16px 0">${T('منصة سودانية، للجميع.', 'A Sudanese platform, for everyone.')}</h2>
+          <p class="t-body-lg">${T('نمو سودانية لأن مؤسِّستها سودانية، وتحمل روح البيت السوداني: الضيافة والنفير والجبنة التي تجمع الناس. لكنها موجّهة للكل، أينما كنت ومن أي بلد جئت. نتعلّم ونعمل ونتواصل بالعربية والإنجليزية، ونطبّق ما نتعلمه مباشرة في حياتنا وأعمالنا.', 'NOMOO is Sudanese because its founder is Sudanese, and it carries the spirit of a Sudanese home: hospitality, collective help, and the jebena that gathers people. But it is made for everyone, wherever you are and wherever you come from. We learn, work and connect in Arabic and English, and apply what we learn straight away.')}</p>
+          <div class="mv">
+            <div><b>${T('رسالتنا', 'Mission')}</b><span>${T('أن يجد كل متعلّم مكانًا يتعلّم فيه، ويستمتع، ويخرج بفائدة يستخدمها.', 'That every learner finds a place to learn, enjoy, and leave with something useful.')}</span></div>
+            <div><b>${T('رؤيتنا', 'Vision')}</b><span>${T('أن تكون نمو أول يوم لكل متعلّم في عالم جديد من المعرفة والعمل.', 'To be day one for every learner in a new world of knowledge and work.')}</span></div>
+          </div>
+          <div class="values">
+            <span class="chip chip-earth">${T('ممتع', 'Joyful')}</span>
+            <span class="chip chip-water">${T('مفيد', 'Useful')}</span>
+            <span class="chip chip-air">${T('موثوق', 'Trusted')}</span>
+          </div>
+        </div>
+      </div>
+      <div class="elements">
+        ${[['water', T('الماء · التعلّم', 'Water · Learning'), T('المعرفة تجري كالنهر، والمقرن حيث يلتقي ما تعرفه بما تتعلمه.', 'Knowledge flows like the Nile; the confluence is where what you know meets what you learn.')],
+           ['earth', T('الأرض · النمو', 'Earth · Growth'), T('جذور ثابتة وأدوات في يدك، كالجبنة في كل بيت.', 'Steady roots and tools in hand, like the jebena in every home.')],
+           ['fire', T('النار · العمل', 'Fire · Action'), T('كل درس ينتهي بتطبيق؛ نتعلّم لنُنجز.', 'Every lesson ends in practice; we learn to get things done.')],
+           ['air', T('الهواء · الحوار', 'Air · Dialogue'), T('مجتمع ومجالس وحديث، لأن لا أحد ينمو وحده.', 'Community, gatherings and conversation — no one grows alone.')]]
+          .map(e => `<div class="elem reveal"><span class="elem-bar" style="background:${elColor[e[0]]}"></span><h4>${e[1]}</h4><p>${e[2]}</p></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- SETANA -->
+  <section class="sec" id="setana" style="background:var(--surface-dim)">
+    <div class="container">
+      <div class="mag reveal">
+        <div class="mag-cover"><img src="assets/setana.jpg" alt=""><b>${T('ستنا', 'SETANA')}</b></div>
+        <div class="mag-txt">
+          <span class="eyebrow">${T('مجلة ستنا الشهرية', 'SETANA Monthly Magazine')}</span>
+          <h3>${T('أفكار الشهر في التعلّم والذكاء الاصطناعي والعمل', 'This month in learning, AI and work')}</h3>
+          <p>${N.L(C.magazineIssue)} · PDF</p>
+        </div>
+        <a class="btn btn-lg" href="${C.magazineUrl}" download>${I('download')} ${T('حمّل العدد', 'Download issue')}</a>
+      </div>
+      <div class="setana-grid">
+        <div class="setana-photo reveal">
+          <img src="assets/setana.jpg" alt="${T('ستنا أحمد الشيخ', 'Setana Ahmed Elshaikh')}" loading="lazy">
+          <div class="setana-tag"><img src="assets/jebena-emblem.png" alt=""><div><b>${T('ستنا أحمد الشيخ', 'Setana Ahmed Elshaikh')}</b><span>${T('المؤسِّسة والرئيسة التنفيذية', 'Founder & CEO')}</span></div></div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">${T('ستنا', 'SETANA')}</span>
+          <p class="quote">${T('من فكرة واحدة إلى احتمالات.', 'From one idea to possibilities.')}</p>
+          <p class="t-body-lg">${T('أنا ستنا أحمد الشيخ، مؤسِّسة نمو. أبني منذ أكثر من ١٢ عامًا برامج تعلّم تغيّر طريقة عمل الناس، واليوم أضع هذه الخبرة في منصة سودانية الروح، مفتوحة للجميع.', 'I’m Setana Ahmed Elshaikh, Sudanese founder of NOMOO. For more than 12 years I’ve built learning programmes that change how people work — and today I bring that into one platform with a Sudanese soul, open to everyone.')}</p>
+          <div class="s-stats">
+            <div><b>+${N.num(12)}</b><span>${T('عامًا في التعلّم والتطوير', 'years in L&D')}</span></div>
+            <div><b>${N.num(8)}</b><span>${T('شهادات في الذكاء الاصطناعي', 'AI certifications')}</span></div>
+            <div><b>${N.num(2)}</b><span>${T('ملكية فكرية مسجّلة', 'registered IPs')}</span></div>
+            <div><b>${N.num(3)}</b><span>${T('دول: الإمارات والسعودية والسودان', 'countries: UAE, KSA, Sudan')}</span></div>
+          </div>
+          <div class="certs">
+            ${['Anthropic · ' + T('٥ شهادات', '5 certs'), 'OpenAI · ' + T('٣ شهادات', '3 certs'), 'PMI', 'SHRM', 'CIPD L5', 'IVLP', T('مؤسسة دبي للمستقبل', 'Dubai Future Foundation')].map(c => `<span class="chip">${c}</span>`).join('')}
+          </div>
+          <div class="hero-cta" style="margin-top:0">
+            <a class="btn btn-primary" href="${N.waLink(T('مرحبًا ستنا، أرغب في حجز محاضرة أو استشارة.', 'Hi Setana, I would like to book a talk or consultation.'))}" target="_blank" rel="noopener">${T('احجز محاضرة أو استشارة', 'Book a talk or consultation')}</a>
+            <a class="btn btn-ghost" href="${C.magazineUrl}" download>${I('magazine')} ${T('المجلة الشهرية', 'Monthly magazine')}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="sec-tight">
+    <div class="container">
+      <div class="final reveal">
+        <span class="eyebrow">${T('يومك الأول', 'Your day one')}</span>
+        <h2 class="t-h1">${T('بعد ٤٥ يومًا، لن تنظر إلى الذكاء الاصطناعي كما تنظر إليه اليوم.', 'In 45 days, you won’t look at AI the way you do today.')}</h2>
+        <p class="t-body-lg">${T('عشرون دقيقة في اليوم، ومجموعة تمشي معك. نمو منصة سودانية للجميع.', 'Twenty minutes a day, and a cohort walking with you. NOMOO — Sudanese, for everyone.')}</p>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="#office" data-scroll>${T('اختر مسارك', 'Choose your route')}</a></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- Route view ---------------- */
+function renderRoute(id){
+  const R = N.buildRoute(id), n = R.niche, nl = N.L(n);
+  const price = C.price ? N.L(C.price) : null;
+  const custom = N.isCustom(n.id);
+  const list = R.phases.map(p => N.L(p.course).t).join('، ');
+  const waMsg = T(`مرحبًا نمو، أرغب في الاشتراك في مسار «${nl.t}» — الذكاء الفائق (٤٥ يومًا).\nالدورات: ${list}.\nكيف أدفع؟`,
+                   `Hi NOMOO, I would like to join the "${nl.t}" route — Super Intelligence (45 days).\nCourses: ${R.phases.map(p => N.L(p.course).t).join(', ')}.\nHow can I pay?`);
+  const phases = R.phases.map(p => `
+    <div class="phase reveal">
+      <span class="ph-dot" style="background:${elTint[p.course.el]}">${N.num(p.ci + 1)}</span>
+      <div class="ph-img"><img src="assets/${p.course.img}" alt="" loading="lazy"></div>
+      <div class="ph-txt"><b>${N.L(p.course).t}</b><span>${p.ci === 0 ? T('أساس كل مسار · ٨ دروس + يوم مراجعة', 'The foundation of every route · 8 lessons + review') : p.ci < 4 ? T('٨ دروس + يوم مراجعة مع مرشد نمو', '8 lessons + a review day with the NOMOO guide') : T('٨ دروس + مشروع التخرّج والشهادة', '8 lessons + graduation project & certificate')}</span></div>
+      <div class="ph-end"><span class="ph-days">${T('اليوم', 'Day')} ${N.num(p.from)}–${N.num(p.to)}</span>${p.ci === 0 ? '' : `<button class="swap-btn" type="button" data-swap="${p.course.id}">${I('route')}${T('استبدل', 'Swap')}</button>`}</div>
+    </div>`).join('') + `
+    <div class="phase grad reveal">
+      <span class="ph-dot">${I('star')}</span>
+      <div class="ph-img" style="background:var(--earth-t)"><img src="assets/badges.jpg" alt="" loading="lazy"></div>
+      <div class="ph-txt"><b>${T('اليوم ٤٥ · التخرّج', 'Day 45 · Graduation')}</b><span>${T('شهادة إتمام قابلة للتحقق، وشارة «النخلة».', 'A verifiable certificate and the Palm badge.')}</span></div>
+      <div class="ph-end"><span class="ph-days">${T('اليوم', 'Day')} ${N.num(45)}</span></div>
+    </div>`;
+  const cal = R.days.map(d => {
+    if (d.type === 'grad') return `<i class="gr" title="${T('التخرّج', 'Graduation')}">${I('star')}</i>`;
+    const c = N.course(d.course);
+    if (d.type === 'review') return `<i class="rv" title="${T('مراجعة', 'Review')} · ${N.L(c).t}">${N.num(d.day)}</i>`;
+    return `<i style="background:${elTint[c.el]}" title="${N.L(c).t} · ${T('الفصل', 'Ch')} ${N.num(d.ch)} · ${T('الجزء', 'Pt')} ${N.num(d.pt)}">${N.num(d.day)}</i>`;
+  }).join('');
+  const legend = R.phases.map(p => `<span><i style="background:${elTint[p.course.el]};box-shadow:inset 0 0 0 1px ${elColor[p.course.el]}"></i>${N.L(p.course).t}</span>`).join('') +
+    `<span><i style="box-shadow:inset 0 0 0 2px var(--outline)"></i>${T('مراجعة', 'Review')}</span><span><i style="background:var(--charcoal)"></i>${T('تخرّج', 'Graduation')}</span>`;
+  const others = N.NICHES.filter(x => x.id !== n.id).slice(0, 4).map(o => `<button class="card card-hover other" data-route="${o.id}" type="button"><span class="ico ico-sm ico-${o.el}">${I(o.id)}</span><b>${N.L(o).t}</b></button>`).join('');
+
+  document.getElementById('vRoute').innerHTML = `
+  <div class="container r-top"><button class="back" data-home type="button">${I('arrowFwd')} ${T('كل المسارات', 'All routes')}</button></div>
+  <div class="container r-grid">
+    <div>
+      <div class="r-hero reveal">
+        <span class="ico ico-${n.el}">${I(n.id)}</span>
+        <div>
+          <span class="eyebrow">${T('مسار الذكاء الفائق', 'Super Intelligence route')}</span>
+          <h1 class="t-h1">${nl.t}</h1>
+          <p class="t-body-lg">${nl.s}</p>
+          <div class="r-facts">
+            <span class="chip">${I('calendar')}${T('٤٥ يومًا', '45 days')}</span>
+            <span class="chip">${I('book')}${T('٤٠ درسًا', '40 lessons')}</span>
+            <span class="chip">${I('clock')}${T('٢٠ دقيقة يوميًا', '20 min a day')}</span>
+            <span class="chip">${I('grid')}${T('٥ دورات', '5 courses')}</span>
+            <span class="chip">${I('badge')}${T('شهادة', 'Certificate')}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="r-block reveal">
+        <h2>${T('طريقك خطوة بخطوة', 'Your path, step by step')}</h2>
+        <p>${T('دورة كل تسعة أيام: ثمانية دروس، ثم يوم مراجعة. تريد دورة أخرى؟ اضغط «استبدل» على أي دورة.', 'A course every nine days: eight lessons, then a review day. Want a different course? Tap “Swap” on any of them.')}</p>
+        ${custom ? `<div class="custom-note">${I('sparkle')}<span>${T('عدّلت هذا المسار ليناسبك.', 'You customised this route.')}</span><button type="button" class="link" data-reset="${n.id}">${T('ارجع للمسار الأصلي', 'Restore original')}</button></div>` : ''}
+        <div class="phases">${phases}</div>
+      </div>
+
+      <div class="r-block reveal">
+        <h2>${T('الأيام الخمسة والأربعون', 'The forty-five days')}</h2>
+        <p>${T('كل مربع يوم، وكل لون دورة. مرّر فوق أي يوم لترى درسه.', 'Each square is a day, each colour a course. Hover any day to see its lesson.')}</p>
+        <div class="cal">${cal}</div>
+        <div class="cal-legend">${legend}</div>
+      </div>
+
+      <div class="r-block reveal">
+        <h2>${T('ماذا ستخرج به', 'What you’ll walk away with')}</h2>
+        <p>${T('نتائج تستخدمها في حياتك، لا معلومات تنساها.', 'Results you use in your life — not facts you forget.')}</p>
+        <div class="outcomes">${nl.o.map(o => `<div>${I('check')}${o}</div>`).join('')}</div>
+      </div>
+    </div>
+
+    <aside class="pay reveal" aria-label="${T('الاشتراك', 'Enrol')}">
+      <div class="pay-head">
+        <small>${T('الاشتراك في المسار', 'Route enrolment')}</small>
+        <div class="pay-price ${price ? '' : 'ask'}">${price || T('السعر والدفع عبر واتساب', 'Price & payment on WhatsApp')}</div>
+      </div>
+      <div class="pay-body">
+        <div class="pay-list">
+          ${[T('٤٠ درسًا مسجّلًا، ٢٠ دقيقة لكل درس', '40 recorded lessons, 20 minutes each'), T('تعليق وأسئلة تحت كل درس', 'Comments and questions on every lesson'), T('محادثة جماعية مع مجموعتك', 'Group chat with your cohort'), T('٥ أيام مراجعة مع مرشد نمو', '5 review days with the NOMOO guide'), T('شهادة إتمام قابلة للتحقق', 'A verifiable completion certificate')].map(x => `<div>${I('check')}<span>${x}</span></div>`).join('')}
+        </div>
+        <a class="btn btn-wa btn-lg" href="${N.waLink(waMsg)}" target="_blank" rel="noopener">${I('whatsapp', 'style="stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"')} ${T('ادفع عبر واتساب', 'Pay on WhatsApp')}</a>
+        <div class="pay-flow">
+          <div><b>${N.num(1)}</b>${T('تفتح محادثة واتساب برسالة جاهزة', 'A WhatsApp chat opens with a ready message')}</div>
+          <div><b>${N.num(2)}</b>${T('نؤكد الدفع معك', 'We confirm payment with you')}</div>
+          <div><b>${N.num(3)}</b>${T('نرسل لك رابط الدخول إلى نمو ورابط مجموعتك', 'We send your NOMOO login and cohort link')}</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="container" style="padding-bottom:96px">
+    <h2 class="t-h3" style="margin-bottom:20px">${T('مسارات أخرى', 'Other routes')}</h2>
+    <div class="others">${others}</div>
+  </div>`;
+}
+
+/* ---------------- Router ---------------- */
+let current = null;
+function show(hash, ev){
+  const m = /^#route\/(\w+)/.exec(hash || '');
+  const go = () => {
+    if (m && N.niche(m[1])) { current = m[1]; renderRoute(m[1]); vHome.classList.remove('on'); vRoute.classList.add('on'); }
+    else { current = null; vRoute.classList.remove('on'); vHome.classList.add('on'); }
+    N.observeReveal();
+  };
+  if (ev) {
+    const n = m && N.niche(m[1]);
+    N.transition(go, n ? T(`نرسم لك طريق «${N.L(n).t}»…`, `Drawing the "${N.L(n).t}" route…`) : T('نرجع بك إلى المكتب…', 'Back to the Office…'), ev);
+  } else go();
+}
+const vHome = document.getElementById('vHome'), vRoute = document.getElementById('vRoute');
+
+function renderAll(){
+  renderHeader(); renderHome();
+  if (current) renderRoute(current);
+  N.observeReveal();
+}
+
+document.addEventListener('click', e => {
+  const sw = e.target.closest('[data-swap]');
+  if (sw && current) { N.swapSheet(current, sw.dataset.swap, nid => { renderRoute(current); N.observeReveal(); document.querySelectorAll('#vRoute .reveal').forEach(x => x.classList.add('in')); N.toast(T(`أُضيفت «${N.L(N.course(nid)).t}» إلى مسارك`, `"${N.L(N.course(nid)).t}" added to your route`)); }); return; }
+  const rs = e.target.closest('[data-reset]');
+  if (rs && current) { N.resetSwaps(current); renderRoute(current); document.querySelectorAll('#vRoute .reveal').forEach(x => x.classList.add('in')); N.toast(T('عاد المسار الأصلي', 'Original route restored')); return; }
+  const r = e.target.closest('[data-route]');
+  if (r) { e.preventDefault(); history.pushState(null, '', '#route/' + r.dataset.route); show('#route/' + r.dataset.route, e); return; }
+  const h = e.target.closest('[data-home]');
+  if (h) { e.preventDefault(); const target = current ? '#office' : '#top'; history.pushState(null, '', target);
+    if (current) { show('', e); setTimeout(() => document.getElementById('office').scrollIntoView(), 650); } else window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const s = e.target.closest('[data-scroll]');
+  if (s) { e.preventDefault(); const id = s.getAttribute('href');
+    document.getElementById('drawer').classList.remove('open');
+    if (current) { history.pushState(null, '', id); show('', e); setTimeout(() => document.querySelector(id).scrollIntoView(), 650); }
+    else document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); }
+});
+document.getElementById('langBtn').addEventListener('click', () => { N.setLang(N.lang === 'ar' ? 'en' : 'ar'); renderAll(); });
+document.getElementById('menuBtn').addEventListener('click', e => { const d = document.getElementById('drawer'); d.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', d.classList.contains('open')); });
+window.addEventListener('popstate', () => show(location.hash));
+window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+renderAll();
+show(location.hash);
+})();
+</script>
+</body>
+</html>

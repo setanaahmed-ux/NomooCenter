@@ -1,0 +1,67 @@
+rules_version = '2';
+// NOMOO — Firestore security rules.
+// Deployed with `firebase deploy` (or paste into Firebase console → Firestore Database → Rules → Publish).
+//
+//   admins/{uid}    exists = this account can open nomoo-admin.html (create it once by hand in the console)
+//   members/{uid}   subscription { name, email, phone, route, status, paidUntil } — admins only
+//   users/{uid}     the member's own profile & progress
+//   rooms/{room}/messages/{msg}   group chat and lesson comments
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // A paying member: an admin added them, they aren't paused, and their month hasn't run out.
+    function isActive() {
+      let m = /databases/$(database)/documents/members/$(request.auth.uid);
+      return signedIn() && exists(m)
+        && get(m).data.status == 'active'
+        && get(m).data.paidUntil > request.time;
+    }
+
+    match /admins/{uid} {
+      allow read: if isSelf(uid);
+      allow write: if false;                                      // add admins from the console only
+    }
+
+    match /members/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.status in ['active', 'paused']
+        && request.resource.data.paidUntil is timestamp
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
+      allow delete: if isAdmin();
+    }
+
+    // Each member can only read and write their own profile & progress, while their membership is active.
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow create: if isSelf(uid) && isActive()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.start == request.time;           // day 1 is set by the server
+      allow update: if (isSelf(uid) && isActive()
+        && request.resource.data.start == resource.data.start     // members can't move their start date
+        && request.resource.data.route == resource.data.route)    // route changes go through you
+        || isAdmin();
+      allow delete: if false;
+    }
+
+    // Group chat and lesson comments: active members read and post as themselves.
+    match /rooms/{room}/messages/{msg} {
+      allow read: if isActive() || isAdmin();
+      allow create: if isActive()
+        && request.resource.data.keys().hasOnly(['uid', 'author', 'body', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.author is string && request.resource.data.author.size() <= 60
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 2000
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();                                 // moderate from the admin page or the console
+    }
+  }
+}
