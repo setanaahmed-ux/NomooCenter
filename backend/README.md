@@ -1,22 +1,15 @@
-# NOMOO API (Cloud Function)
+# NOMOO AI API (optional Cloud Function)
 
-Express app deployed as a single Firebase Cloud Function (`api`), using
-Firestore for data and Firebase Authentication for users. Setup, deploy,
-API reference and local testing are in the [root README](../README.md).
+The website (`docs/index.html`) talks to Firebase Auth + Firestore directly.
+This function only handles what needs secret keys:
 
-```
-src/
-  index.ts                 function entry point + secret bindings
-  app.ts                   Express app, everything mounted under /api
-  config/env.ts            settings (.env) + secrets (Secret Manager)
-  middleware/auth.ts       verifies Firebase ID tokens, loads role from users/{uid}
-  modules/users            /me, roles, ADMIN_EMAILS bootstrap
-  modules/community        posts + comments
-  modules/courses          courses, lessons, Gemini scripts, D-ID avatar videos
-  modules/liveSessions     sessions, registrations, Google Meet links
-  modules/ai               Gemini client + /ai/ask
-test/smoke.test.mjs        end-to-end test (npm test, runs in emulators)
-```
+| Endpoint (under `/api`) | Who | What |
+|---|---|---|
+| `GET /health` | anyone | which AI integrations are on |
+| `POST /ai/ask` | signed in | AI tutor answer (Gemini) |
+| `POST /ai/lesson-script` | instructor/admin | drafts a lesson script |
+| `POST /ai/avatar` · `GET /ai/avatar/status` | instructor/admin | D-ID talking-avatar video for a lesson |
 
-Firestore collections: `users`, `posts` (+ `comments`), `courses`, `lessons`,
-`avatarProfiles`, `liveSessions` (+ `registrations`).
+Deploy and test instructions are in the [root README](../README.md).
+Tests: `test/rules.test.mjs` (Firestore security rules) and
+`test/api.test.mjs` (this API), both run by `npm test` in the emulators.

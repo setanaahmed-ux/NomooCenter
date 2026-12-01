@@ -1,13 +1,129 @@
 rules_version = '2';
 
-// The website never reads or writes Firestore directly: every request goes
-// through the NOMOO API (Cloud Function), which checks sign-in and roles and
-// uses the Admin SDK (which bypasses these rules). So the browser gets no
-// direct access at all — nobody can bypass the API's checks.
+// NOMOO security rules. The website (docs/index.html) reads and writes
+// Firestore directly, so THESE RULES ARE THE SECURITY. Roles live in
+// users/{uid}.role: "MEMBER" (default) | "INSTRUCTOR" | "ADMIN".
+// The first ADMIN is set by hand in the Firebase console (see README).
+//
+// To publish without any tools: Firebase console → Firestore Database →
+// Rules → paste this whole file → Publish.
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function userDoc() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+    function role() {
+      return signedIn() && exists(userDoc()) ? get(userDoc()).data.role : 'GUEST';
+    }
+    function isStaff() { return role() in ['INSTRUCTOR', 'ADMIN']; }
+    function isAdmin() { return role() == 'ADMIN'; }
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function optStr(data, key, max) { return !(key in data) || data[key] == null || str(data[key], 0, max); }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // The author block stored on posts/comments must be the real signed-in user.
+    function validAuthor(a) {
+      let me = get(userDoc()).data;
+      return a.keys().hasOnly(['id', 'name', 'avatarUrl', 'role'])
+        && a.id == request.auth.uid && a.name == me.name && a.role == me.role;
+    }
+
+    // ---------- Members ----------
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'avatarUrl', 'role', 'createdAt'])
+        && str(request.resource.data.name, 1, 120)
+        && optStr(request.resource.data, 'avatarUrl', 500)
+        && request.resource.data.role == 'MEMBER'
+        && request.resource.data.createdAt == request.time;
+      allow update: if (isSelf(uid)
+          && changed().hasOnly(['name', 'avatarUrl'])
+          && str(request.resource.data.name, 1, 120)
+          && optStr(request.resource.data, 'avatarUrl', 500))
+        || (isAdmin() && changed().hasOnly(['role'])
+          && request.resource.data.role in ['MEMBER', 'INSTRUCTOR', 'ADMIN']);
+      allow delete: if false;
+
+      // Email etc. — only the person and admins can see it.
+      match /private/{docId} {
+        allow read: if isSelf(uid) || isAdmin();
+        allow write: if isSelf(uid) && request.resource.data.keys().hasOnly(['email'])
+          && optStr(request.resource.data, 'email', 320);
+      }
+
+      // Course progress — private to the learner.
+      match /progress/{courseId} {
+        allow read, write: if isSelf(uid);
+      }
+    }
+
+    // ---------- Site content (magazine, photos, community links) ----------
+    match /site/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- Community ----------
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if signedIn() && exists(userDoc())
+        && request.resource.data.keys().hasOnly(['author', 'body', 'createdAt'])
+        && validAuthor(request.resource.data.author)
+        && str(request.resource.data.body, 1, 5000)
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if signedIn() && (resource.data.author.id == request.auth.uid || isAdmin());
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if signedIn() && exists(userDoc())
+          && exists(/databases/$(database)/documents/posts/$(postId))
+          && request.resource.data.keys().hasOnly(['author', 'body', 'createdAt'])
+          && validAuthor(request.resource.data.author)
+          && str(request.resource.data.body, 1, 2000)
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        // The comment's author, the post's author (when deleting their post), or an admin.
+        allow delete: if signedIn() && (resource.data.author.id == request.auth.uid || isAdmin()
+          || get(/databases/$(database)/documents/posts/$(postId)).data.author.id == request.auth.uid);
+      }
+    }
+
+    // ---------- Courses & lessons ----------
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if isStaff();
+      match /lessons/{lessonId} {
+        allow read: if true;
+        allow write: if isStaff();
+      }
+    }
+
+    // ---------- Live sessions ----------
+    match /liveSessions/{sessionId} {
+      allow read: if true;
+      allow write: if isStaff();
+
+      // One doc per registered member, id = their uid.
+      match /registrations/{uid} {
+        allow read: if isSelf(uid) || isStaff();
+        allow create: if isSelf(uid)
+          && get(/databases/$(database)/documents/liveSessions/$(sessionId)).data.status != 'CANCELLED'
+          && request.resource.data.keys().hasOnly(['name', 'createdAt'])
+          && request.resource.data.name == get(userDoc()).data.name
+          && request.resource.data.createdAt == request.time;
+        allow delete: if isSelf(uid) || isStaff();
+        allow update: if false;
+      }
+
+      // The Google Meet link: only registered members and staff can read it.
+      match /private/{docId} {
+        allow read: if isStaff() || exists(/databases/$(database)/documents/liveSessions/$(sessionId)/registrations/$(request.auth.uid));
+        allow write: if isStaff();
+      }
     }
   }
 }

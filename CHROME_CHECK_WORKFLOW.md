@@ -53,46 +53,60 @@ A3. The live site
       check they open the right place.
     Also open https://www.nomoocenter.com and check it ends up at the same page.
 
-PART B — Is the Firebase backend ready to connect?
+PART B — Is Firebase ready for the full site?
 
 B1. Open https://console.firebase.google.com/project/nomoo-center-c3f77/overview
     Confirm the project "nomoo-center-c3f77" opens (I own it / have access).
 
-B2. Plan: open https://console.firebase.google.com/project/nomoo-center-c3f77/usage/details
-    Report whether the plan is "Spark (free)" or "Blaze (pay as you go)".
-    The backend needs Blaze. Do NOT upgrade — just tell me.
-
-B3. Sign-in: open https://console.firebase.google.com/project/nomoo-center-c3f77/authentication/providers
+B2. Sign-in methods: open https://console.firebase.google.com/project/nomoo-center-c3f77/authentication/providers
     Report whether "Email/Password" and "Google" are Enabled.
     You may fix: enable both (free) — ask me first. For Google, use my
     email as the support email.
+
+B3. Authorized domains: open https://console.firebase.google.com/project/nomoo-center-c3f77/authentication/settings
+    Under "Authorized domains", check these are listed:
+      nomoocenter.com, www.nomoocenter.com, setanaahmed-ux.github.io
+    You may fix: add any missing ones — ask me first.
 
 B4. Database: open https://console.firebase.google.com/project/nomoo-center-c3f77/firestore
     Report whether a Firestore database exists, and its location.
     If none exists, tell me — do not create it (the location can never be
     changed, I want to choose it).
 
-B5. Hosting: open https://console.firebase.google.com/project/nomoo-center-c3f77/hosting
-    Report whether anything is deployed and which domains are listed.
+B5. Security rules: open https://console.firebase.google.com/project/nomoo-center-c3f77/firestore/rules
+    Open https://github.com/setanaahmed-ux/NomooCenter/blob/claude/amazing-lamport-f2ynib/firestore.rules
+    in another tab. Report whether the published rules match that file
+    (they should start with "NOMOO security rules"). If they don't match,
+    tell me. You may fix: replace the rules with the file's full content and
+    click Publish — ask me first.
 
-B6. Gemini key: open https://aistudio.google.com/apikey
-    Report whether an API key already exists. Do NOT show the key itself in
-    the chat — just say "a key exists" or "no key yet".
+B6. My admin role: on https://nomoocenter.com check if I'm signed in and
+    whether a "الإدارة" tab appears in the menu. If not, open
+    https://console.firebase.google.com/project/nomoo-center-c3f77/firestore/databases/-default-/data/~2Fusers
+    find the document with my name and report its "role" value.
+    You may fix: change my role to ADMIN — ask me first, and only for MY
+    document.
+
+B7. Plan (only matters for the AI tutor): open
+    https://console.firebase.google.com/project/nomoo-center-c3f77/usage/details
+    Report "Spark (free)" or "Blaze (pay as you go)". Do NOT upgrade.
+
+B8. Site test: on https://nomoocenter.com open الدورات, المجتمع,
+    الجلسات المباشرة. Report any page that shows an error message.
 
 FINAL REPORT
-Give me one table with every check (A1–A3, B1–B6), each marked
+Give me one table with every check (A1–A3, B1–B8), each marked
   ✅ done, ⚠️ needs attention, or ❌ not done,
 with one short plain sentence each. Then list "What I should do next" as
 numbered steps, and "What to tell my friend" (domain changes) if anything.
 End with a one-line verdict:
   - Domain: CONNECTED / NOT YET
-  - Backend: READY TO CONNECT / NOT YET (and what's missing)
+  - Site features: WORKING / NOT YET (and what's missing)
+  - AI tutor: READY TO DEPLOY (Blaze plan on) / NOT YET
 ```
 
 ---
 
-When the report says **Backend: READY TO CONNECT**, send the report to Claude
-Code (the session that built the site) and say "connect the backend". The
-remaining steps (`firebase deploy`, keys, and moving nomoocenter.com onto
-Firebase Hosting so the website and backend share the domain) are done from
-there.
+Send the final report to Claude Code (the session that built the site) if
+anything is ⚠️ or ❌. The AI tutor is the only part that needs a deploy from a
+computer; see README.md.

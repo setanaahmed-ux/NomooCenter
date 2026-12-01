@@ -1,6 +1,6 @@
 import { getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { DocumentSnapshot, FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
+import { DocumentSnapshot, getFirestore, Timestamp } from "firebase-admin/firestore";
 
 // Inside Cloud Functions (and the emulator) the Admin SDK picks up the project
 // and credentials automatically — no service-account key file needed.
@@ -8,7 +8,7 @@ if (!getApps().length) initializeApp();
 
 export const db = getFirestore();
 export const adminAuth = getAuth();
-export { FieldValue, Timestamp };
+export { Timestamp };
 
 export class HttpError extends Error {
   constructor(public status: number, message: string) {
